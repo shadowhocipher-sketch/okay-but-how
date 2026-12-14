@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · Entropy, Gini &amp; pruning · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: grow a tree for twenty made-up cakes: score its piles, pick its questions, then prune it and test it on new cakes.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 9 · Practice pack</p>
+<h1>Entropy, Gini &amp; pruning</h1>
+<p class="lead">Prune the Tree: grow a tree for twenty made-up cakes: score its piles, pick its questions, then prune it and test it on new cakes.</p>
+<p class="btns"><a class="btn" href="1_Prune_the_Tree.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson09_practice_pack.zip" download>Download everything (.zip, 19 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Prune_the_Tree.html">1_Prune_the_Tree.html</a></strong>: open it in any browser. You score piles of made-up cakes with two rulers, let the biggest drop pick the tree's first question, then stop the tree early or cut it back and test it on ten new cakes. 10 to 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_tree_lab.py">3_tree_lab.py</a></strong> and <strong><a href="cakes.csv">cakes.csv</a></strong>: optional. The same idea in Python, with four experiments: score the first questions, grow the full tree, stop it early in two ways, and check it all with scikit-learn.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Prune_the_Tree.html">1_Prune_the_Tree.html</a></td><td>Interactive page: opens in your browser</td><td class="num">43 KB</td></tr><tr><td><a href="3_tree_lab.py" download>3_tree_lab.py</a></td><td>Python script</td><td class="num">5 KB</td></tr><tr><td><a href="cakes.csv" download>cakes.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 9 worksheet: Entropy, Gini and pruning</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 9. About 15 minutes. All numbers are made up, and kept small on purpose. Cover the answers at the bottom.</p>
+<h2>A. How mixed is the pile?</h2>
+<p>Entropy scores a pile from <strong>0</strong> (pure: everything the same) to <strong>1</strong> (fifty-fifty). Put these five piles of mangoes in order, from least mixed to most mixed. You don't need to work anything out: think about the shares.</p>
+<ol>
+<li>6 ripe, 0 unripe</li>
+<li>5 ripe, 5 unripe</li>
+<li>9 ripe, 1 unripe</li>
+<li>3 ripe, 1 unripe</li>
+<li>30 ripe, 10 unripe</li>
+</ol>
+<p>Two of the piles get exactly the same score. Which two, and why?</p>
+<h2>B. Gini in words</h2>
+<p>Gini is the chance that two things picked from a pile (the first one put back) turn out different.</p>
+<ol>
+<li>A box holds only ripe mangoes. What is its Gini score, and why?</li>
+<li>A box is half ripe, half unripe. Its Gini score is 0.5, not 1. Why can't two picks differ more often than half the time here?</li>
+<li>The pile of 3 ripe and 1 unripe scores 0.81 on entropy and about 0.38 on Gini. Is it &quot;more mixed&quot; on one ruler than the other?</li>
+</ol>
+<h2>C. Pick the first question</h2>
+<p>A made-up airport looks at 20 flights: 10 left late, 10 left on time. A tree may ask one of three questions first. Before any question, entropy is 1.00 and Gini is 0.50.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Yes pile</th>
+<th>No pile</th>
+<th>Entropy after</th>
+<th>Gini after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leaves after 6 pm?</td>
+<td>10 flights, 7 late</td>
+<td>10 flights, 3 late</td>
+<td>0.88</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td>Raining at take-off?</td>
+<td>6 flights, 6 late</td>
+<td>14 flights, 4 late</td>
+<td>0.60</td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>Odd flight number?</td>
+<td>10 flights, 5 late</td>
+<td>10 flights, 5 late</td>
+<td>1.00</td>
+<td>0.50</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Work out the drop (before minus after) for each question on the entropy ruler. That drop is the information gain.</li>
+<li>Which question does the tree ask first?</li>
+<li>One question drops the score by exactly zero. What does that tell you about it?</li>
+<li>Now work out the drops on the Gini ruler. Do the two rulers put the questions in the same order?</li>
+<li>The &quot;yes&quot; pile for rain has 6 flights, all late. What is its entropy?</li>
+</ol>
+<h2>D. The tree that never makes a mistake</h2>
+<p>In the practice page, the tree that keeps asking until every leaf is pure gets all 20 old cakes right. One of its leaves says: <em>&quot;oven fully heated, old baking powder, pink bowl: the cake rises.&quot;</em></p>
+<ol>
+<li>How many cakes is that leaf built on?</li>
+<li>Your friend bakes with a hot oven, old baking powder and a pink bowl. Would you bet that the cake rises? Why, or why not?</li>
+<li>Which word from lesson 2 describes what this tree did?</li>
+</ol>
+<h2>E. Choose the setting</h2>
+<p>A made-up music app grows trees that guess whether a listener will skip a song. It tries five limits on how deep the tree may grow. It checks each tree on the songs it learned from and on songs it kept aside.</p>
+<table>
+<thead>
+<tr>
+<th>Most questions in a row</th>
+<th>Songs it learned from, right</th>
+<th>Kept-aside songs, right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>70%</td>
+<td>68%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>81%</td>
+<td>77%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>90%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>97%</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>no limit</td>
+<td>100%</td>
+<td>66%</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Which setting would you pick?</li>
+<li>Why not &quot;no limit&quot;? It is right 100% of the time.</li>
+<li>Why do we choose by the kept-aside column and not by the first one?</li>
+<li>Two different trees both score 79% on the kept-aside songs. One asks 6 questions in a row, the other 9. Which do you keep?</li>
+</ol>
+<h2>F. Stop early, or cut back afterwards? (optional)</h2>
+<p>For each rule, say whether it stops the tree early or cuts it back afterwards.</p>
+<ol>
+<li>A leaf must hold at least 20 examples.</li>
+<li>Grow the whole tree, then remove any branch whose removal doesn't hurt the score on kept-aside data.</li>
+<li>The tree may ask at most 5 questions in a row.</li>
+<li>Don't split a pile if no question makes it less mixed.</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong>
+Least to most mixed: <strong>1</strong> (pure, 0), then <strong>3</strong> (about 0.47), then <strong>4</strong> and <strong>5</strong> (both about 0.81), then <strong>2</strong> (1, fifty-fifty).
+Piles 4 and 5 score the same because the shares are the same: three ripe for every unripe one. The score looks at shares, not at the size of the pile.</p>
+<p><strong>B.</strong></p>
+<ol>
+<li><strong>0.</strong> Two picks from that box are always both ripe, so they never differ.</li>
+<li>Even in a fifty-fifty box, the second pick matches the first half the time. So two picks differ at most half the time.</li>
+<li>No. The rulers just use different scales: entropy runs from 0 to 1, Gini from 0 to 0.5. What matters is the order they put piles and questions in, and on two kinds of things they almost always agree.</li>
+</ol>
+<p><strong>C.</strong></p>
+<ol>
+<li>Leaves after 6 pm: 1.00 − 0.88 = <strong>0.12</strong>. Raining: 1.00 − 0.60 = <strong>0.40</strong>. Odd flight number: 1.00 − 1.00 = <strong>0</strong>.</li>
+<li><strong>Raining at take-off?</strong> It has the biggest drop.</li>
+<li>Both piles are still exactly as mixed as before: the flight number tells the tree nothing about lateness.</li>
+<li>Gini drops: 0.08, 0.21 and 0. Yes, <strong>the same order</strong>: rain first, then the 6 pm question, then the flight number.</li>
+<li><strong>0.</strong> All six flights were late, so the pile is pure.</li>
+</ol>
+<p><strong>D.</strong></p>
+<ol>
+<li><strong>One</strong> cake.</li>
+<li>No. Five of the seven cakes with old baking powder flopped. The pink-bowl rule comes from a single lucky cake, and the bowl colour has nothing to do with rising. (On the practice page, the new cakes with a hot oven, old powder and a pink bowl all flopped.)</li>
+<li><strong>Overfitting</strong>: the tree memorised its examples instead of learning the rule.</li>
+</ol>
+<p><strong>E.</strong></p>
+<ol>
+<li><strong>6 questions in a row</strong>: it has the best score on the kept-aside songs, 79%.</li>
+<li>&quot;No limit&quot; memorised the songs it learned from. On songs it hadn't seen it is the worst of all five, at 66%.</li>
+<li>The songs it learned from always favour the biggest tree, because a big enough tree can memorise all of them. Only kept-aside data shows how the tree does on songs it hasn't met. This is the same way K was chosen in lesson 4.</li>
+<li>The one with <strong>6</strong> questions. They do equally well on new songs, and the smaller tree is simpler, quicker and less likely to have memorised something.</li>
+</ol>
+<p><strong>F.</strong></p>
+<ol>
+<li>Stop early.</li>
+<li>Cut back afterwards.</li>
+<li>Stop early.</li>
+<li>Stop early. (The page and the Python lab both use this rule: no drop, no question.)</li>
+</ol>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

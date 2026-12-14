@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · What AI really is · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: write rules against a spammer, then train a filter, and see who wins.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 1 · Practice pack</p>
+<h1>What AI really is</h1>
+<p class="lead">Beat the Spammer: write rules against a spammer, then train a filter, and see who wins.</p>
+<p class="btns"><a class="btn" href="1_Beat_the_Spammer.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson01_practice_pack.zip" download>Download everything (.zip, 14 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all messages are invented.</p>
+<ol>
+<li><strong><a href="1_Beat_the_Spammer.html">1_Beat_the_Spammer.html</a></strong>: open it in any browser. You write rules, the spammers change their tricks, then a filter learns from examples. 10 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): five short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_spam_lab.py">3_spam_lab.py</a></strong> and <strong><a href="messages.csv">messages.csv</a></strong>: optional. The same idea in Python, with three experiments.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Beat_the_Spammer.html">1_Beat_the_Spammer.html</a></td><td>Interactive page: opens in your browser</td><td class="num">30 KB</td></tr><tr><td><a href="3_spam_lab.py" download>3_spam_lab.py</a></td><td>Python script</td><td class="num">2 KB</td></tr><tr><td><a href="messages.csv" download>messages.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">3 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 1 worksheet: What AI really is</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 1. About 15 minutes. Cover the answers at the bottom.</p>
+<h2>A. Smallest circle that fits</h2>
+<p>For each one, write <strong>AI only</strong>, <strong>machine learning</strong> or <strong>deep learning</strong>. Pick the smallest circle that fits.</p>
+<ol>
+<li>A chess program from the 1980s that follows rules typed in by a grandmaster.</li>
+<li>A shop that predicts tomorrow's umbrella sales from last year's sales and weather table. A person chose which columns to use.</li>
+<li>An app that names the bird in your photo.</li>
+<li>A tax calculator that applies the official tax brackets.</li>
+<li>A program that turns your speech into text with a many-layered neural network.</li>
+</ol>
+<h2>B. Rules, or learning from data?</h2>
+<p>Choose one and give your reason in one sentence. Use the three tests from the video: too many rules to write, a world that keeps changing, plenty of examples.</p>
+<ol>
+<li>Checking that a password has at least 12 characters.</li>
+<li>Deciding which of 50,000 product reviews are fake.</li>
+<li>Working out the late fee on a library book.</li>
+<li>Spotting a strange payment on a credit card.</li>
+<li>Predicting sales of a product that nobody has ever sold before.</li>
+</ol>
+<h2>C. Find the three words</h2>
+<p>A bakery saves two years of daily sales. A program studies them and works out that rain on a Saturday means fewer croissants. Each night it suggests how many to bake.</p>
+<p>What is the <strong>data</strong>? What is the <strong>training</strong>? What is the <strong>model</strong>?</p>
+<h2>D. Explain it out loud</h2>
+<p>A friend says: &quot;AI is a robot that thinks like a person.&quot; Answer in two or three sentences, with one example. Say it out loud before you write it.</p>
+<h2>E. After the game</h2>
+<ol>
+<li>On which day did your rules lose the most, and why?</li>
+<li>Why can a trained filter struggle on the first day of a new trick?</li>
+<li>Why is &quot;Can you verify the budget numbers for me?&quot; hard for both a rule and a filter?</li>
+<li>Name a job where you still want clear rules.</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1. AI only: a hand-written expert system. 2. Machine learning: it learns from data, and a person picked the features. 3. Deep learning: it recognises images, and the network finds its own features. 4. Not really any of them. It is ordinary software; some people would stretch &quot;AI&quot; to cover it, but nothing about it looks smart. 5. Deep learning.</p>
+<p><strong>B.</strong> 1. Rules: one short rule, and it never changes. 2. Learning: too many tricks to list, they keep changing, and there are plenty of examples. 3. Rules: the fee is fixed by policy, and people expect it to be exact. 4. Learning: thieves keep changing, and banks have huge numbers of past payments. 5. Neither is easy. With no examples there is nothing to learn from, so start with human judgement and collect data.</p>
+<p><strong>C.</strong> Data: two years of daily sales, with the weather. Training: the program studying those records. Model: the rule of thumb it worked out, which it uses each night.</p>
+<p><strong>D.</strong> One possible answer: &quot;The movie robot that can do everything doesn't exist. Real AI is narrow: each system does one kind of job. My spam filter sorts email very well, but it can't drive a car.&quot;</p>
+<p><strong>E.</strong> 1. Usually day 2 or 3, when the spellings change and the words you blocked disappear. 2. It has only seen the old trick, so it has no examples of the new one yet. Other clues, such as the hour, can still save it. 3. &quot;Verify&quot; is common in spam, but this message is normal. One word is not enough; you need the rest of the message. 4. Any job where the answer is fixed and must be explained exactly, such as tax, exam grading by a fixed key, or a safety cut-off.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

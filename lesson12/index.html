@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12 · Bagging &amp; boosting · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: build both teams yourself: draw the bags, then run the boosting rounds and watch the plants grow.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 12 · Practice pack</p>
+<h1>Bagging &amp; boosting</h1>
+<p class="lead">Build the Team: build both teams yourself: draw the bags, then run the boosting rounds and watch the plants grow.</p>
+<p class="btns"><a class="btn" href="1_Build_the_Team.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson12_practice_pack.zip" download>Download everything (.zip, 20 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Build_the_Team.html">1_Build_the_Team.html</a></strong>: open it in any browser. Make three apps vote and find out when a team beats, matches or loses to its members. Then bag deep trees on Mia's sixteen plants, and boost one-question trees round by round, including what one wrong label does. 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): five short exercises, with answers. 10 minutes.</li>
+<li><strong><a href="3_team_lab.py">3_team_lab.py</a></strong> with <strong><a href="plants.csv">plants.csv</a></strong> and <strong><a href="new_plants.csv">new_plants.csv</a></strong>: optional. Bagging and boosting with scikit-learn in about 60 lines, four experiments. Needs <code>pip install numpy scikit-learn</code>.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Build_the_Team.html">1_Build_the_Team.html</a></td><td>Interactive page: opens in your browser</td><td class="num">48 KB</td></tr><tr><td><a href="3_team_lab.py" download>3_team_lab.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="new_plants.csv" download>new_plants.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr><tr><td><a href="plants.csv" download>plants.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 12 worksheet: bagging and boosting</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 12. About 10 minutes. Cover the answers at the bottom. Every example here is made up.</p>
+<h2>A. Three friends guess the rain</h2>
+<p>Three friends guess each morning whether it will rain. Here are six days. ✗ marks a wrong guess.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ana</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Ben</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Chen</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>How many days does each friend get right?</li>
+<li>They vote: each morning, the team says what at least two of them say. How many days does the team get right?</li>
+<li>Now Ben stops thinking and copies Ana's guess every day. How many days does the team get right now?</li>
+<li>A fourth friend joins, who just tosses a coin. Will she make the team better?</li>
+</ol>
+<h2>B. A draw with putting back</h2>
+<p>A shelf holds eight books, numbered 1 to 8. You make a draw of eight with putting back: you roll an eight-sided die eight times and get 3, 7, 3, 1, 8, 3, 5, 7.</p>
+<ol>
+<li>Which books are in the draw, and how many times each?</li>
+<li>Which books are left out? Is that close to &quot;about a third&quot;?</li>
+<li>In bagging, why does each model get its own draw, instead of all of them learning from the whole shelf?</li>
+</ol>
+<h2>C. Boosting, round two</h2>
+<p>A shop has ten customers, A to J. In round one, a one-question model, &quot;ordered more than five times this year? Then they stay&quot;, gets eight right and misses customers C and H.</p>
+<ol>
+<li>In round two, which customers count the most? Which count less than before?</li>
+<li>Round two's model gets C and H right, but misses customer B. In round three, which customer counts the most?</li>
+<li>Why does each round have to wait for the round before it?</li>
+</ol>
+<h2>D. Bagging or boosting?</h2>
+<p>For each one, would you reach for bagging or boosting, and why?</p>
+<ol>
+<li>A deep tree guesses bike rentals from the weather. Trained on a slightly different month, its answers change a lot.</li>
+<li>A bakery guesses which days it sells out with one question: is it the weekend? It misses most sell-outs.</li>
+<li>Your labels come from a careless notebook, and quite a few of them are wrong.</li>
+<li>You have sixty-four computers and an hour to build the team.</li>
+</ol>
+<h2>E. True or false?</h2>
+<ol>
+<li>A team of models always beats its best member.</li>
+<li>A random forest is bagging with trees, plus a random handful of features at each question.</li>
+<li>In boosting, every member gets an equal vote.</li>
+<li>In bagging, all the models can be trained at the same time.</li>
+<li>Running boosting for more and more rounds can only help.</li>
+<li>Adding more trees to bagging usually makes the vote worse.</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1. Four days each. 2. All six: on every day only one friend is wrong, and the other two outvote them. 3. Four. On days 1 and 4, Ana and Ben are now both wrong and outvote Chen; on days 3 and 6, Chen is wrong but outvoted. Same mistakes, no gain. 4. No. A coin toss doesn't beat guessing, so it adds noise, not knowledge, and with four voters some days end in a tie. Members must be at least a bit better than guessing.</p>
+<p><strong>B.</strong> 1. Book 3 three times, book 7 twice, books 1, 5 and 8 once. 2. Books 2, 4 and 6: three of eight, close to a third. 3. So the models differ. Models trained on the same examples make the same mistakes, and a vote can't cancel those. Different draws give different models, whose mistakes the vote can cancel.</p>
+<p><strong>C.</strong> 1. C and H count the most: they grow until together they hold half of all the attention. The other eight shrink. 2. B. Round two missed it, so it grows, and C and H shrink again, because round two got them right. 3. It needs to know which customers the team so far gets wrong, and that depends on every round before it. Bagging's models never look at each other, so they can be trained at the same time.</p>
+<p><strong>D.</strong> 1. Bagging: the tree is jumpy, and a vote of many trees on many draws steadies it. 2. Boosting: the model is too simple, and simple models added one after another, each on the team's mistakes, make a strong team. 3. Bagging, or clean the labels first. Boosting keeps making wrong labels bigger and bends the team to fit them, if it runs long. 4. Bagging: its trees can all be trained at once, one per computer. Boosting has to go one round at a time.</p>
+<p><strong>E.</strong> 1. False. Only when the members beat guessing and make different mistakes, and a vote can even be worse than its members (exercise A, part 3 shows &quot;no better&quot;; the activity shows &quot;worse&quot;). 2. True. 3. False: the better members get a bigger say. 4. True. 5. False: run too long, it can chase mislabeled examples and start memorising. 6. False: more members rarely make bagging worse. It just gets slower.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

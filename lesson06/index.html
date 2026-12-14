@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · Linear regression: the model and the cost · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: drag a line through a cloud of dots and watch its cost go down.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 6 · Practice pack</p>
+<h1>Linear regression: the model and the cost</h1>
+<p class="lead">Draw the Best Line: drag a line through a cloud of dots and watch its cost go down.</p>
+<p class="btns"><a class="btn" href="1_Draw_the_Best_Line.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson06_practice_pack.zip" download>Download everything (.zip, 15 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Draw_the_Best_Line.html">1_Draw_the_Best_Line.html</a></strong>: open it in any browser. You drag a line through twelve days at a made-up juice stand, watch the squared gaps shrink, and race the best possible line. 10 to 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_line_lab.py">3_line_lab.py</a></strong> and <strong><a href="juice.csv">juice.csv</a></strong>: optional. The same idea in Python, with four experiments: score lines, see why plain adding fails, let the computer try 10,000 lines, and add one stormy day.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Draw_the_Best_Line.html">1_Draw_the_Best_Line.html</a></td><td>Interactive page: opens in your browser</td><td class="num">33 KB</td></tr><tr><td><a href="3_line_lab.py" download>3_line_lab.py</a></td><td>Python script</td><td class="num">3 KB</td></tr><tr><td><a href="juice.csv" download>juice.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 6 worksheet: Linear regression, the model and the cost</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 6. About 15 minutes. All numbers are made up, and kept small on purpose. Cover the answers at the bottom.</p>
+<h2>A. Slope or starting amount?</h2>
+<p>A straight line is two numbers: a <strong>starting amount</strong> (the intercept) and <strong>so much for every step</strong> (the slope). For each one, name both numbers, and say what one step is.</p>
+<ol>
+<li>A phone plan in Mexico City: 100 pesos a month, plus 20 pesos for every extra gigabyte.</li>
+<li>A plumber in Nairobi: 1,000 shillings to come to your door, plus 500 shillings for every hour of work.</li>
+<li>A rental bike in Amsterdam: 3 euros to unlock it, plus 1 euro for every 10 minutes.</li>
+<li>A candle that is 20 centimetres tall and burns down 2 centimetres every hour.</li>
+</ol>
+<h2>B. Use the line</h2>
+<p>An ice-cream shop in Rome finds this line in its own sales: <strong>20 cones to start, plus 5 cones for every degree</strong>.</p>
+<ol>
+<li>How many cones does the line predict on a 20-degree day?</li>
+<li>And on a 30-degree day?</li>
+<li>The line says 20 cones at 0 degrees. Should the shop trust that number? Why, or why not?</li>
+</ol>
+<h2>C. Measure the gaps</h2>
+<p>A line predicted the cups sold at a juice stand on five days. Here is what really happened.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>The line said</th>
+<th>Real cups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon</td>
+<td>100</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Tue</td>
+<td>120</td>
+<td>115</td>
+</tr>
+<tr>
+<td>Wed</td>
+<td>140</td>
+<td>140</td>
+</tr>
+<tr>
+<td>Thu</td>
+<td>160</td>
+<td>150</td>
+</tr>
+<tr>
+<td>Fri</td>
+<td>180</td>
+<td>185</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Write down each day's gap (real minus line). Which day did the line miss most?</li>
+<li>Add the five gaps up just as they are. What do you get, and why is that a misleading score?</li>
+<li>Now square each gap and take the average. That is the line's cost.</li>
+</ol>
+<h2>D. Which line is better?</h2>
+<p>Two lines, the same five days. These are their gaps.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line P</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Line Q</td>
+<td>4</td>
+<td>−4</td>
+<td>4</td>
+<td>−4</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Line P is exactly right on four days. Which line has the lower cost?</li>
+<li>In one sentence: what does this tell you about &quot;exactly right&quot; versus &quot;close to all&quot;?</li>
+</ol>
+<h2>E. What would the line miss?</h2>
+<p>In the video, the line for the Washington bikes knows only the temperature. For each day below, would the line probably be close, guess too many rides, or guess too few? Why?</p>
+<ol>
+<li>An ordinary Tuesday at 15 degrees.</li>
+<li>A day with heavy rain all day, at 20 degrees.</li>
+<li>A heatwave day at 35 degrees.</li>
+<li>A city marathon closes the streets on a 22-degree Sunday.</li>
+</ol>
+<h2>F. Undo the squares (optional)</h2>
+<p>A line's cost is 900. Remember, that is in &quot;squared cups&quot;.</p>
+<ol>
+<li>Roughly how many cups is a typical miss? (Hint: which number times itself makes 900?)</li>
+<li>A better line has a cost of 400. What is its typical miss?</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong></p>
+<ol>
+<li>Starting amount: 100 pesos. Slope: 20 pesos for every gigabyte. One step = one extra gigabyte.</li>
+<li>Starting amount: 1,000 shillings. Slope: 500 shillings for every hour. One step = one hour.</li>
+<li>Starting amount: 3 euros. Slope: 1 euro for every step, where one step = 10 minutes. (The slope always depends on what you call one step.)</li>
+<li>Starting amount: 20 centimetres. Slope: 2 centimetres <em>less</em> for every hour. A slope can go down, too: then the line falls instead of climbing.</li>
+</ol>
+<p><strong>B.</strong></p>
+<ol>
+<li>5 × 20 = 100, plus 20 to start: <strong>120 cones</strong>.</li>
+<li>5 × 30 = 150, plus 20: <strong>170 cones</strong>.</li>
+<li>Not really. The starting amount is just where the line crosses 0 degrees. If the shop never sees days that cold, the line has learned nothing about them. The bikes had the same issue: the intercept was &quot;what the line says at 0 degrees&quot;, not a normal day.</li>
+</ol>
+<p><strong>C.</strong></p>
+<ol>
+<li>Gaps: +10, −5, 0, −10, +5. The biggest misses are Monday and Thursday, 10 cups each, in opposite directions.</li>
+<li>+10 − 5 + 0 − 10 + 5 = <strong>0</strong>. Plain adding says the line is perfect, but it missed on four of the five days. Misses above and below the line cancel each other out.</li>
+<li>Squares: 100, 25, 0, 100, 25. Total 250, divided by 5 days: a cost of <strong>50</strong>.</li>
+</ol>
+<p><strong>D.</strong></p>
+<ol>
+<li>Line P: squares 0, 0, 0, 0, 400. Average <strong>80</strong>. Line Q: squares 16 on every day. Average <strong>16</strong>. <strong>Line Q</strong> has the lower cost.</li>
+<li>Hitting a few dots exactly doesn't matter much. One big miss, once squared, costs a lot, so the best line stays close to all of them.</li>
+</ol>
+<p><strong>E.</strong></p>
+<ol>
+<li>Probably close. It is the kind of day the line has seen many times.</li>
+<li>Too many. The line doesn't know about the rain, so it guesses a normal 20-degree day.</li>
+<li>Too many. In the real data, rides drop on the hottest days, but a straight line can't bend down.</li>
+<li>Hard to say, and that is the point: the line knows nothing about the marathon. Closed streets could mean far fewer rides, or a crowd of people riding to watch. Either way, the line just guesses a normal 22-degree day.</li>
+</ol>
+<p><strong>F.</strong></p>
+<ol>
+<li>30 × 30 = 900, so a typical miss is about <strong>30 cups</strong>.</li>
+<li>20 × 20 = 400, so about <strong>20 cups</strong>.</li>
+</ol>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

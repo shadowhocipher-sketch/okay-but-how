@@ -1,0 +1,62 @@
+/* Okay, But How? practice packs. Rooftop at blue hour: navy, amber, teal, cream. No outside fonts or scripts. */
+:root{--bg:#0e1424;--panel:#161f36;--line:#2b3a5e;--ink:#f1e9d6;--dim:#a9b3cc;--amber:#f6bb45;--teal:#48c7c9;--coral:#f08a6c;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0}
+main{max-width:860px;margin:0 auto;padding:8px 20px 40px}
+a{color:var(--teal)} a:hover{color:var(--amber)}
+h1{font:700 34px/1.2 var(--mono);margin:6px 0 10px;letter-spacing:-.5px}
+h2{font:700 21px/1.3 var(--mono);margin:34px 0 8px;color:var(--amber)}
+h3{font:700 17px/1.3 var(--mono);margin:24px 0 6px}
+.kicker{font:700 13px/1 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin:26px 0 6px}
+.lead{font-size:19px;color:var(--ink);margin:0 0 18px}
+.brand{font:700 15px/1 var(--mono);letter-spacing:1px;color:var(--ink)} .brand b{color:var(--amber)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:16px 20px 0}
+.top .home{font:700 14px/1 var(--mono);text-decoration:none}
+.hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-bottom:3px solid var(--amber)}
+.hero img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:50% 60%;image-rendering:pixelated;image-rendering:crisp-edges}
+.herotext{position:absolute;left:0;right:0;top:0;padding:22px 24px 60px;background:linear-gradient(#0e1424e6,#0e142400)}
+.brand.big{font-size:34px;margin:0 0 8px;text-shadow:3px 3px 0 #0e1424}
+.slogan{margin:0;font:700 16px/1.4 var(--mono);color:var(--ink);text-shadow:2px 2px 0 #0e1424}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 0}
+.card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink)}
+.card:hover,.card:focus{border-color:var(--amber);color:var(--ink)}
+.card .no{font:700 12px/1 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+.card .t{font:700 18px/1.25 var(--mono)}
+.card .p{font-size:15px;line-height:1.45;color:var(--dim)} .card .p b{color:var(--amber);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.btn,button{display:inline-block;padding:11px 16px;font:700 15px/1.2 var(--mono);text-decoration:none;border:2px solid var(--amber);border-radius:4px;background:var(--amber);color:#17130a;cursor:pointer}
+.btn:hover,button:hover{background:#ffd27a;color:#17130a}
+.btn.alt,.btn.ghost{background:transparent;color:var(--amber)} .btn.alt:hover,.btn.ghost:hover{background:#f6bb4522;color:var(--amber)}
+.btn.ghost{border-color:var(--teal);color:var(--teal)}
+.readme{background:var(--panel);border:2px solid var(--line);border-radius:4px;padding:6px 22px 12px}
+table{border-collapse:collapse;margin:12px 0 18px;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+th{background:#1d2947;font-family:var(--mono);font-size:14px}
+td.num,th.num{text-align:right;white-space:nowrap}
+code{font:15px/1.4 var(--mono);background:#1d2947;padding:1px 5px;border-radius:3px;color:#ffe2a8}
+pre{background:#0a0f1c;border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0;color:var(--ink);font-size:14.5px}
+hr{border:0;border-top:2px dashed var(--line);margin:28px 0}
+li{margin:4px 0} li>p{margin:4px 0}
+.worksheet{margin-top:44px;padding-top:6px;border-top:3px solid var(--amber)}
+.worksheet .wtitle{font-size:27px;color:var(--ink);margin-top:20px}
+.printbar{text-align:right;margin:14px 0 0}
+.printbar button{background:transparent;color:var(--teal);border-color:var(--teal);font-size:13.5px;padding:7px 12px}
+.printbar button:hover{background:#48c7c922;color:var(--teal)}
+details.answers{margin:34px 0 0;background:var(--panel);border:2px solid var(--line);border-radius:4px;padding:0 22px}
+details.answers>summary{cursor:pointer;font:700 18px/1.3 var(--mono);color:var(--amber);padding:16px 0;list-style-position:inside}
+details.answers[open]{padding-bottom:14px}
+footer{max-width:860px;margin:30px auto 0;padding:22px 20px 44px;border-top:1px solid var(--line);color:var(--dim);font-size:14.5px}
+footer p{margin:6px 0} footer strong{color:var(--ink);font-family:var(--mono)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (max-width:560px){html{font-size:16px} .files td:nth-child(2),.files th:nth-child(2){display:none} .files{display:table;width:100%} .readme{padding:4px 14px 10px} details.answers{padding:0 14px} h1{font-size:27px} .brand.big{font-size:25px} .herotext{padding:14px 16px 40px} .slogan{font-size:14px}}
+@media print{
+  html{background:#fff;color:#111;font-size:12.5pt} .noprint,footer{display:none!important} main{max-width:none;padding:0}
+  .worksheet{border:0;margin:0;padding:0} .worksheet .wtitle,h2,h3{color:#111} a{color:#111;text-decoration:none}
+  th{background:#eee} th,td{border-color:#888} code{background:#eee;color:#111} pre{background:#f4f4f4;border-color:#888} pre code{color:#111}
+  hr{border-top-color:#888} details.answers{background:#fff;border:1px solid #888;break-before:page} details.answers>summary{color:#111}
+  table{display:table}
+}

@@ -1,0 +1,9 @@
+name,sunny_window,watered_weekly,pot,result
+Basil,yes,yes,blue,thrived
+Parsley,yes,yes,red,thrived
+Aloe,yes,no,blue,thrived
+Mint,yes,no,red,died
+Orchid,no,yes,blue,died
+Tomato,no,yes,red,died
+Chilli,no,no,red,died
+Rosemary,no,no,blue,died

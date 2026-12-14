@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Random forests · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: draw the piles yourself, grow a small forest, and watch the vote beat a single tree.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 11 · Practice pack</p>
+<h1>Random forests</h1>
+<p class="lead">Grow a Forest: draw the piles yourself, grow a small forest, and watch the vote beat a single tree.</p>
+<p class="btns"><a class="btn" href="1_Grow_a_Forest.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson11_practice_pack.zip" download>Download everything (.zip, 24 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Grow_a_Forest.html">1_Grow_a_Forest.html</a></strong>: open it in any browser. Draw a pile by hand, putting each plant back, then grow forests on Mia's plant club, watch the vote beat a single tree, see which features the forest ranks first, and unlock the test set once. 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_forest_lab.py">3_forest_lab.py</a></strong> with <strong><a href="club.csv">club.csv</a></strong>: optional. A random forest from scratch in about 110 lines of Python, with five experiments. No packages needed.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Grow_a_Forest.html">1_Grow_a_Forest.html</a></td><td>Interactive page: opens in your browser</td><td class="num">49 KB</td></tr><tr><td><a href="3_forest_lab.py" download>3_forest_lab.py</a></td><td>Python script</td><td class="num">6 KB</td></tr><tr><td><a href="club.csv" download>club.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">18 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 11 worksheet: random forests</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 11. About 15 minutes. Cover the answers at the bottom. Every example here is made up.</p>
+<h2>A. Draw a pile, putting each card back</h2>
+<p>A teacher has eight quiz cards, numbered 1 to 8. To make a practice set, she draws a card, writes its number down, puts it back, and draws again, eight times. She gets:</p>
+<pre><code>3  7  3  1  8  3  5  7
+</code></pre>
+<ol>
+<li>Which cards came up more than once?</li>
+<li>Which cards were left out?</li>
+<li>How many cards are in the practice set? Why not fewer?</li>
+<li>She makes a second practice set the same way. Will it leave out the same cards?</li>
+</ol>
+<h2>B. Three crowds</h2>
+<p>A city wants to guess tomorrow's rain: yes or no. It can ask one of three crowds of fifty forecasters, and go with the majority.</p>
+<table>
+<thead>
+<tr>
+<th>Crowd</th>
+<th>Who is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fifty people who all copy the same weather app</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fifty forecasters who each look at different clues, and who are each right more often than not</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fifty people who flip a coin</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Which crowd's vote is likely to beat one good forecaster?</li>
+<li>What goes wrong with each of the other two crowds?</li>
+</ol>
+<h2>C. How many features per question?</h2>
+<p>A common starting point for a forest that sorts things into categories: let each question choose from about the square root of the number of features. How many is that for:</p>
+<ol>
+<li>9 features</li>
+<li>25 features</li>
+<li>100 features</li>
+<li>6 features</li>
+</ol>
+<h2>D. Read the ranking</h2>
+<p>An ice-cream stand grew a forest to guess which days it sells out. The forest ranks the features like this:</p>
+<pre><code>temperature        ################  45%
+day of the week    ########          22%
+umbrellas sold     ######            17%
+school holiday     ####              11%
+colour of the sign #                  5%
+</code></pre>
+<ol>
+<li>The stand's sign is repainted every month. Is its colour likely to matter? What does the ranking say?</li>
+<li>Umbrellas sold ranks third. Should the stand sell umbrellas to sell out more often? What could be going on instead?</li>
+</ol>
+<h2>E. Choose the settings</h2>
+<p>Lena tries forests on her validation data. Right answers out of 200:</p>
+<table>
+<thead>
+<tr>
+<th>Trees</th>
+<th>Depth</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>to the end</td>
+<td>158</td>
+</tr>
+<tr>
+<td>100</td>
+<td>to the end</td>
+<td>164</td>
+</tr>
+<tr>
+<td>500</td>
+<td>to the end</td>
+<td>165</td>
+</tr>
+<tr>
+<td>100</td>
+<td>3 questions</td>
+<td>151</td>
+</tr>
+<tr>
+<td>100</td>
+<td>6 questions</td>
+<td>167</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Which settings should she keep?</li>
+<li>Going from 100 to 500 trees gained one right answer. Is it worth it?</li>
+<li>When does she look at her test data, and how often?</li>
+</ol>
+<h2>F. Spot the problem</h2>
+<p>Omar grows &quot;a forest&quot; of fifty trees to guess which emails are spam. Every tree learns from all the emails, in the same order, and every question may choose from every feature. His forest does exactly as well as one tree. Why? What two changes would fix it?</p>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1. Card 3 (three times) and card 7 (twice). 2. Cards 2, 4 and 6. 3. Eight, the same size as the deck: each tree in a forest learns from a pile as big as the original, but with some cards twice and some not at all. 4. Almost surely not. Each draw is random, so each set leaves out a different handful, about a third of the cards each time.</p>
+<p><strong>B.</strong> 1. Crowd 2. 2. Crowd 1 makes the same mistakes together: fifty copies of one opinion are one opinion. Crowd 3 is no better than a coin flip, and a vote of coin flips is still a coin flip. A vote helps when the members differ, so their mistakes differ, and when each one beats a coin flip.</p>
+<p><strong>C.</strong> 1. 3. 2. 5. 3. 10. 4. About 2 (the square root of 6 is about 2.4). It is a starting point: try a few values on the validation data.</p>
+<p><strong>D.</strong> 1. Probably not, and the ranking agrees: it is last. 2. No. The ranking shows what helped to predict, not what causes a sell-out. People buy umbrellas on rainy days, and rain probably keeps ice-cream buyers away, so umbrellas sold works as a clue about the weather. Selling more umbrellas would not change the weather.</p>
+<p><strong>E.</strong> 1. 100 trees, 6 questions deep: the most right on validation. 2. Rarely. More trees rarely hurt, but past a few hundred the score barely moves and every tree costs time. 3. Once, at the very end, after the settings are chosen.</p>
+<p><strong>F.</strong> All fifty trees come out the same, so the vote is one tree's answer, fifty times. Fix: give each tree its own random draw of the emails (same size, putting each back), and let each question choose from only a few random features.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

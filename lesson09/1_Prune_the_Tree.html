@@ -1,0 +1,352 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prune the Tree · Okay, But How?</title>
+<style>
+@font-face{font-family:"OK Pixel";src:url(data:font/ttf;base64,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ZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVkASxk/gxkyGT+cGRkZP7UyMhkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRVkZGRkZGRkZGRkZGQB9AJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gzIZMj+DGRkZGRk/gxkZGRkZP4MZAEsZP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABAAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AAARNTMVITUzFQU1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MyMhk/gxkZGRkZP4MZGRkZGT+DGTIyP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1IRVkASz+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+cAEsAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAkAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFQc1MxUHNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAOAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3AAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWQBLP5wZAEsZP4MZAEsZP4MZAEsZP4MZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAwAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFTM1MxUFNTMVMzUzFQU1MxUhNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAfQCvAADAAcACwAPABMAFwAbAAATNSEVBTUzFQc1MxUVNSEVFTUzFQc1MxUFNSEVZAGQ/gxkZGQBLGRkZP4MAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAHAAAAAAH0ArwAAwAHAAsADwATABcAGwAAETUhFQU1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQH0/tRkZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAA0AAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzAAARNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP5wASwCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAA0AAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzAAARNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUHNTMVZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP5wZGRkyGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAQAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwAAETUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFWQBLGT+DGQBLGT+DGQBLGT+DGRkZGRk/gxkZGRkZP4MyGTI/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFSE1MxUFNTMVMzUzFQc1MxUHNTMVMzUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gxkASxk/nBkZGTIZMhkZGT+cGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAKAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwAAETUzFSE1MxUFNTMVITUzFQU1MxUzNTMVBzUzFQc1MxUHNTMVBzUzFWQBLGT+DGQBLGT+cGRkZMhkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1IRUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRUB9GRkyGTIZMhkyGRkAfQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUVNTMVBTUhFQU1MxUhNTMVBTUhFWQBLGT+cAGQ/gxkASxk/nABkAGQZGRkZGRkZGRkZGRkZGRkZAAKAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUhFWRkZGQBkP5wZAEsZP4MZAEsZP4MZAEsZP4MAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAUAAAAAAZAB9AADAAcACwAPABMAABM1IRUFNTMVBzUzFQc1MxUVNSEVZAEs/nBkZGRkZAEsAZBkZGRkZGRkZGRkZGRkZAAKAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwAAATUzFQc1MxUFNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUhFQGQZGRk/nABkP4MZAEsZP4MZAEsZP4MZAEsZP5wAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUFNTMVITUzFQU1IRUFNTMVFTUhFWQBLP5wZAEsZP4MAfT+DGQBLAGQZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAGQArwAAwAHAAsADwATABcAGwAAEzUzFQU1MxUHNSEVBTUzFQc1MxUHNTMVBzUzFcjI/tRkyAGQ/tRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAA/zgB9AH0AAMABwALAA8AEwAXABsAHwAjACcAABM1IRUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVBzUzFQU1IRVkAZD+DGQBLGT+DGQBLGT+DGQBLGT+cAGQZGT+cAEsAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkZGRkAZD+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABgAAAAAAZAK8AAMABwALAA8AEwAXAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZGRkZGRkZAJYZGTIZGRkZGRkZGRkZGRkZGQACQAA/zgBLAK8AAMABwALAA8AEwAXABsAHwAjAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUFNTMVMzUzFQc1MxXIZGRkZGRkZGRkZGT+1GRkZMhkAlhkZMhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAsAAAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1MxUHNTMVBzUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVZGRkZGTIZP5wZGRk/tTIyGRkZP7UZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAK8AfQAAwAHAAsADwATABcAGwAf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ZGRkyGTIZMhkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGTIZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVFTUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVZGRkZGRkZGRkZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUHNTMVBzUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWRkyGRkZP7UZGRkyGTIZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTM1MxUFNTMVMzUzFQc1MxUHNTMVBzUzFQc1MxUzNTMVBTUzFTM1MxXIyGT+DMjIZMhkyGTIZMhkyMj+DGTIyAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNTMVMzUzFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUzFTM1MxVkZGRk/tRkZGT+cAH0/nBkZGT+cAH0/nBkZGT+1GRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAABkAfQCWAADAAcACwAPABMAFwAbAB8AIwAAETUzFTM1MxUzNTMVBTUhFQU1IRUFNSEVBTUzFTM1MxUzNTMVZGRkZGT+cAEs/nAB9P5wASz+cGRkZGRkAfRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAEAAAEsAGQBkAADAAARNTMVZAEsZGQAAAMAAAAAAfQAZAADAAcACwAAMTUzFTM1MxUzNTMVZGRkZGRkZGRkZGQAAAUAAABkAfQCWAADAAcACwAPABMAABM1MxUVNTMVBTUhFQc1MxUHNTMVyGRk/nAB9MhkyGQB9GRkZGRkZGRkZGRkZGRkAAAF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AScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkBOgE7ATwBPQE+AT8BQAFBAUIBQwFEAUUBRgFHAUgBSQFKAUsBTAFNAU4BTwFQAVEBUgFTAVQBVQFWAVcBWAFZAVoBWwFcAV0BXgFfAWABYQFiAWMBZAFlAWYBZwFoAWkBagFrBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDYxBXUwMDYyBXUwMDYzBXUwMDY0BXUwMDY1BXUwMDY2BXUwMDY3BXUwMDY4BXUwMDY5BXUwMDZBBXUwMDZCBXUwMDZDBXUwMDZEBXUwMDZFBXUwMDZGBXUwMDcwBXUwMDcxBXUwMDcyBXUwMDczBXUwMDc0BXUwMDc1BXUwMDc2BXUwMDc3BXUwMDc4BXUwMDc5BXUwMDdBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDJFBXUwMDJDBXUwMDIxBXUwMDNGBXUwMDI3BXUyMDE5BXUyMDE4BXUwMDIyBXUyMDFDBXUyMDFEBXUwMDNBBXUwMDNCBXUwMDJEBXUyMDEzBXUyMDE0BXUwMDJCBXUwMDNEBXUwMDJGBXUwMDI4BXUwMDI5BXUwMDI2BXUwMDI1BXUwMDIzBXUwMDJBBXUwMEI3BXUyMDI2BXUyMTkyBXUyMTkwBXUyMTkxBXUyMTkzBXUyNzEzBXUyNzE3BXUwMEJEBXUwMDQwBXUwMDI0BXUwMDVGBXUwMDNFBXUwMDNDBXUwMDdDBXUwMDVCBXUwMDVEBXUyNDYwBXUyNDYxBXUyNDYyAAA=)}
+:root{--bg:#1a1c2c;--p:#252c56;--ink:#f4f4f4;--mute:#a3b8d0;--acc:#ffcd75;--bad:#ff6b7a;--ok:#a7f070;--blue:#41a6f6;--pur:#d59cff;--edge:#566c9c;--row:#333c6b;--deep:#11131f;--green:#38b764;--pink:#f08bd0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:28px 16px 60px}h1,h2,h3,button,.big{font-family:"OK Pixel",monospace;font-weight:400}
+h1{font-size:44px;margin:0;color:var(--acc)}h2{font-size:30px;margin:0 0 10px}h3{font-size:22px;margin:22px 0 8px;color:var(--acc)}
+.card{background:var(--p);border:4px solid var(--ink);box-shadow:6px 6px 0 #0b0c16;padding:20px;margin:24px 0}
+.tag{margin:0 0 4px;color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+button{font-size:22px;background:var(--acc);color:#1a1c2c;border:4px solid var(--ink);padding:8px 18px;cursor:pointer;box-shadow:4px 4px 0 #0b0c16;margin:6px 10px 6px 0;text-align:left}
+button.alt{background:var(--deep);color:var(--ink)}button.sm{font-size:18px;padding:5px 12px;border-width:3px;box-shadow:3px 3px 0 #0b0c16}
+button[aria-pressed="true"].tog{background:var(--acc);color:#1a1c2c}button.tog{background:var(--deep);color:var(--ink)}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.tgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}.tgrid>*{min-width:0}
+@media(max-width:760px){.tgrid{grid-template-columns:1fr}h1{font-size:34px}h2{font-size:26px}}
+.rule{background:var(--deep);padding:10px 14px;border-left:6px solid var(--acc);margin:0 0 14px}
+.big{font-size:34px;margin:2px 0 6px;line-height:1.2}
+.meter{height:16px;background:var(--deep);border:3px solid var(--edge);margin:0 0 10px}.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+.meter.g i{background:var(--pur)}
+.small{font-size:15px}.mute{color:var(--mute)}.ok{color:var(--ok)}.bad{color:var(--bad)}.fb{min-height:1.5em}
+label{display:block;font-weight:600;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;margin:2px 0 8px}
+.goals{list-style:none;padding:0;margin:0}.goals li{padding:6px 10px 6px 34px;margin:6px 0;background:var(--row);border-left:6px solid var(--edge);position:relative;font-size:16px}
+.goals li::before{content:"";position:absolute;left:10px;top:11px;width:12px;height:12px;border:2px solid var(--mute)}
+.goals li.done{border-color:var(--ok)}.goals li.done::before{background:var(--ok);border-color:var(--ok)}
+.hint{display:block;color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:15px}
+/* cakes */
+.ck{display:inline-block;width:34px;height:31px;vertical-align:middle;flex:none}.ck svg{width:100%;height:100%;display:block}
+.pile{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 6px;min-height:31px}
+.mix{display:grid;grid-template-columns:repeat(4,minmax(0,76px));gap:8px;margin:6px 0 10px}
+button.cb{width:100%;aspect-ratio:10/9;padding:4px;margin:0;background:var(--deep);border:3px solid var(--edge);box-shadow:3px 3px 0 #0b0c16;color:#a3b8d0}
+button.cb svg{width:100%;height:100%;display:block;pointer-events:none}
+.lg{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:15px;color:var(--mute)}
+.sw{display:inline-block;width:16px;height:10px}
+table.ct{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 4px}table.ct th,table.ct td{padding:4px 6px;border-bottom:2px solid var(--row);text-align:left;vertical-align:middle}
+table.ct th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+table.ct tr.best td{background:rgba(167,240,112,.12)}
+.tw{overflow-x:auto}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sides>*{min-width:0}
+@media(max-width:520px){.sides{grid-template-columns:1fr}}
+.side{background:var(--deep);border:3px solid var(--edge);padding:8px 10px}
+.num{font-family:"OK Pixel",monospace;font-size:24px;color:var(--acc)}
+/* trees */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:12px;padding-left:14px;border-left:3px solid var(--edge)}
+.tree li{margin:6px 0}
+.br{display:inline-block;min-width:32px;color:var(--mute);font-size:14px}
+.nd{display:inline-block;background:var(--deep);border:3px solid var(--acc);padding:4px 10px;font:15px/1.35 system-ui,"Segoe UI",sans-serif;color:var(--ink);text-align:left;box-shadow:none;margin:0;max-width:calc(100% - 40px);vertical-align:top}
+.nd b{font-weight:700}.nd .c{display:block;color:var(--mute);font-size:13px}
+.nd.leaf{border-color:var(--edge)}.nd.leaf.rose b{color:var(--ok)}.nd.leaf.flop b{color:var(--bad)}
+button.nd{cursor:pointer;box-shadow:3px 3px 0 #0b0c16}button.nd .act{display:block;color:var(--acc);font-size:13px}
+button.nd.wascut{border-style:dashed;border-color:var(--pur)}
+.score{display:flex;flex-wrap:wrap;gap:10px 26px;margin:8px 0}
+.newrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.nc{width:66px;background:var(--deep);border:3px solid var(--edge);padding:2px 2px 3px;text-align:center;font-size:11px;line-height:1.15;color:var(--mute)}
+.nc .ck{width:40px;height:36px}.nc.right{border-color:var(--ok)}.nc.wrong{border-color:var(--bad)}
+.nc i{display:block;font-style:normal;font-weight:700}.nc.right i{color:var(--ok)}.nc.wrong i{color:var(--bad)}
+details{margin:10px 0}summary{cursor:pointer;color:var(--mute)}
+table.ct td.n{white-space:nowrap}
+@media(max-width:520px){table.ct{font-size:13px}table.ct th{font-size:11px;letter-spacing:0}table.ct th,table.ct td{padding:4px 3px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="sR" viewBox="0 0 40 36" shape-rendering="crispEdges"><rect x="2" y="31" width="36" height="4" fill="currentColor"/><rect x="7" y="13" width="26" height="18" fill="#ffcd75"/><rect x="9" y="9" width="22" height="4" fill="#ffcd75"/><rect x="13" y="6" width="14" height="3" fill="#ffcd75"/><rect x="7" y="21" width="26" height="3" fill="#e39a3b"/><rect x="13" y="6" width="14" height="2" fill="#fff1c9"/></symbol>
+<symbol id="sF" viewBox="0 0 40 36" shape-rendering="crispEdges"><rect x="2" y="31" width="36" height="4" fill="currentColor"/><rect x="5" y="25" width="30" height="6" fill="#b5793c"/><rect x="14" y="25" width="12" height="2" fill="#7a4b22"/><rect x="5" y="28" width="30" height="1" fill="#8f5a2a"/></symbol>
+</defs></svg>
+<main>
+<p class="tag">Okay, But How? · lesson 9 practice</p>
+<h1>Prune the Tree</h1>
+<p>A weekend baking class in Vienna baked twenty sponge cakes. Some <b>rose</b>, some <b>flopped</b>. The class, the cakes and all the numbers are made up for this practice. For every cake we know three things: was the oven fully heated, was the baking powder fresh, and was the batter mixed in a green bowl or a pink one?</p>
+<p>Your job: measure how mixed a pile of cakes is, let that number pick the tree's questions, and then decide when the tree should stop asking.</p>
+<p><span class="lg"><span class="ck"><svg viewBox="0 0 40 36"><use href="#sR"/></svg></span>rose</span><span class="lg"><span class="ck"><svg viewBox="0 0 40 36"><use href="#sF"/></svg></span>flopped</span><span class="lg"><span class="sw" style="background:var(--green)"></span><span class="sw" style="background:var(--pink)"></span>plate colour = the bowl it was mixed in</span></p>
+
+<section class="card">
+<h2>1. Mix a pile</h2>
+<div class="tgrid">
+ <div>
+  <p>Click a cake to flip it between rose and flopped. Two rulers score how mixed the pile is.</p>
+  <p class="small mute">Pile size:</p>
+  <button class="sm tog" id="n8" aria-pressed="true">8 cakes</button><button class="sm tog" id="n4" aria-pressed="false">4 cakes</button>
+  <div class="mix" id="mix" role="group" aria-label="The pile: click a cake to flip it"></div>
+  <p class="small" id="mixCount" aria-live="polite"></p>
+ </div>
+ <div>
+  <p class="tag">Entropy: 0 = pure, 1 = fifty-fifty</p>
+  <p class="big" id="eV">0</p><div class="meter"><i id="eB"></i></div>
+  <p class="tag">Gini: 0 = pure, 0.5 = fifty-fifty</p>
+  <p class="big" id="gV">0</p><div class="meter g"><i id="gB"></i></div>
+  <p class="small mute">Gini is the chance that two cakes, picked at random (the first one put back), turned out differently.</p>
+  <h3>Challenges</h3>
+  <ul class="goals">
+   <li id="g1">Make the pile pure: both rulers at 0</li>
+   <li id="g2">Make it as mixed as a pile can get: entropy 1, Gini 0.5</li>
+   <li id="g3">Copy the sunny pile from the video: eight cakes, exactly one odd one out<span class="hint">The video's plants scored about 0.54 and 0.22.</span></li>
+   <li id="g4">Make a 4-cake pile that scores the same as 6 rose and 2 flopped<span class="hint">Build 6 and 2 with eight cakes first and note the score.</span></li>
+  </ul>
+ </div>
+</div>
+<details><summary>For the curious: how the two scores are worked out</summary>
+<p class="small">Gini: one minus the chance that two picks match. With a share <i>p</i> of risen cakes, that is 1 &minus; <i>p</i>&sup2; &minus; (1 &minus; <i>p</i>)&sup2;. Entropy adds up, for each kind, its share times how surprised you are to see that kind: &minus;<i>p</i>&nbsp;log<sub>2</sub>&nbsp;<i>p</i> &minus; (1 &minus; <i>p</i>)&nbsp;log<sub>2</sub>&nbsp;(1 &minus; <i>p</i>). You never need these here: the page does the sums.</p>
+</details>
+</section>
+
+<section class="card">
+<h2>2. Pick the first question</h2>
+<p>Here are all twenty cakes. The tree may ask one of three questions first. Try each one: it splits the cakes into a <b>yes</b> pile and a <b>no</b> pile. The score after the question is the average of the two piles, where the bigger pile counts for more. The <b>drop</b> from before to after is what the tree is after.</p>
+<div class="tw"><table class="ct" id="all"><thead><tr><th>Oven</th><th>Powder</th><th>Bowl</th><th>Cakes</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute">The ruler:</p>
+<button class="sm tog" id="rE" aria-pressed="true">Entropy</button><button class="sm tog" id="rG" aria-pressed="false">Gini</button>
+<p class="small mute">The question:</p>
+<div id="qBtns"></div>
+<div id="split" aria-live="polite"></div>
+<h3>Your results</h3>
+<div class="tw"><table class="ct" id="qTab"><thead><tr><th>Question</th><th>Entropy after</th><th>Entropy drop</th><th>Gini after</th><th>Gini drop</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute">On the entropy ruler, the drop has a name: the <b>information gain</b>.</p>
+<div id="pickBox" hidden>
+ <p>Which question should the tree ask first?</p>
+ <div id="pickBtns"></div>
+ <p class="fb" id="pickFb" aria-live="polite"></p>
+</div>
+<ul class="goals">
+ <li id="g5">Try all three questions on the entropy ruler</li>
+ <li id="g6">Pick the question the tree asks first</li>
+ <li id="g7">Switch to the Gini ruler and try all three again: does it agree?</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>3. Stop early</h2>
+<p>Now the tree grows by itself: at every pile it asks the question with the biggest drop, until the pile is pure. Two settings can stop it sooner. We also kept <b>ten new cakes</b> aside that the tree never sees while it grows. Their score tells you how the tree does on cakes it has not met.</p>
+<div class="tgrid">
+ <div>
+  <label for="dep">Most questions in a row: <span id="depV"></span></label>
+  <input id="dep" type="range" min="1" max="3" step="1" value="1">
+  <label for="mn">Fewest cakes allowed in a leaf: <span id="mnV"></span></label>
+  <input id="mn" type="range" min="1" max="5" step="1" value="1">
+  <ul class="tree" id="t3"></ul>
+ </div>
+ <div>
+  <div class="score" aria-live="polite">
+   <div><p class="tag">Old cakes (it grew on these)</p><p class="big" id="o3"></p></div>
+   <div><p class="tag">New cakes (kept aside)</p><p class="big" id="v3"></p></div>
+  </div>
+  <p class="tag">The ten new cakes</p>
+  <div class="newrow" id="nr3"></div>
+  <h3>Settings you tried</h3>
+  <div class="tw"><table class="ct" id="log3"><thead><tr><th>In a row</th><th>Fewest in a leaf</th><th>Old</th><th>New</th></tr></thead><tbody></tbody></table></div>
+  <ul class="goals">
+   <li id="g8">Let the tree grow all the way: every leaf pure, 20 of 20 old cakes right. How does it do on new cakes?</li>
+   <li id="g9">Find a setting that gets 9 of the 10 new cakes right</li>
+   <li id="g10">Stop it early both ways: once with the first slider, once with the second slider alone</li>
+  </ul>
+  <p class="fb small" id="fb3"></p>
+ </div>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Cut back afterwards</h2>
+<p>The other way to prune: let the tree grow all the way, then cut back the branches that don't help on the new cakes. Click a question to cut its branch: it becomes a leaf that says what most of its cakes did. Click it again to let it grow back. The first question stays.</p>
+<div class="tgrid">
+ <div><ul class="tree" id="t4"></ul></div>
+ <div>
+  <div class="score" aria-live="polite">
+   <div><p class="tag">Old cakes</p><p class="big" id="o4"></p></div>
+   <div><p class="tag">New cakes</p><p class="big" id="v4"></p></div>
+   <div><p class="tag">Questions left</p><p class="big" id="k4"></p></div>
+  </div>
+  <p class="tag">The ten new cakes</p>
+  <div class="newrow" id="nr4"></div>
+  <p class="fb small" id="fb4" aria-live="polite"></p>
+  <ul class="goals">
+   <li id="g11">Make one cut that raises the score on the new cakes</li>
+   <li id="g12">Reach 9 of 10 new cakes right</li>
+   <li id="g13">Reach 9 of 10 with only two questions left<span class="hint">A branch that changes nothing on the new cakes doesn't help: cut it too, and the tree gets simpler for free.</span></li>
+  </ul>
+  <button class="sm alt" id="reset4">Grow it all back</button>
+ </div>
+</div>
+</section>
+
+<section class="card">
+<h2>What you just did</h2>
+<p>You put a number on "mixed" with two rulers, and both picked the same first question: the one with the biggest drop. The tree that kept asking until every leaf was pure got all twenty old cakes right and only half of the new ones, because the colour of the bowl told it nothing real. Stopping early, or cutting back afterwards, gave a smaller tree that did better on cakes it had never seen. And you chose the setting by trying a few on cakes kept aside, the same way K was chosen in lesson 4.</p>
+<p class="small mute">More practice: <b>2_Worksheet.md</b> has short exercises with answers. For the curious, <b>3_tree_lab.py</b> does the same in Python. Next lesson: K-means, grouping things when nobody gives us any answers.</p>
+</section>
+<footer>Made for "Okay, But How?" with Sam &amp; Mia. All data on this page is invented.</footer>
+</main>
+<script>
+"use strict";
+// Twenty made-up cakes: o = oven fully heated, p = fresh baking powder, b = green bowl (else pink), r = rose (else flopped).
+const C=(o,p,b,r,k)=>Array.from({length:k},()=>({o,p,b,r}));
+const OLD=[...C(1,1,1,1,5),...C(1,1,0,1,3),...C(1,0,0,1,1),...C(1,0,1,0,3),...C(0,1,0,0,5),...C(0,0,0,1,1),...C(0,0,1,0,2)];
+// Ten more made-up cakes, kept aside: the tree never grows on them.
+const NEW=[...C(1,1,1,1,2),...C(1,1,0,1,2),...C(1,0,0,0,3),...C(0,1,1,1,1),...C(0,0,0,0,1),...C(0,0,1,0,1)];
+const Q={o:"Oven fully heated?",p:"Fresh baking powder?",b:"Green bowl?"}, KEYS=["o","p","b"];
+const $=id=>document.getElementById(id);
+const ent=(r,n)=>{if(!n||!r||r===n)return 0;const p=r/n;return -(p*Math.log2(p)+(1-p)*Math.log2(1-p));};
+const gin=(r,n)=>{if(!n)return 0;const p=r/n;return 2*p*(1-p);};
+const roseOf=rows=>rows.filter(x=>x.r).length;
+const f2=v=>(Math.round(v*100+1e-9)/100).toFixed(2);
+const plate=x=>x.b?"var(--green)":"var(--pink)";
+const cake=(r,col)=>`<span class="ck" style="color:${col}"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#${r?"sR":"sF"}"/></svg></span>`;
+const done=(id,ok)=>{if(ok)$(id).classList.add("done");};
+
+// ---------- 1. Mix a pile ----------
+let size=8, pile=[1,1,1,1,1,1,1,1];
+const mix=$("mix"); let mixBtns=[];
+function buildMix(){
+  mix.innerHTML=""; mixBtns=[];
+  for(let i=0;i<size;i++){
+    const b=document.createElement("button"); b.className="cb"; b.type="button";
+    b.innerHTML='<svg viewBox="0 0 40 36" aria-hidden="true"><use href="#sR"/></svg>';
+    b.addEventListener("click",()=>{pile[i]=1-pile[i];drawMix();});
+    mix.appendChild(b); mixBtns.push(b);
+  }
+}
+function drawMix(){
+  const n=size, r=pile.slice(0,n).reduce((a,b)=>a+b,0), e=ent(r,n), g=gin(r,n);
+  mixBtns.forEach((b,i)=>{b.querySelector("use").setAttribute("href",pile[i]?"#sR":"#sF");b.setAttribute("aria-label",`Cake ${i+1}: ${pile[i]?"rose":"flopped"}. Click to flip.`);});
+  $("mixCount").textContent=`${r} rose, ${n-r} flopped`;
+  $("eV").textContent=f2(e); $("gV").textContent=f2(g);
+  $("eB").style.width=(e*100)+"%"; $("gB").style.width=(g/0.5*100)+"%";
+  done("g1",r===0||r===n); done("g2",2*r===n);
+  done("g3",n===8&&(r===1||r===7));
+  done("g4",n===4&&(r===1||r===3));
+}
+function setSize(n){
+  size=n; $("n8").setAttribute("aria-pressed",n===8); $("n4").setAttribute("aria-pressed",n===4);
+  pile=Array(8).fill(1); buildMix(); drawMix();
+}
+$("n8").addEventListener("click",()=>setSize(8)); $("n4").addEventListener("click",()=>setSize(4));
+setSize(8);
+
+// ---------- 2. Pick the first question ----------
+(function(){                                   // the table of all twenty cakes, grouped
+  const groups=[];
+  for(const x of OLD){let g=groups.find(g=>g.o===x.o&&g.p===x.p&&g.b===x.b);if(!g){g={o:x.o,p:x.p,b:x.b,rows:[]};groups.push(g);}g.rows.push(x);}
+  $("all").tBodies[0].innerHTML=groups.map(g=>`<tr><td>${g.o?"fully heated":"not yet hot"}</td><td>${g.p?"fresh":"old"}</td><td>${g.b?"green":"pink"}</td><td><div class="pile" style="margin:0">${g.rows.map(x=>cake(x.r,plate(x))).join("")}</div></td></tr>`).join("");
+})();
+let ruler="E", curQ=null; const tried={E:new Set(),G:new Set()};
+const qb=$("qBtns");
+KEYS.forEach(k=>{const b=document.createElement("button");b.className="sm tog";b.id="q_"+k;b.setAttribute("aria-pressed","false");b.textContent=Q[k];b.addEventListener("click",()=>{curQ=k;drawSplit();});qb.appendChild(b);});
+function setRuler(r){ruler=r;$("rE").setAttribute("aria-pressed",r==="E");$("rG").setAttribute("aria-pressed",r==="G");drawSplit();}
+$("rE").addEventListener("click",()=>setRuler("E")); $("rG").addEventListener("click",()=>setRuler("G"));
+function after(rows,k,imp){const a=rows.filter(x=>x[k]),b=rows.filter(x=>!x[k]);return (a.length*imp(roseOf(a),a.length)+b.length*imp(roseOf(b),b.length))/rows.length;}
+function drawSplit(){
+  KEYS.forEach(k=>$("q_"+k).setAttribute("aria-pressed",curQ===k));
+  const imp=ruler==="E"?ent:gin, nm=ruler==="E"?"Entropy":"Gini", before=imp(10,20);
+  if(!curQ){$("split").innerHTML=`<p class="small mute">All twenty cakes together: 10 rose, 10 flopped. ${nm} before any question: <b>${f2(before)}</b>. Pick a question.</p>`;return;}
+  tried[ruler].add(curQ);
+  const yes=OLD.filter(x=>x[curQ]), no=OLD.filter(x=>!x[curQ]), aft=after(OLD,curQ,imp);
+  const side=(lab,rows)=>{const r=roseOf(rows);return `<div class="side"><p class="tag">${lab}: ${rows.length} cakes</p><div class="pile">${rows.map(x=>cake(x.r,plate(x))).join("")}</div><p class="small">${r} rose, ${rows.length-r} flopped &middot; ${nm} <span class="num">${f2(imp(r,rows.length))}</span></p></div>`;};
+  $("split").innerHTML=`<p class="small">${nm} before: <b>${f2(before)}</b></p><div class="sides">${side("Yes",yes)}${side("No",no)}</div>
+   <p>${nm} after, the bigger pile counting for more: <span class="num">${f2(aft)}</span> &nbsp; Drop: <span class="num">${f2(before-aft)}</span>${curQ==="b"?' <span class="mute small">(each pile is still half and half: this question tells the tree nothing)</span>':""}</p>`;
+  drawTable();
+}
+function drawTable(){
+  const rows=KEYS.filter(k=>tried.E.has(k)||tried.G.has(k));
+  $("qTab").tBodies[0].innerHTML=rows.map(k=>{
+    const e=tried.E.has(k)?[f2(after(OLD,k,ent)),f2(1-after(OLD,k,ent))]:["&ndash;","&ndash;"];
+    const g=tried.G.has(k)?[f2(after(OLD,k,gin)),f2(0.5-after(OLD,k,gin))]:["&ndash;","&ndash;"];
+    return `<tr><td>${Q[k]}</td><td>${e[0]}</td><td>${e[1]}</td><td>${g[0]}</td><td>${g[1]}</td></tr>`;}).join("");
+  done("g5",tried.E.size===3); done("g7",tried.G.size===3);
+  if(tried.E.size===3||tried.G.size===3) $("pickBox").hidden=false;
+}
+KEYS.forEach(k=>{const b=document.createElement("button");b.className="sm alt";b.textContent=Q[k];b.addEventListener("click",()=>{
+  if(k==="o"){$("pickFb").innerHTML='<span class="ok">Yes.</span> "Oven fully heated?" has the biggest drop on both rulers. Inside each pile, the tree then asks again, with the same rule.';done("g6",true);}
+  else if(k==="p") $("pickFb").innerHTML='<span class="bad">Not quite.</span> Fresh baking powder helps a little, but compare its drop with the oven&rsquo;s.';
+  else $("pickFb").innerHTML='<span class="bad">No.</span> The bowl colour drops the score by zero: both piles stay fifty-fifty.';
+});$("pickBtns").appendChild(b);});
+drawSplit();
+
+// ---------- the tree: grow it, score it, draw it ----------
+function grow(rows,depth,minLeaf,path=""){
+  const r=roseOf(rows), n=rows.length, node={r,n,path};
+  if(depth===0||r===0||r===n) return node;
+  let best=null;
+  for(const k of KEYS){
+    const a=rows.filter(x=>x[k]), b=rows.filter(x=>!x[k]);
+    if(a.length<minLeaf||b.length<minLeaf) continue;   // a leaf would get too few cakes
+    const s=after(rows,k,ent); if(s>=ent(r,n)-1e-12) continue;   // no drop, no question
+    if(!best||s<best.s-1e-12) best={s,k,a,b};
+  }
+  if(!best) return node;
+  node.k=best.k; node.yes=grow(best.a,depth-1,minLeaf,path+"y"); node.no=grow(best.b,depth-1,minLeaf,path+"n");
+  return node;
+}
+const says=node=>2*node.r>node.n?1:0;          // what most of the leaf's cakes did (no ties happen in these trees)
+const isQ=(node,cut)=>!!node.k&&!cut.has(node.path);
+function predict(node,x,cut){while(isQ(node,cut)) node=x[node.k]?node.yes:node.no; return says(node);}
+const scoreOn=(tree,rows,cut)=>rows.filter(x=>predict(tree,x,cut)===x.r).length;
+const countQ=(node,cut)=>isQ(node,cut)?1+countQ(node.yes,cut)+countQ(node.no,cut):0;
+function nodeHTML(node,cut,clickable,branch){
+  const q=isQ(node,cut), cnt=`<span class="c">${node.n} cakes: ${node.r} rose, ${node.n-node.r} flopped</span>`;
+  const inner=q?`<b>${Q[node.k]}</b>${cnt}`:`<b>Leaf: says ${says(node)?"rose":"flopped"}</b>${cnt}`;
+  const cls=`nd ${q?"q":"leaf "+(says(node)?"rose":"flop")}`;
+  let box;
+  if(clickable&&node.k&&node.path!==""){
+    const wasCut=cut.has(node.path);
+    box=`<button type="button" class="${cls}${wasCut?" wascut":""}" data-path="${node.path}" aria-label="${wasCut?"Let this branch grow back: ":"Cut this branch: "}${Q[node.k]} ${node.n} cakes">${inner}<span class="act">${wasCut?"click to grow back":"click to cut here"}</span></button>`;
+  } else box=`<div class="${cls}">${inner}</div>`;
+  const kids=q?`<ul>${nodeHTML(node.yes,cut,clickable,"yes")}${nodeHTML(node.no,cut,clickable,"no")}</ul>`:"";
+  return `<li>${branch?`<span class="br">${branch}</span>`:""}${box}${kids}</li>`;
+}
+function newRow(id,tree,cut){
+  $(id).innerHTML=NEW.map((x,i)=>{const ok=predict(tree,x,cut)===x.r;return `<div class="nc ${ok?"right":"wrong"}" title="New cake ${i+1}">${cake(x.r,plate(x))}<br>${x.o?"hot":"cold"} oven<br>${x.p?"fresh":"old"} powder<i>${ok?"right":"wrong"}</i></div>`;}).join("");
+}
+
+// ---------- 3. Stop early ----------
+const NONE=new Set(), log3=new Map();
+function draw3(){
+  const d=+$("dep").value, m=+$("mn").value;
+  $("depV").textContent=d===3?"3 (no limit)":d; $("mnV").textContent=m===1?"1 (no limit)":m;
+  const t=grow(OLD,d,m), o=scoreOn(t,OLD,NONE), v=scoreOn(t,NEW,NONE);
+  $("t3").innerHTML=nodeHTML(t,NONE,false,""); $("o3").textContent=`${o} / 20`; $("v3").textContent=`${v} / 10`;
+  newRow("nr3",t,NONE);
+  log3.set(`${d}|${m}`,{d,m,o,v});
+  const all=[...log3.values()], top=Math.max(...all.map(x=>x.v));
+  $("log3").tBodies[0].innerHTML=all.map(x=>`<tr${x.v===top?' class="best"':""}><td>${x.d===3?"3 (no limit)":x.d}</td><td>${x.m}</td><td class="n">${x.o} / 20</td><td class="n">${x.v} / 10${x.v===top?" &larr; best":""}</td></tr>`).join("");
+  done("g8",o===20); done("g9",v===9);
+  if(v===9&&d<3&&m===1) $("g10").dataset.a="1";
+  if(v===9&&d===3&&m>1) $("g10").dataset.b="1";
+  done("g10",$("g10").dataset.a&&$("g10").dataset.b);
+  $("fb3").innerHTML=o===20?'The full tree gets every old cake right and only half of the new ones: it learned that a <b>pink bowl</b> saves old baking powder. That is memorising.':
+    v===9?'Smaller tree, fewer old cakes right, more new cakes right. The one new cake it misses rose against the odds: no tree could know.':
+    d===1||m===5?'One question only: too simple. It never asks about the baking powder.':"";
+}
+$("dep").addEventListener("input",draw3); $("mn").addEventListener("input",draw3);
+draw3();
+
+// ---------- 4. Cut back afterwards ----------
+const FULL=grow(OLD,3,1); let cut=new Set(), lastV=null;
+function draw4(focusPath){
+  const o=scoreOn(FULL,OLD,cut), v=scoreOn(FULL,NEW,cut), k=countQ(FULL,cut);
+  $("t4").innerHTML=nodeHTML(FULL,cut,true,"");
+  $("o4").textContent=`${o} / 20`; $("v4").textContent=`${v} / 10`; $("k4").textContent=k;
+  newRow("nr4",FULL,cut);
+  if(lastV!==null&&focusPath!==undefined){
+    const grew=!cut.has(focusPath);
+    $("fb4").innerHTML=(grew?"Grown back. ":"Cut. ")+(v>lastV?`New cakes: up from ${lastV} to ${v}. That cut helps.`:v<lastV?`New cakes: down from ${lastV} to ${v}.`:`New cakes: still ${v}. This branch makes no difference on new cakes.`);
+    if(!grew&&v>lastV) done("g11",true);
+  }
+  done("g12",v===9); done("g13",v===9&&k===2);
+  lastV=v;
+  if(focusPath!==undefined){const b=document.querySelector(`#t4 [data-path="${focusPath}"]`); if(b) b.focus();}
+}
+$("t4").addEventListener("click",e=>{const b=e.target.closest("button[data-path]"); if(!b) return; const p=b.dataset.path; const was=cut.has(p); for(const q of [...cut]) if(q.startsWith(p)) cut.delete(q); if(!was) cut.add(p); draw4(p);});
+$("reset4").addEventListener("click",()=>{cut=new Set(); lastV=null; draw4(); $("fb4").textContent="The full tree is back.";});
+draw4();
+</script>
+</body></html>

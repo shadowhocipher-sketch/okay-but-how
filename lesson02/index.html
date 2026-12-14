@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · How a machine learns: the machine learning workflow · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: clean the data, train a model, and only then unlock the test.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 2 · Practice pack</p>
+<h1>How a machine learns: the machine learning workflow</h1>
+<p class="lead">Price the Houses: clean the data, train a model, and only then unlock the test.</p>
+<p class="btns"><a class="btn" href="1_Price_the_Houses.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson02_practice_pack.zip" download>Download everything (.zip, 22 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Price_the_Houses.html">1_Price_the_Houses.html</a></strong>: open it in any browser. You price houses yourself: you clean the data, train a model, and only then unlock the test. 10 to 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_house_lab.py">3_house_lab.py</a></strong> and <strong><a href="houses.csv">houses.csv</a></strong>: optional. The same idea in Python, with three experiments.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Price_the_Houses.html">1_Price_the_Houses.html</a></td><td>Interactive page: opens in your browser</td><td class="num">54 KB</td></tr><tr><td><a href="3_house_lab.py" download>3_house_lab.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="houses.csv" download>houses.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 2 worksheet: How a machine learns</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 2. About 15 minutes. Cover the answers at the bottom.</p>
+<h2>A. Label and features</h2>
+<p>For each prediction, name the <strong>label</strong> (what we want to predict) and <strong>two features</strong> (clues we know before the answer).</p>
+<ol>
+<li>How many minutes your commute to work will take tomorrow.</li>
+<li>The monthly rent of a flat in Berlin.</li>
+<li>How many loaves a bakery in Seoul will sell on a given day.</li>
+<li>Whether a parcel will arrive late.</li>
+</ol>
+<h2>B. Which step?</h2>
+<p>The five steps: <strong>get data, preprocess, feature engineering, train, evaluate</strong>. Which step is each action?</p>
+<ol>
+<li>Changing every weight from pounds to kilograms, so they all use one unit.</li>
+<li>Collecting three years of sales records from a shop's till.</li>
+<li>Turning a date of birth into an age.</li>
+<li>Letting the computer try lines until it finds the one that misses the known prices by the least.</li>
+<li>Measuring the average miss on houses the model has never seen.</li>
+<li>Deleting a row that appears twice.</li>
+<li>Dropping a &quot;customer's favourite colour&quot; column because it has nothing to do with what you predict.</li>
+</ol>
+<h2>C. Spot the mess</h2>
+<p>Flats for rent in Lisbon. Find three problems and say how you would fix each one.</p>
+<table>
+<thead>
+<tr>
+<th>Listing</th>
+<th>Size</th>
+<th>Rooms</th>
+<th>Rent per month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L-101</td>
+<td>54 m²</td>
+<td>2</td>
+<td>€950</td>
+</tr>
+<tr>
+<td>L-102</td>
+<td>71 m²</td>
+<td></td>
+<td>€1,180</td>
+</tr>
+<tr>
+<td>L-103</td>
+<td>646 sq ft</td>
+<td>2</td>
+<td>€1,020</td>
+</tr>
+<tr>
+<td>L-104</td>
+<td>88 m²</td>
+<td>3</td>
+<td>€1,390</td>
+</tr>
+<tr>
+<td>L-101</td>
+<td>54 m²</td>
+<td>2</td>
+<td>€950</td>
+</tr>
+</tbody>
+</table>
+<h2>D. Which model do you trust?</h2>
+<p>Three models predict how long a food delivery in Mumbai will take. Each one is checked on the orders it trained on, and on test orders it never saw.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Average miss: training orders</th>
+<th>Average miss: test orders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>0 minutes</td>
+<td>19 minutes</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>4 minutes</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td>R</td>
+<td>15 minutes</td>
+<td>16 minutes</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Which model would you use?</li>
+<li>Which one is overfitting?</li>
+<li>Which one is underfitting?</li>
+<li>P's builder says: &quot;Zero minutes! It's perfect.&quot; What do you answer?</li>
+</ol>
+<h2>E. Locked or not?</h2>
+<p>For each story, did the test set stay truly locked? If not, what went wrong?</p>
+<ol>
+<li>Lina trains on 80% of her houses. She checks the other 20% once, at the very end.</li>
+<li>Tom checks his test score, changes his model, checks again, and repeats this ten times until the score looks great.</li>
+<li>Aiko predicts whether a parcel arrives late. She adds the feature &quot;date the parcel was delivered&quot;.</li>
+<li>Ben looks through the test houses &quot;just to get a feel&quot; before he chooses his features.</li>
+<li>Sara forgets to delete duplicate rows before she splits her data. A few houses end up in both the training set and the test set.</li>
+</ol>
+<h2>F. After the activity</h2>
+<ol>
+<li>The Memorizer scored $0 on the training houses. Why does that number tell you almost nothing?</li>
+<li>Why must the drawer stay locked until the very end? What could go wrong if you peeked, then moved your sliders?</li>
+<li>Our line used only size. Which other clue from step 3 might make it better, and why?</li>
+<li>A model misses by $85,000 on the training houses and $90,000 on the test houses. Is that overfitting or underfitting?</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> Many answers work. A feature must be something you know before the answer. 1. Label: minutes of commute. Features: departure time, day of the week, weather, route, school holidays. 2. Label: monthly rent. Features: size in m², district, floor, number of rooms, balcony. 3. Label: loaves sold that day. Features: day of the week, weather, public holiday, a festival nearby, sales on the same day last week. 4. Label: late or not late, a yes/no answer. For yes/no questions you count how often the model is right. Features: distance, courier company, weight, day of the week, weather on the route.</p>
+<p><strong>B.</strong> 1. Preprocess. 2. Get data. 3. Feature engineering. 4. Train. 5. Evaluate. 6. Preprocess. 7. Feature engineering.</p>
+<p><strong>C.</strong> L-103 is in square feet, the others in square meters: convert it to about 60 m². L-102 has no room count: fill in a sensible guess (2, the most common count) or drop the flat. L-101 appears twice: delete the copy. (Did you notice? This time square meters is the normal unit and square feet is the odd one out. What matters is one unit for all.)</p>
+<p><strong>D.</strong> 1. Q: it misses by a little, and by about the same on old and new orders. 2. P: perfect on the orders it studied, the worst on new ones. 3. R: it misses a lot even on the orders it studied. It is too simple. 4. &quot;Zero on the training orders only shows it remembered them. On new orders it misses by 19 minutes, the worst of the three.&quot;</p>
+<p><strong>E.</strong> 1. Locked. This is the right way. 2. Not locked. Each round fits the model a little more to those test houses, so the final score is too kind. Professionals often keep a third slice, a <strong>validation set</strong>, for trying out choices like this. The test set is used once, at the end. 3. Not locked, and worse: the answer leaked in as a feature. If you know the delivery date, you already know whether it was late. For a new parcel that clue doesn't exist yet. 4. Not locked. Looking is peeking, even without training on them: what he saw can steer his choices. 5. Not locked. Those houses are in both sets, so the model is tested on houses it already studied. Clean the data first, then split.</p>
+<p><strong>F.</strong> 1. The Memorizer stores every training house, so of course it is perfect on them. That says nothing about new houses, and new houses are the whole point. On the test it missed by about $97,000. 2. The test houses are our only honest look at new houses. If you peek and then adjust, you fit your line to those few houses, and the score stops being a fair surprise. It will look better than the model really is. 3. Age. In our data, older houses sold for a bit less than the line expected, and newer ones for a bit more. Bedrooms helps less, because bigger houses already have more bedrooms. 4. Underfitting: it misses a lot even on the houses it studied, and about the same on new ones. Overfitting would look like a small training miss and a big test miss.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

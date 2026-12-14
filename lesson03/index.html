@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · The map of machine learning algorithms · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: sort everyday problems onto the algorithm map, and race the five-second test.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 3 · Practice pack</p>
+<h1>The map of machine learning algorithms</h1>
+<p class="lead">Sort the Problems: sort everyday problems onto the algorithm map, and race the five-second test.</p>
+<p class="btns"><a class="btn" href="1_Sort_the_Problems.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson03_practice_pack.zip" download>Download everything (.zip, 17 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Sort_the_Problems.html">1_Sort_the_Problems.html</a></strong>: open it in any browser. You put twelve everyday problems on the algorithm map with the two questions from the lesson, then race the five-second test. 10 to 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_map_lab.py">3_map_lab.py</a></strong> and <strong><a href="listeners.csv">listeners.csv</a></strong>: optional. One table of made-up listeners, three questions: classification, regression and clustering in plain Python, with three experiments.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Sort_the_Problems.html">1_Sort_the_Problems.html</a></td><td>Interactive page: opens in your browser</td><td class="num">37 KB</td></tr><tr><td><a href="3_map_lab.py" download>3_map_lab.py</a></td><td>Python script</td><td class="num">5 KB</td></tr><tr><td><a href="listeners.csv" download>listeners.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">2 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 3 worksheet: The map of machine learning algorithms</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 3. About 15 minutes. Cover the answers at the bottom. Every situation here is made up.</p>
+<p>The two questions from the lesson: <strong>Do the examples come with answers?</strong> And if they do, <strong>is each answer a category or a number?</strong></p>
+<h2>A. Answers or not?</h2>
+<p>For each situation, pick the family: <strong>supervised</strong>, <strong>unsupervised</strong>, <strong>semi-supervised</strong> or <strong>reinforcement</strong>.</p>
+<ol>
+<li>A music service has ten million songs. Its staff have tagged five thousand of them with a genre.</li>
+<li>A drone learns to fly through a course of gates. It gets points for every gate it passes and loses points when it crashes.</li>
+<li>A supermarket has a year of receipts and wants to find groups of shoppers who buy in similar ways. Nobody has defined any groups.</li>
+<li>A bike-sharing company has two years of daily records, each with the number of bikes rented that day. It wants to predict tomorrow's rentals.</li>
+<li>A language school has the essays of eight hundred past students. A teacher has marked each one with a level, from beginner to advanced.</li>
+<li>A news site wants to sort this morning's three thousand articles into piles by topic. No topics are given.</li>
+</ol>
+<h2>B. Category or number?</h2>
+<p>Each of these is a supervised problem. Is the answer a <strong>category</strong> (classification) or a <strong>number</strong> (regression)?</p>
+<ol>
+<li>Tomorrow's highest temperature in Cairo.</li>
+<li>Whether the plant in a photo is healthy or sick.</li>
+<li>The price a used car will sell for.</li>
+<li>Which of five delivery vans a parcel should go on.</li>
+<li>How many people will come to a concert.</li>
+<li>The style of a song: pop, rock, jazz or classical.</li>
+</ol>
+<h2>C. One table, three questions</h2>
+<p>A café's loyalty app knows, for each customer: visits per month, average spend, favourite drink, and whether they used last month's coupon.</p>
+<p>Write three questions about this same table:</p>
+<ol>
+<li>one that needs <strong>classification</strong>,</li>
+<li>one that needs <strong>regression</strong>,</li>
+<li>one that needs <strong>clustering</strong>.</li>
+</ol>
+<h2>D. The sneaky ones</h2>
+<p>Answer in a sentence or two.</p>
+<ol>
+<li>Is <strong>logistic regression</strong> used for classification or regression?</li>
+<li>A bank checks each new payment against past payments marked fraud or not fraud. Another team looks for small, strange bunches of payments that nobody has labeled. Which team does classification, and which does clustering?</li>
+<li>An app predicts how many stars, from one to five, you will give a film. Is the answer a category or a number?</li>
+<li>&quot;My problem is about groups, so it must be clustering.&quot; When is that wrong?</li>
+</ol>
+<h2>E. Choosing fairly</h2>
+<p>Mia trains three models that predict how many minutes a delivery will take. She checks all three on her test set, keeps the one with the smallest miss, and tells her boss: &quot;On new orders it will miss by about four minutes.&quot;</p>
+<p>What went wrong? What should she have done instead?</p>
+<h2>F. Your turn</h2>
+<p>Pick an app you use every week. Find one thing it could predict about you. Ask the two questions. Where does your problem sit on the algorithm map?</p>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1. Semi-supervised: a few answers (the tagged songs), lots without. 2. Reinforcement: no answers for each move, just points as rewards. 3. Unsupervised: no answers at all, so think clustering. 4. Supervised: every past day comes with its answer. 5. Supervised: every essay comes with its level. 6. Unsupervised: no topics are given, so finding the piles is clustering.</p>
+<p><strong>B.</strong> 1. Number: regression. 2. Category: classification. 3. Number: regression. 4. Category: classification (one van from a list of five). 5. Number: regression. 6. Category: classification.</p>
+<p><strong>C.</strong> Many answers work. Classification: &quot;Will this customer use next month's coupon, yes or no?&quot; or &quot;What will this customer's favourite drink be?&quot; Regression: &quot;How much will this customer spend next month?&quot; or &quot;How many visits next month?&quot; Clustering: &quot;Which customers behave alike?&quot; (for example, quick morning coffee buyers, long weekend visitors, cake lovers), with no groups given in advance.</p>
+<p><strong>D.</strong> 1. Classification, despite its name. It is used for yes-or-no questions such as &quot;will this customer cancel?&quot;. 2. The first team does classification: the groups (fraud, not fraud) are already known and labeled. The second team does clustering: it is looking for new groups nobody has defined. 3. It depends on how you treat it. Five stars can be five categories (classification), or a point on a scale where 3.6 makes sense (regression). Both are used in practice. Decide what kind of answer you want first. 4. When the groups are already known and every example is labeled with its group. Then it is classification. Clustering is for groups nobody has defined yet.</p>
+<p><strong>E.</strong> She used the test set to choose, so it is no longer a fair surprise: the winner was picked partly because it happened to do well on those particular orders, and &quot;about four minutes&quot; is likely too kind. She should hold back validation data from her training data, compare the three models on that, pick one, and only then use the test set once, at the very end, to get an honest number.</p>
+<p><strong>F.</strong> No single answer. A check: if the app has past examples with answers (what you clicked, bought, finished or rated), it is supervised; then the kind of answer decides classification or regression. If it is grouping people or things with no answers given, it is clustering.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

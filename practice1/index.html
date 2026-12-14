@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice 1 · Practice: predicting bike-sharing demand · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: the script from the video with a comment on every line, and three small experiments.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Practice 1 · Practice pack</p>
+<h1>Practice: predicting bike-sharing demand</h1>
+<p class="lead">Bike Sharing Lab: the script from the video with a comment on every line, and three small experiments.</p>
+<p class="btns"><a class="btn" href="3_Pick_the_Clues.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="practice1_practice_pack.zip" download>Download everything (.zip, 46 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. The code and exercises were written for this lesson. The data is real (see the end of this page).</p>
+<ol>
+<li><strong><a href="1_bike_lab.py">1_bike_lab.py</a></strong> with <strong><a href="bike_day.csv">bike_day.csv</a></strong>: the script from the video, with a comment on every line, plus three small experiments. 20 to 30 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): seven short exercises, with answers. Exercises A to C need no code. 20 minutes.</li>
+<li><strong><a href="3_Pick_the_Clues.html">3_Pick_the_Clues.html</a></strong>: no Python? Open it in any browser. You choose which columns the model may use and watch its score change. 10 minutes.</li>
+</ol>
+<h2>Run the script</h2>
+<p>You need Python 3 and two free add-ons, numpy and scikit-learn. Nothing else.</p>
+<ol>
+<li><strong>Install Python</strong> from python.org (version 3.9 or newer). On Windows, tick &quot;Add python.exe to PATH&quot; in the first installer screen.</li>
+<li><strong>Open a terminal in this folder.</strong>
+<ul>
+<li>Windows: open the folder in File Explorer, click the address bar, type <code>cmd</code>, press Enter.</li>
+<li>Mac: right-click the folder in Finder, choose &quot;New Terminal at Folder&quot;.</li>
+</ul>
+</li>
+<li><strong>Install the add-ons</strong> (once):<pre><code>python -m pip install numpy scikit-learn
+</code></pre>
+On a Mac, type <code>python3</code> instead of <code>python</code>, here and in step 4.</li>
+<li><strong>Run it:</strong><pre><code>python 1_bike_lab.py
+</code></pre>
+You should see:<pre><code>731
+{'instant': '1', 'dteday': '2011-01-01', 'season': '1', ... 'cnt': '985'}
+584 147
+617
+1712
+2012-10-29 22.0 4271
+</code></pre>
+Same numbers as in the video: 731 days, 584 to learn from and 147 locked away, an average miss of 617 bikes, 1,712 for the lazy guess, and the worst day, Hurricane Sandy.</li>
+<li><strong>Try the experiments</strong> at the bottom of the script. Change one thing, run it again, compare. Answers are in the worksheet.</li>
+</ol>
+<p><strong>Rather use a notebook</strong> (Jupyter, or Google Colab in the browser)? Put <code>bike_day.csv</code> next to the notebook (in Colab: the folder icon on the left, then upload), paste the code into a cell, and leave out the two housekeeping lines near the top (<code>import os</code> and <code>os.chdir(...)</code>).</p>
+<p><strong>If something goes wrong:</strong></p>
+<ul>
+<li><code>No module named 'sklearn'</code>: step 3 did not run, or ran for a different Python. Try <code>python -m pip install scikit-learn</code> again with the same word (<code>python</code> or <code>python3</code>) you use to run the script.</li>
+<li><code>No such file or directory: 'bike_day.csv'</code>: keep the CSV file in the same folder as the script.</li>
+<li>Slightly different last digits on another computer are possible but rare. The video's numbers come from Python 3.12 with scikit-learn 1.9 and numpy 2.5.</li>
+</ul>
+<h2>What is in bike_day.csv</h2>
+<p>One row per day, 1 January 2011 to 31 December 2012, sixteen columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>instant</td>
+<td>row number</td>
+</tr>
+<tr>
+<td>dteday</td>
+<td>the date, as text</td>
+</tr>
+<tr>
+<td>season</td>
+<td>1 to 4 (in this file, 1 is winter: late December to late March)</td>
+</tr>
+<tr>
+<td>yr</td>
+<td>the year: 0 = 2011, 1 = 2012</td>
+</tr>
+<tr>
+<td>mnth</td>
+<td>the month, 1 to 12</td>
+</tr>
+<tr>
+<td>holiday</td>
+<td>1 on a public holiday</td>
+</tr>
+<tr>
+<td>weekday</td>
+<td>day of the week: 0 = Sunday ... 6 = Saturday</td>
+</tr>
+<tr>
+<td>workingday</td>
+<td>1 if neither a weekend nor a holiday</td>
+</tr>
+<tr>
+<td>weathersit</td>
+<td>weather type: 1 clear, 2 mist or cloud, 3 light rain or snow, 4 heavy rain or snow</td>
+</tr>
+<tr>
+<td>temp</td>
+<td>temperature, squeezed between 0 and 1 (degrees Celsius = temp × 47 − 8)</td>
+</tr>
+<tr>
+<td>atemp</td>
+<td>&quot;feels like&quot; temperature, squeezed between 0 and 1 (degrees Celsius = atemp × 66 − 16)</td>
+</tr>
+<tr>
+<td>hum</td>
+<td>humidity, 0 to 1</td>
+</tr>
+<tr>
+<td>windspeed</td>
+<td>wind speed, squeezed between 0 and 1</td>
+</tr>
+<tr>
+<td>casual</td>
+<td>rentals that day by riders without a membership</td>
+</tr>
+<tr>
+<td>registered</td>
+<td>rentals that day by members</td>
+</tr>
+<tr>
+<td>cnt</td>
+<td>all rentals that day (casual + registered): the label we predict</td>
+</tr>
+</tbody>
+</table>
+<h2>Data source and licence</h2>
+<p><code>bike_day.csv</code> is the day-level table (<code>day.csv</code>, renamed) of the <strong>Bike Sharing Dataset</strong> by Hadi Fanaee-T and Joao Gama, published in the UCI Machine Learning Repository under the Creative Commons Attribution 4.0 licence (CC BY 4.0). It is built from the public trip records of Capital Bikeshare in Washington, D.C., with weather and holiday information added by the authors.</p>
+<p>Fanaee-T, H. and Gama, J. (2013). Event labeling combining ensemble detectors and background knowledge. <em>Progress in Artificial Intelligence</em>, Springer.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_bike_lab.py" download>1_bike_lab.py</a></td><td>Python script</td><td class="num">9 KB</td></tr><tr><td><a href="3_Pick_the_Clues.html">3_Pick_the_Clues.html</a></td><td>Interactive page: opens in your browser</td><td class="num">57 KB</td></tr><tr><td><a href="bike_day.csv" download>bike_day.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">56 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Practice 1 worksheet: Predicting bike-sharing demand</h2>
+<p>Practice for &quot;Okay, But How?&quot;, practice lesson 1. About 20 minutes. Exercises A, B and C need no code. Cover the answers at the bottom.</p>
+<h2>A. Spot the leak (no code)</h2>
+<p>A leak is a clue that already contains the answer, or that you could only know after the answer. For each prediction, which clue is the leak?</p>
+<ol>
+<li><strong>Tomorrow's coffee sales at a café in Nairobi.</strong> Clues: day of the week · tomorrow's weather forecast · number of receipts the till prints tomorrow · whether tomorrow is a public holiday.</li>
+<li><strong>Whether a flight from Singapore will land late.</strong> Clues: scheduled departure time · airline · actual landing time · weather at the departure airport.</li>
+<li><strong>A student's final exam mark in Mexico City.</strong> Clues: homework average · attendance · mark written on the end-of-year report card · hours of sleep before the exam.</li>
+<li><strong>Tomorrow's bike rentals in Washington, D.C.</strong> Clues: the month · the weather forecast · tomorrow's rentals by members · whether tomorrow is a working day.</li>
+</ol>
+<h2>B. Four things, in order (no code)</h2>
+<pre><code>a, b, c, d = train_test_split(features, answers, test_size=0.25, random_state=0)
+</code></pre>
+<ol>
+<li>What do <code>a</code>, <code>b</code>, <code>c</code> and <code>d</code> hold? Give each one a clear name.</li>
+<li>The bike data has 731 days. How many land in the test set this time, and how many are left to learn from? (scikit-learn rounds the test set up.)</li>
+<li>Two people mix up the order. Which version makes Python stop with an error, and which one quietly does the wrong thing? What is the wrong thing?<pre><code># Version 1
+train_features, train_answers, test_features, test_answers = train_test_split(features, answers, test_size=0.2, random_state=42)
+model.fit(train_features, train_answers)
+
+# Version 2
+test_features, train_features, test_answers, train_answers = train_test_split(features, answers, test_size=0.2, random_state=42)
+model.fit(train_features, train_answers)
+</code></pre>
+</li>
+</ol>
+<h2>C. Read the results (no code)</h2>
+<p>The script prints <code>617</code> for the model and <code>1712</code> for the lazy guess.</p>
+<ol>
+<li>Say what 617 means in one plain sentence, as if to a friend who has never heard of a test set.</li>
+<li>By roughly what share does the model cut the lazy guess's miss?</li>
+<li>Mia first guessed the model would be about fifty bikes off. Give two reasons why no model built from these sixteen columns can get that close.</li>
+<li>Why do we score the guesses with the average miss, and not with the cost the model was trained on (the average of the squared gaps)?</li>
+</ol>
+<h2>D. Experiment 1: the leak</h2>
+<p>Add <code>&quot;casual&quot;, &quot;registered&quot;</code> to <code>feature_names</code> and run the script.</p>
+<ol>
+<li>What average miss does it print?</li>
+<li>Why is this model useless for planning tomorrow's bikes?</li>
+</ol>
+<h2>E. Experiment 2: another shuffle</h2>
+<p>Put the list back. Change <code>random_state=42</code> to <code>7</code>, run; then to <code>1</code>, run.</p>
+<ol>
+<li>Write down the three scores (42, 7 and 1).</li>
+<li>Nothing about the model changed. Why does the score move?</li>
+<li>Your friend's model scores 640 with <code>random_state=1</code>, and yours scores 617 with <code>random_state=42</code>. Is yours better?</li>
+</ol>
+<h2>F. Experiment 3: fewer clues</h2>
+<p>Make the list <code>[&quot;temp&quot;]</code>, run. Then <code>[&quot;temp&quot;, &quot;yr&quot;]</code>, run. Then all eleven again.</p>
+<ol>
+<li>Write down the three scores.</li>
+<li>Adding the year helps a lot. Why might the year matter so much for bike rentals in this city?</li>
+<li>Add the line from the bottom of the script that prints each feature's weight, and run with all eleven features. What is the weight of <code>yr</code>, and what does it mean in plain words?</li>
+</ol>
+<h2>G. In your browser</h2>
+<p>Open <code>3_Pick_the_Clues.html</code> and finish the five missions. Then unlock the test days once, with the clues you like best. Did your check-day winner also win on the test days?</p>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong></p>
+<ol>
+<li>The number of receipts the till prints tomorrow: it is the sales, counted another way, and you only know it tomorrow.</li>
+<li>The actual landing time: once you know it, you know whether the flight was late.</li>
+<li>The mark on the end-of-year report card: it is the exam mark (or contains it).</li>
+<li>Tomorrow's rentals by members: members' rentals are part of the total. This is exactly the casual and registered leak from the video.</li>
+</ol>
+<p><strong>B.</strong></p>
+<ol>
+<li><code>a</code> = the training features, <code>b</code> = the test features, <code>c</code> = the training answers, <code>d</code> = the test answers. Clear names: <code>train_features, test_features, train_answers, test_answers</code>. Features before answers, and training before test, both times.</li>
+<li>25% of 731 is 182.75, rounded up to <strong>183</strong> test days, which leaves <strong>548</strong> to learn from.</li>
+<li><strong>Version 1 stops with an error.</strong> The variable called <code>train_answers</code> actually holds the test features, so <code>fit</code> gets 584 rows of clues and 147 &quot;answers&quot; and complains: &quot;inconsistent numbers of samples&quot;. <strong>Version 2 runs without a word.</strong> Every name is swapped consistently, so the model learns from the 147 test days and is scored on the 584 training days. It prints an average miss of 682: a real-looking number for the wrong experiment, with the locked days used for learning.</li>
+</ol>
+<p><strong>C.</strong></p>
+<ol>
+<li>&quot;On 147 days the model had never seen, its guesses were off by about 617 bikes on average, too high or too low.&quot;</li>
+<li>From 1,712 to 617 is a cut of about 64%: almost two thirds.</li>
+<li>Any two of: the columns know nothing about one-off events (Hurricane Sandy, a big concert, a strike, a station closed for repairs); the weather is a daily summary, so a rainy morning and a sunny afternoon look the same; people's plans vary from day to day for reasons no column records; a straight-line model cannot capture every pattern (for example, very hot days may be worse for cycling than warm ones).</li>
+<li>Squared gaps are measured in bikes squared, which nobody can picture. The average miss is simply in bikes, so you can judge whether it is good enough. (Training uses squared gaps because big misses then count extra.)</li>
+</ol>
+<p><strong>D.</strong></p>
+<ol>
+<li>0 (almost exactly zero bikes off).</li>
+<li>Casual plus registered is the count. The model just learns to add them up. Tonight nobody knows how many members and non-members will ride tomorrow, so the clue is not available when you need the prediction.</li>
+</ol>
+<p><strong>E.</strong></p>
+<ol>
+<li>42: <strong>617</strong> · 7: <strong>770</strong> · 1: <strong>567</strong>. (Across <code>random_state</code> 0 to 10 the score ranges from 567 to 770.)</li>
+<li>A different shuffle puts different days in the test set. Some test sets happen to hold more strange days, like a hurricane or a holiday, than others. With only 147 test days, luck moves the score by a hundred bikes or more.</li>
+<li>You cannot tell. The two scores come from different test days. Compare both models on the same split (the same <code>random_state</code>), or better, on several splits.</li>
+</ol>
+<p><strong>F.</strong></p>
+<ol>
+<li><code>[&quot;temp&quot;]</code>: <strong>1292</strong> · <code>[&quot;temp&quot;, &quot;yr&quot;]</code>: <strong>837</strong> · all eleven: <strong>617</strong>.</li>
+<li>The bike-share system grew fast: an average day had about 3,400 rentals in 2011 and about 5,600 in 2012. Without the year, the model cannot tell an early, quieter day from a later, busier one with the same weather.</li>
+<li>About <strong>+2,024</strong>. With the other ten features unchanged, a day in 2012 gets about 2,024 more rentals in the model's guess than the same day in 2011. (With only <code>[&quot;temp&quot;, &quot;yr&quot;]</code> the weight is about +2,045.) A weight is a slope: how much the guess changes when that feature goes up by one.</li>
+</ol>
+<p><strong>G.</strong> It depends on your picks. With all eleven clues the test score is 617, the same as the script. A pick that won on the 117 check days can do a little worse on the test days: 117 days are few, so small wins there can be luck. That is why the test days stay locked until the end, and why one score is never the whole story.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

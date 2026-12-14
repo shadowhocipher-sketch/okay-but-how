@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sort the Problems · Okay, But How?</title>
+<style>
+@font-face{font-family:"OK Pixel";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMsmG6mIAAAEoAAAAYGNtYXC7H7CiAAADOAAAAQZnbHlm53cybQAABRwAACtIaGVhZDBZCqoAAACsAAAANmhoZWEF3gLEAAAA5AAAACRobXR43eAAAAAAAYgAAAGubG9jYYzHglcAAARAAAAA2m1heHAAfQBCAAABCAAAACBuYW1lGalT1AAAMGQAAABjcG9zdEv+aTAAADDIAAADdgABAAAAAQAAv1XRol8PPPUAAwPoAAAAAOdC4+sAAAAA50Lj6wAA/zgCvAK8AAAAAwACAAAAAAAAAAEAAAMg/tQAAAMgAAAAZAK8AAEAAAAAAAAAAAAAAAAAAABrAAEAAABsAEAAEAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwITAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADAACEIAAAAAAAAAAAPz8/PwAAACAnFwMg/tQAAAMgASwAAAAAAAAAAAAAAAAAAAAgAAACWAAAAZAAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAZAAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAAB9AAAAlgAAAJYAAAB9AAAAlgAAAJYAAAAyAAAAZAAAAH0AAABLAAAAyAAAAJYAAACWAAAAlgAAAJYAAAB9AAAAlgAAAH0AAACWAAAAlgAAAMgAAACWAAAAlgAAAJYAAACWAAAAZAAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAMgAAAEsAAAAyAAAAlgAAADIAAABLAAAASwAAAGQAAABkAAAAZAAAADIAAABLAAAAZAAAAH0AAACvAAAAlgAAAH0AAACWAAAASwAAAEsAAACWAAAAlgAAAJYAAACWAAAAMgAAAJYAAACWAAAAlgAAAJYAAACWAAAArwAAAJYAAADIAAAAlgAAAJYAAACWAAAAfQAAAH0AAAAyAAAASwAAAEsAAABkAAAAlgAAAAAAAAAAAACAAAAAwAAABQAAwABAAAAFAAEAPIAAAAqACAABAAKAC8AOQBAAFoAWwBdAF8AegB8AKAAtwC9IBQgGSAdICYhkyRiJxMnF///AAAAIAAwADoAQQBbAF0AXwBhAHwAoAC3AL0gEyAYIBwgJiGQJGAnEycX//8AAAAGAAD/wQAMAAsABP+7/+r/Yf+h/6PgOgAA4CzgMwAA3AnZS9lIAAEAKgAAAEYAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAA8AAAAAAAAAAAAAQBCAEcAVgBiAFUAVABEAFIAUwBXAE8AQQBMAEAAUQBKAEsAZQBQAGQAQwBhAEYARQBbAFwAWgBdAAAAAABMAEwAmQDgARsBZwGWAcUCDAJdAosCvwMNAzoDmQP3BEQEfwTUBR8FTgV8Bc0GHQZ8BssHCQc3B2EHoQfECAYIMAhfCKEI5gkNCUUJhwmzCf8KOQpvCrAK8QsYCzwLagukC90MLgxmDKwMzw0fDU0NgQ2vDe0OIg5eDosO0w8PDxoPMA9XD4UPlg+tD8MP3xABECIQNBBREF0QaRB1EJkQrBDaEQcRMxGAEcISDBJFElESZhKJEqwS2hMIEzETaROmE/EUKxQ2FGEUjRS6FOcVFBVCFXYVpAAAAAwAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVAfT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DAH0AlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNSEVBTUzFSE1MxUFNTMVITUzFQU1IRUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkASz+cGQBLGT+DGQBLGT+DAH0/gxkASxk/gxkASxk/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAsAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1IRUFNTMVITUzFQU1MxUhNTMVBTUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkASxk/gxkASxk/gwBkAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAJAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAABM1IRUFNTMVITUzFQU1MxUHNTMVBzUzFQc1MxUhNTMVBTUhFWQBLP5wZAEsZP4MZGRkZGRkZAEsZP5wASwCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAARNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1IRUBkP5wZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAH0ArwAAwAHAAsADwATABcAGwAAETUhFQU1MxUHNTMVBzUhFQU1MxUHNTMVBzUhFQH0/gxkZGRkAZD+cGRkZGQB9AJYZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1IRUFNTMVBzUzFQc1IRUFNTMVBzUzFQc1MxUB9P4MZGRkZAGQ/nBkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAsAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsAABM1IRUFNTMVITUzFQU1MxUHNTMVMzUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVZAEs/nBkASxk/gxkZGRkASz+DGQBLGT+DGQBLGT+cAEsAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAETUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUhFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFWQBLGT+DGQBLGT+DGQBLGT+DAH0/gxkASxk/gxkASxk/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAEsArwAAwAHAAsADwATABcAGwAAETUhFQc1MxUHNTMVBzUzFQc1MxUHNTMVBzUhFQEsyGRkZGRkZGRkZMgBLAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAgAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AABM1IRUHNTMVBzUzFQc1MxUHNTMVBTUzFTM1MxUFNTMVyAEsyGRkZGRkZGT+cGTIZP7UyAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVkASxk/gxkyGT+cGRkZP7UyMhkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRVkZGRkZGRkZGRkZGQB9AJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gzIZMj+DGRkZGRk/gxkZGRkZP4MZAEsZP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABAAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AAARNTMVITUzFQU1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MyMhk/gxkZGRkZP4MZGRkZGT+DGTIyP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1IRVkASz+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+cAEsAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAkAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFQc1MxUHNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAOAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3AAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWQBLP5wZAEsZP4MZAEsZP4MZAEsZP4MZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAwAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFTM1MxUFNTMVMzUzFQU1MxUhNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAfQCvAADAAcACwAPABMAFwAbAAATNSEVBTUzFQc1MxUVNSEVFTUzFQc1MxUFNSEVZAGQ/gxkZGQBLGRkZP4MAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAHAAAAAAH0ArwAAwAHAAsADwATABcAGwAAETUhFQU1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQH0/tRkZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAA0AAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzAAARNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP5wASwCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAA0AAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzAAARNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUHNTMVZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP4MZAEsZP5wZGRkyGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAQAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwAAETUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFWQBLGT+DGQBLGT+DGQBLGT+DGRkZGRk/gxkZGRkZP4MyGTI/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFSE1MxUFNTMVMzUzFQc1MxUHNTMVMzUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gxkASxk/nBkZGTIZMhkZGT+cGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAKAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwAAETUzFSE1MxUFNTMVITUzFQU1MxUzNTMVBzUzFQc1MxUHNTMVBzUzFWQBLGT+DGQBLGT+cGRkZMhkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1IRUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRUB9GRkyGTIZMhkyGRkAfQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUVNTMVBTUhFQU1MxUhNTMVBTUhFWQBLGT+cAGQ/gxkASxk/nABkAGQZGRkZGRkZGRkZGRkZGRkZAAKAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUhFWRkZGQBkP5wZAEsZP4MZAEsZP4MZAEsZP4MAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAUAAAAAAZAB9AADAAcACwAPABMAABM1IRUFNTMVBzUzFQc1MxUVNSEVZAEs/nBkZGRkZAEsAZBkZGRkZGRkZGRkZGRkZAAKAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwAAATUzFQc1MxUFNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUhFQGQZGRk/nABkP4MZAEsZP4MZAEsZP4MZAEsZP5wAZACWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUFNTMVITUzFQU1IRUFNTMVFTUhFWQBLP5wZAEsZP4MAfT+DGQBLAGQZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAGQArwAAwAHAAsADwATABcAGwAAEzUzFQU1MxUHNSEVBTUzFQc1MxUHNTMVBzUzFcjI/tRkyAGQ/tRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAA/zgB9AH0AAMABwALAA8AEwAXABsAHwAjACcAABM1IRUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVBzUzFQU1IRVkAZD+DGQBLGT+DGQBLGT+DGQBLGT+cAGQZGT+cAEsAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkZGRkAZD+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABgAAAAAAZAK8AAMABwALAA8AEwAXAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZGRkZGRkZAJYZGTIZGRkZGRkZGRkZGRkZGQACQAA/zgBLAK8AAMABwALAA8AEwAXABsAHwAjAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUFNTMVMzUzFQc1MxXIZGRkZGRkZGRkZGT+1GRkZMhkAlhkZMhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAsAAAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1MxUHNTMVBzUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVZGRkZGTIZP5wZGRk/tTIyGRkZP7UZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAK8AfQAAwAHAAsADwATABcAGwAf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ZGRkyGTIZMhkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGTIZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVFTUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVZGRkZGRkZGRkZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUHNTMVBzUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWRkyGRkZP7UZGRkyGTIZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTM1MxUFNTMVMzUzFQc1MxUHNTMVBzUzFQc1MxUzNTMVBTUzFTM1MxXIyGT+DMjIZMhkyGTIZMhkyMj+DGTIyAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNTMVMzUzFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUzFTM1MxVkZGRk/tRkZGT+cAH0/nBkZGT+cAH0/nBkZGT+1GRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAABkAfQCWAADAAcACwAPABMAFwAbAB8AIwAAETUzFTM1MxUzNTMVBTUhFQU1IRUFNSEVBTUzFTM1MxUzNTMVZGRkZGT+cAEs/nAB9P5wASz+cGRkZGRkAfRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAEAAAEsAGQBkAADAAARNTMVZAEsZGQAAAMAAAAAAfQAZAADAAcACwAAMTUzFTM1MxUzNTMVZGRkZGRkZGRkZGQAAAUAAABkAfQCWAADAAcACwAPABMAABM1MxUVNTMVBTUhFQc1MxUHNTMVyGRk/nAB9MhkyGQB9GRkZGRkZGRkZGRkZGRkAAAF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AScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkBOgE7ATwBPQE+AT8BQAFBAUIBQwFEAUUBRgFHAUgBSQFKAUsBTAFNAU4BTwFQAVEBUgFTAVQBVQFWAVcBWAFZAVoBWwFcAV0BXgFfAWABYQFiAWMBZAFlAWYBZwFoAWkBagFrBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDYxBXUwMDYyBXUwMDYzBXUwMDY0BXUwMDY1BXUwMDY2BXUwMDY3BXUwMDY4BXUwMDY5BXUwMDZBBXUwMDZCBXUwMDZDBXUwMDZEBXUwMDZFBXUwMDZGBXUwMDcwBXUwMDcxBXUwMDcyBXUwMDczBXUwMDc0BXUwMDc1BXUwMDc2BXUwMDc3BXUwMDc4BXUwMDc5BXUwMDdBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDJFBXUwMDJDBXUwMDIxBXUwMDNGBXUwMDI3BXUyMDE5BXUyMDE4BXUwMDIyBXUyMDFDBXUyMDFEBXUwMDNBBXUwMDNCBXUwMDJEBXUyMDEzBXUyMDE0BXUwMDJCBXUwMDNEBXUwMDJGBXUwMDI4BXUwMDI5BXUwMDI2BXUwMDI1BXUwMDIzBXUwMDJBBXUwMEI3BXUyMDI2BXUyMTkyBXUyMTkwBXUyMTkxBXUyMTkzBXUyNzEzBXUyNzE3BXUwMEJEBXUwMDQwBXUwMDI0BXUwMDVGBXUwMDNFBXUwMDNDBXUwMDdDBXUwMDVCBXUwMDVEBXUyNDYwBXUyNDYxBXUyNDYyAAA=)}
+:root{--bg:#1a1c2c;--p:#252c56;--ink:#f4f4f4;--mute:#a3b8d0;--acc:#ffcd75;--bad:#ff6b7a;--ok:#a7f070;--blue:#41a6f6;--pur:#d59cff;--semi:#f6a45c;--rl:#5fd4c4;--edge:#566c9c;--row:#333c6b;--deep:#11131f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:28px 16px 60px}h1,h2,h3,button,.big{font-family:"OK Pixel",monospace;font-weight:400}
+h1{font-size:44px;margin:0;color:var(--acc)}h2{font-size:30px;margin:0 0 10px}h3{font-size:20px;margin:0 0 2px}
+.card{background:var(--p);border:4px solid var(--ink);box-shadow:6px 6px 0 #0b0c16;padding:20px;margin:24px 0}
+.tag{margin:0 0 4px;color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+button{font-size:20px;background:var(--acc);color:#1a1c2c;border:4px solid var(--ink);padding:8px 16px;cursor:pointer;box-shadow:4px 4px 0 #0b0c16;margin:6px 10px 6px 0;text-align:left;line-height:1.2}
+button:disabled{opacity:.4;cursor:default}button.alt{background:var(--deep);color:var(--ink)}button.opt{background:var(--deep);color:var(--ink);display:block;width:100%;margin:8px 0}
+button.opt.right{background:var(--ok);color:#11131f;opacity:1}button.opt.wrong{background:var(--bad);color:#11131f;opacity:1}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.tgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}.tgrid>*{min-width:0}
+@media(max-width:760px){.tgrid{grid-template-columns:1fr}}
+.prob{background:var(--deep);border-left:6px solid var(--acc);padding:14px 16px;font-size:19px;margin:10px 0 14px}
+.prob .e{font-size:30px;line-height:1;margin-right:8px;vertical-align:-4px}
+.q{font-weight:700;margin:14px 0 2px}.fb{min-height:1.5em;margin:6px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute)}.small{font-size:15px}
+.big{font-size:28px;margin:8px 0;line-height:1.25}
+.where{background:var(--row);padding:8px 12px;border-left:6px solid var(--ok);margin:8px 0}
+/* the algorithm map */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fam{border:4px solid var(--c);background:var(--deep);padding:10px}.fam>p{margin:0 0 6px;color:var(--mute);font-size:14px;line-height:1.3}
+.fam.sup{--c:var(--blue);grid-column:1/-1}.fam.uns{--c:var(--pur)}.fam.semi{--c:var(--semi)}.fam.rl{--c:var(--rl)}.fam h3{color:var(--c)}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tasks>*{min-width:0}
+.task{border:3px dashed var(--c);padding:6px 8px}.task.cls{--c:var(--blue)}.task.reg{--c:var(--ok)}.task.clu{--c:var(--pur)}
+.task>b{display:block;color:var(--c);font-size:15px}.task>span{color:var(--mute);font-size:13px}
+.slots{display:flex;flex-wrap:wrap;gap:4px;min-height:30px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;background:var(--c,var(--acc));color:#11131f;font-weight:700;font-size:15px;border:2px solid #0b0c16}
+.chip.miss{outline:3px solid var(--bad);outline-offset:1px}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.bar{height:16px;background:var(--deep);border:3px solid var(--ink);margin:10px 0 4px}.bar i{display:block;height:100%;width:100%;background:var(--acc);transition:none}
+.bar.low i{background:var(--bad)}
+.chk{display:flex;gap:8px;align-items:center;margin:10px 0}.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.keep{background:var(--deep);border-left:6px solid var(--acc);padding:12px 16px;font-size:20px;font-weight:600;margin:10px 0}
+.res td,.res th{padding:4px 8px;border-bottom:2px solid var(--edge);text-align:left;vertical-align:top}.res th{font-weight:400;color:var(--mute)}.res{border-collapse:collapse;width:100%;font-size:15px}
+@media(max-width:560px){body{font-size:16px}main{padding:18px 8px 40px}.card{padding:12px;margin:18px 0}h1{font-size:34px}h2{font-size:24px}
+ button{font-size:17px;padding:6px 10px}.prob{font-size:17px}.map{grid-template-columns:1fr}.big{font-size:22px}}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Sort the Problems</h1>
+<p class="mute">Practice for lesson 3 of "Okay, But How?". About 15 minutes. Nothing to install, and nothing you do leaves this page. Every problem here is made up for practice.</p>
+<p>In the lesson, two questions put any problem on the algorithm map. <b>Do the examples come with answers?</b> And if they do, <b>is each answer a category or a number?</b> Here you use them on twelve everyday problems, then race the five-second test.</p>
+
+<section class="card" id="r1"><p class="tag">Round 1 · the two questions</p><h2>Put 12 problems on the map</h2>
+<div class="tgrid">
+ <div>
+  <p class="mute small" id="count" aria-live="polite"></p>
+  <div class="prob" id="prob"></div>
+  <div id="step1"><p class="q">Question 1: do the examples come with answers?</p>
+   <button class="opt" data-f="sup">Yes, every example has its answer</button>
+   <button class="opt" data-f="semi">Only a few have answers</button>
+   <button class="opt" data-f="uns">No answers at all</button>
+   <button class="opt" data-f="rl">No answers, just rewards</button>
+   <p class="fb" id="fb1" aria-live="polite"></p></div>
+  <div id="step2" hidden><p class="q">Question 2: is each answer a category or a number?</p>
+   <button class="opt" data-t="c">A category</button>
+   <button class="opt" data-t="r">A number</button>
+   <p class="fb" id="fb2" aria-live="polite"></p></div>
+  <div class="where" id="where" hidden></div>
+  <button id="next1" hidden>Next problem</button>
+ </div>
+ <div>
+  <p class="tag">Your algorithm map</p>
+  <div class="map">
+   <div class="fam sup"><h3>Supervised</h3><p>examples come with answers</p>
+    <div class="tasks"><div class="task cls"><b>Classification</b><span>a category</span><div class="slots" id="s_sup_c"></div></div>
+     <div class="task reg"><b>Regression</b><span>a number</span><div class="slots" id="s_sup_r"></div></div></div></div>
+   <div class="fam uns"><h3>Unsupervised</h3><p>no answers at all</p>
+    <div class="task clu"><b>Clustering</b><span>find the groups</span><div class="slots" id="s_uns"></div></div></div>
+   <div class="fam semi"><h3>Semi-supervised</h3><p>a few answers, lots without</p><div class="slots" id="s_semi"></div></div>
+   <div class="fam rl"><h3>Reinforcement</h3><p>no answers, just rewards</p><div class="slots" id="s_rl"></div></div>
+  </div>
+  <p class="legend">Each square is one problem, by its number. A red ring means it took you two tries. That is fine: it is how the map sticks.</p>
+ </div>
+</div>
+<div id="sum1" hidden>
+ <p class="big" id="score1"></p><p id="msg1"></p>
+ <button id="go2">Next: the five-second race</button>
+</div>
+</section>
+
+<section class="card" id="r2" hidden><p class="tag">Round 2 · the five-second test</p><h2>Race the clock</h2>
+<p>Eight new problems. Look at the answer each one wants. A category? <b>Classification.</b> A number? <b>Regression.</b> No answers, just find the groups? <b>Clustering.</b> You get five seconds each.</p>
+<label class="chk"><input type="checkbox" id="timer" checked> Use the five-second timer (untick it to take your time)</label>
+<button id="start2">Start the race</button>
+<div id="race" hidden>
+ <p class="mute small" id="count2" aria-live="polite"></p>
+ <div class="prob" id="prob2"></div>
+ <div class="bar" id="bar"><i id="barI"></i></div><p class="mute small" id="secs"></p>
+ <div id="opts2"><button class="opt" data-k="c">Classification</button><button class="opt" data-k="r">Regression</button><button class="opt" data-k="u">Clustering</button></div>
+ <p class="fb" id="fb3" aria-live="polite"></p>
+ <button id="next2" hidden>Next problem</button>
+</div>
+<div id="sum2" hidden><p class="big" id="score2"></p><table class="res" id="res2"></table></div>
+</section>
+
+<section class="card" id="r3" hidden><p class="tag">To keep</p><h2>One sentence</h2>
+<div class="keep">Before you pick an algorithm, look at the answers: are there any, and is each one a category or a number?</div>
+<p>That gives you a family: a short list. Then you try a few algorithms from that list, and compare them on <b>validation data</b>, examples you held back from the training data just for choosing. The <b>test set</b> stays locked until the very end, and you use it once, on the model you picked.</p>
+<p>Next: <b>2_Worksheet.md</b> in this folder has six short exercises, with answers at the end.</p>
+<button class="alt" id="again">Start again</button>
+</section>
+</main><script>
+// Every problem below is made up for practice. fam: sup / semi / uns / rl.  task: c (category), r (number), u (find groups).
+const P1=[
+ {e:"📧",t:"An email service has millions of emails that people have marked spam or not spam. It wants to decide about each new email.",fam:"sup",task:"c",
+  w1:"People already marked every example. Those marks are the answers.",w2:"Spam or not spam is a category from a short list: classification."},
+ {e:"🍜",t:"A food delivery app knows, for thousands of past orders, the distance, the time of day, and how many minutes the food took. It wants to guess the minutes for a new order.",fam:"sup",task:"r",
+  w1:"Every past order comes with its answer: the minutes it really took.",w2:"Minutes are a number: regression."},
+ {e:"👕",t:"A clothing shop has each customer's purchase history, and nothing else. It wants to split its customers into groups and send each group a different newsletter.",fam:"uns",task:"u",
+  w1:"Nobody has said which group anyone belongs to. There are no answers, so the machine has to find the groups itself: clustering."},
+ {e:"🧹",t:"A robot vacuum gets a point each time it cleans a room without bumping into anything. Nobody shows it the right moves. It learns by trying.",fam:"rl",task:null,
+  w1:"There are no answers, just a reward when things go well: reinforcement learning."},
+ {e:"🌧️",t:"A weather service has thirty years of daily records. It wants to predict how many millimetres of rain will fall tomorrow.",fam:"sup",task:"r",
+  w1:"Every past day comes with its answer: the rain that really fell.",w2:"Millimetres of rain is a number: regression."},
+ {e:"☂️",t:"The same weather records, a different question: will it rain tomorrow, yes or no?",fam:"sup",task:"c",
+  w1:"Every past day still comes with its answer: it rained, or it didn't.",w2:"Yes or no is a category: classification. Same data as problem 5, a different answer, so a different tool."},
+ {e:"🦊",t:"A wildlife camera has taken half a million photos. Volunteers have labeled four thousand of them with the animal in the picture.",fam:"semi",task:"c",
+  w1:"Answers for a few, none for most: semi-supervised.",w2:"The animal comes from a list (fox, deer, badger...): a category."},
+ {e:"🚕",t:"A taxi company knows the distance, the time of day and the final fare of a million past trips. It wants to show the fare before a new trip starts.",fam:"sup",task:"r",
+  w1:"Every past trip comes with its answer: the fare that was paid.",w2:"A fare is a number: regression."},
+ {e:"📷",t:"A photo app sorts your pictures into piles of the same face, before you have named anyone.",fam:"uns",task:"u",
+  w1:"You haven't named anyone, so there are no answers. The app finds the piles itself: clustering."},
+ {e:"💳",t:"A bank's past card payments are each marked fraud or not fraud. It wants to check every new payment.",fam:"sup",task:"c",
+  w1:"Every past payment is marked. Those marks are the answers.",w2:"Fraud or not fraud is a category: classification. It is about groups, but the groups are already known, so it is not clustering."},
+ {e:"🔍",t:"The same bank looks through this month's payments, which nobody has checked yet, for small, strange bunches that look like nothing it has seen before.",fam:"uns",task:"u",
+  w1:"Nobody has labeled these payments. With no answers, finding new bunches is clustering. Compare problem 10: same bank, a different job."},
+ {e:"♟️",t:"A computer program learns chess by playing millions of games against itself. The only feedback is a win, a loss or a draw at the end of each game.",fam:"rl",task:null,
+  w1:"No answers for each move, just a reward at the end: reinforcement learning."}];
+const P2=[
+ {e:"👍",t:"How many likes will this post get?",k:"r",w:"A count of likes is a number."},
+ {e:"⭐",t:"Is this restaurant review happy or angry? (thousands of past reviews are already marked)",k:"c",w:"Happy or angry: a category, learned from marked examples."},
+ {e:"📰",t:"Group this week's news articles by topic. Nobody has given any topics.",k:"u",w:"No answers, just find the groups."},
+ {e:"🏠",t:"How much will this flat rent for, per month?",k:"r",w:"Rent is a number."},
+ {e:"🗣️",t:"Which language is this sentence in?",k:"c",w:"One language from a list: a category."},
+ {e:"🏋️",t:"Split a gym's members into groups by when and how they train. There are no labels.",k:"u",w:"No labels, find the groups."},
+ {e:"🔋",t:"How many kilometres will this electric car go on a full charge?",k:"r",w:"Kilometres are a number."},
+ {e:"✈️",t:"Will this flight leave late, yes or no?",k:"c",w:"Yes or no is a category. (How many minutes late would be regression.)"}];
+const FAM={sup:"Supervised",semi:"Semi-supervised",uns:"Unsupervised",rl:"Reinforcement"};
+const TASK={c:"Classification",r:"Regression",u:"Clustering"};
+const COLOR={sup:"var(--blue)",semi:"var(--semi)",uns:"var(--pur)",rl:"var(--rl)"};
+const $=i=>document.getElementById(i), opts=id=>[...$(id).querySelectorAll("button.opt")];
+const S={i:0,step:1,miss:false,right:0,log:[]};
+
+// ---------- round 1 ----------
+function show1(){
+  const p=P1[S.i]; S.step=1; S.miss=false;
+  $("count").textContent=`Problem ${S.i+1} of ${P1.length}`;
+  $("prob").innerHTML=`<span class="e" aria-hidden="true">${p.e}</span>${S.i+1}. ${p.t}`;
+  for(const b of opts("step1").concat(opts("step2"))){b.disabled=false;b.classList.remove("right","wrong")}
+  $("fb1").textContent="";$("fb2").textContent="";$("step2").hidden=true;$("where").hidden=true;$("next1").hidden=true;
+  opts("step1")[0].focus({preventScroll:true});
+}
+function mark(list,attr,chosen,correct){
+  for(const b of list){b.disabled=true; if(b.dataset[attr]===correct)b.classList.add("right"); else if(b.dataset[attr]===chosen)b.classList.add("wrong");}
+}
+function answer1(f){
+  const p=P1[S.i], ok=f===p.fam; if(!ok)S.miss=true;
+  mark(opts("step1"),"f",f,p.fam);
+  $("fb1").innerHTML=(ok?`<span class="ok">Right.</span> `:`<span class="bad">Not quite: it's ${FAM[p.fam].toLowerCase()}.</span> `)+p.w1;
+  if(p.fam==="sup"||p.fam==="semi"){$("step2").hidden=false;opts("step2")[0].focus({preventScroll:true});}
+  else place();
+}
+function answer2(t){
+  const p=P1[S.i], ok=t===p.task; if(!ok)S.miss=true;
+  mark(opts("step2"),"t",t,p.task);
+  $("fb2").innerHTML=(ok?`<span class="ok">Right.</span> `:`<span class="bad">Not quite: it's a ${p.task==="c"?"category":"number"}.</span> `)+p.w2;
+  place();
+}
+function place(){
+  const p=P1[S.i];
+  const slot=p.fam==="sup"?(p.task==="c"?"s_sup_c":"s_sup_r"):p.fam==="uns"?"s_uns":p.fam==="semi"?"s_semi":"s_rl";
+  const c=document.createElement("span"); c.className="chip"+(S.miss?" miss":""); c.textContent=S.i+1;
+  c.style.setProperty("--c",p.fam==="sup"?(p.task==="c"?"var(--blue)":"var(--ok)"):COLOR[p.fam]);
+  c.title=`${S.i+1}. ${p.t}`; $(slot).appendChild(c);
+  const where=p.fam==="sup"?`Supervised, then ${TASK[p.task]}`:p.fam==="uns"?"Unsupervised, then Clustering":p.fam==="semi"?`Semi-supervised (the answer is a ${p.task==="c"?"category":"number"})`:"Reinforcement";
+  $("where").innerHTML=`On the map: <b>${where}</b>`; $("where").hidden=false;
+  if(!S.miss)S.right++; S.log.push(!S.miss);
+  const last=S.i===P1.length-1; $("next1").textContent=last?"See how you did":"Next problem"; $("next1").hidden=false; $("next1").focus({preventScroll:true});
+}
+function next1(){
+  if(S.i<P1.length-1){S.i++;show1();return}
+  $("sum1").hidden=false; $("next1").hidden=true;
+  $("score1").textContent=`Right first time: ${S.right} of ${P1.length}`;
+  $("msg1").innerHTML=(S.right>=10?"Sharp. You already ask the two questions without thinking. ":S.right>=7?"Good. Look at the squares with red rings: those are the ones to read again. ":"That's what practice is for. Read the squares with red rings again: hover over a square to see its problem. ")+
+    "Notice problems 5 and 6, and problems 10 and 11: the same data, a different answer wanted, so a different tool.";
+  $("go2").focus({preventScroll:true});
+}
+opts("step1").forEach(b=>b.addEventListener("click",()=>answer1(b.dataset.f)));
+opts("step2").forEach(b=>b.addEventListener("click",()=>answer2(b.dataset.t)));
+$("next1").addEventListener("click",next1);
+$("go2").addEventListener("click",()=>{$("r2").hidden=false;$("go2").disabled=true;$("r2").scrollIntoView({behavior:"smooth"});$("start2").focus({preventScroll:true});});
+
+// ---------- round 2: the five-second race ----------
+const R={i:0,right:0,slow:0,res:[],t0:0,iv:null,on:true,done:false};
+const LIMIT=5000;
+function start2(){
+  R.i=0;R.right=0;R.slow=0;R.res=[];R.on=$("timer").checked;
+  $("start2").hidden=true;$("timer").disabled=true;$("race").hidden=false;$("sum2").hidden=true;show2();
+}
+function show2(){
+  const p=P2[R.i]; R.done=false;
+  $("count2").textContent=`Problem ${R.i+1} of ${P2.length}`;
+  $("prob2").innerHTML=`<span class="e" aria-hidden="true">${p.e}</span>${p.t}`;
+  for(const b of opts("opts2")){b.disabled=false;b.classList.remove("right","wrong")}
+  $("fb3").textContent="";$("next2").hidden=true;
+  $("bar").hidden=!R.on;$("secs").hidden=!R.on;$("bar").classList.remove("low");$("barI").style.width="100%";
+  opts("opts2")[0].focus({preventScroll:true});
+  if(R.on){R.t0=performance.now();clearInterval(R.iv);R.iv=setInterval(tick,50);tick();}
+}
+function tick(){
+  const left=Math.max(0,LIMIT-(performance.now()-R.t0));
+  $("barI").style.width=(left/LIMIT*100)+"%"; $("bar").classList.toggle("low",left<1500);
+  $("secs").textContent=`${Math.ceil(left/1000)} s left`;
+  if(left<=0)finish2(null);
+}
+function finish2(k){
+  if(R.done)return; R.done=true; clearInterval(R.iv);
+  const p=P2[R.i], ok=k===p.k, late=k===null;
+  mark(opts("opts2"),"k",k,p.k);
+  if(ok)R.right++; if(late)R.slow++;
+  const secs=R.on&&!late?((performance.now()-R.t0)/1000).toFixed(1)+" s":"";
+  R.res.push({p,k,ok,late,secs});
+  $("fb3").innerHTML=(late?`<span class="bad">Time's up: it's ${TASK[p.k].toLowerCase()}.</span> `:ok?`<span class="ok">Right${secs?", in "+secs:""}.</span> `:`<span class="bad">Not quite: it's ${TASK[p.k].toLowerCase()}.</span> `)+p.w;
+  const last=R.i===P2.length-1; $("next2").textContent=last?"See how you did":"Next problem"; $("next2").hidden=false; $("next2").focus({preventScroll:true});
+}
+function next2(){
+  if(R.i<P2.length-1){R.i++;show2();return}
+  $("race").hidden=true;$("sum2").hidden=false;
+  $("score2").textContent=`Right: ${R.right} of ${P2.length}`+(R.on&&R.slow?`, too slow: ${R.slow}`:"");
+  $("res2").innerHTML="<tr><th>Problem</th><th>You said</th><th>Answer</th></tr>"+R.res.map(r=>
+    `<tr><td>${r.p.e} ${r.p.t}</td><td class="${r.ok?"ok":"bad"}">${r.late?"(time ran out)":TASK[r.k]}${r.secs?" · "+r.secs:""}</td><td>${TASK[r.p.k]}</td></tr>`).join("");
+  $("r3").hidden=false; $("again").focus({preventScroll:true});
+}
+opts("opts2").forEach(b=>b.addEventListener("click",()=>finish2(b.dataset.k)));
+$("start2").addEventListener("click",start2);
+$("next2").addEventListener("click",next2);
+$("again").addEventListener("click",()=>location.reload());
+show1();
+</script></body></html>

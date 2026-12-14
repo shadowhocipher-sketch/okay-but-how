@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · K-means clustering · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: drop the centers yourself, press assign and move, and watch the stations find their crowds.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 10 · Practice pack</p>
+<h1>K-means clustering</h1>
+<p class="lead">Place the Stations: drop the centers yourself, press assign and move, and watch the stations find their crowds.</p>
+<p class="btns"><a class="btn" href="1_Place_the_Stations.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson10_practice_pack.zip" download>Download everything (.zip, 17 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Place_the_Stations.html">1_Place_the_Stations.html</a></strong>: open it in any browser. Drop the centers on the city map from the video, press assign and move yourself, watch the stations find their crowds, then run ten starts for each K and find the elbow. 10 to 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_stations_lab.py">3_stations_lab.py</a></strong> and <strong><a href="breakdowns.csv">breakdowns.csv</a></strong>: optional. The same idea in about 90 lines of Python, with four experiments. No packages needed.</li>
+</ol>
+<p>No math and no code needed for 1 and 2.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Place_the_Stations.html">1_Place_the_Stations.html</a></td><td>Interactive page: opens in your browser</td><td class="num">40 KB</td></tr><tr><td><a href="3_stations_lab.py" download>3_stations_lab.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="breakdowns.csv" download>breakdowns.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 10 worksheet: K-means clustering</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 10. About 15 minutes. No math needed. Cover the answers at the bottom.</p>
+<h2>A. Assign or move?</h2>
+<p>K-means repeats two moves. For each sentence, say whether it happens in the <strong>assign</strong> move, the <strong>move</strong> move, or whether it means K-means is <strong>done</strong>.</p>
+<ol>
+<li>Every dot looks for the closest center.</li>
+<li>A center goes to the middle of its group.</li>
+<li>A dot changes color because another center came closer.</li>
+<li>A center ends up on an empty street corner where nothing broke.</li>
+<li>An assign where not a single dot changes color.</li>
+</ol>
+<h2>B. Which K?</h2>
+<p>Same letter, different job. For each sentence, is it the K of <strong>K-means</strong> or the K of <strong>K nearest neighbors</strong> (lesson 4)?</p>
+<ol>
+<li>&quot;K = 5: the five closest songs vote on the new song's genre.&quot;</li>
+<li>&quot;K = 4: split the delivery stops into four routes.&quot;</li>
+<li>&quot;This K only works if the examples already have answers.&quot;</li>
+<li>&quot;A bigger K always makes the spread smaller.&quot;</li>
+</ol>
+<h2>C. Read the elbow</h2>
+<p>A park team uses K-means on the spots where people reported litter, to decide where to put bins. Here is the smallest spread they found for each K (made up):</p>
+<table>
+<thead>
+<tr>
+<th>K (bins)</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spread</td>
+<td>900</td>
+<td>520</td>
+<td>300</td>
+<td>240</td>
+<td>205</td>
+<td>180</td>
+<td>162</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Where would you put the elbow?</li>
+<li>A colleague says four. Is she wrong?</li>
+<li>K = 7 has the smallest spread. Why not take it?</li>
+</ol>
+<h2>D. Ten starts</h2>
+<p>The team runs K-means with K = 4 from ten different random starts. The spreads at the end:</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spread</td>
+<td>212</td>
+<td>198</td>
+<td>198</td>
+<td>305</td>
+<td>198</td>
+<td>240</td>
+<td>198</td>
+<td>212</td>
+<td>198</td>
+<td>305</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Which result do they keep?</li>
+<li>The data was the same every time. Why did the runs end differently?</li>
+<li>Mia suggests averaging the ten results. What's the problem?</li>
+</ol>
+<h2>E. Name the catch</h2>
+<p>Each story shows one of the catches from the video. Name it.</p>
+<ol>
+<li>Delivery stops lie along one long coastal road, next to a round town center. K-means cuts the road into strange pieces.</li>
+<li>A weather team groups forty weather stations by temperature and rainfall. One station sits on a mountain top, and it pulls the center of its group far away from all the other stations in it.</li>
+<li>A zoo groups its animals by weight in grams and lifespan in years. The groups are cut almost only by weight.</li>
+<li>Two runs on the same data give different groups.</li>
+<li>A team has no idea how many groups to ask for.</li>
+</ol>
+<h2>F. Is it done?</h2>
+<p>Mia pressed assign, move, then assign again, and nothing changed. She wants to press move &quot;one more time, to be safe&quot;. What will happen, and why?</p>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1 assign. 2 move. 3 assign. 4 move (the average doesn't have to be a dot). 5 done: nothing changed, so the centers can't move either.</p>
+<p><strong>B.</strong> 1 K nearest neighbors. 2 K-means. 3 K nearest neighbors (K-means needs no answers at all). 4 K-means: more groups always means a smaller spread.</p>
+<p><strong>C.</strong> 1 At three: the drops are 380, then 220, then only 60, 35, 25, 18. 2 Not really: this elbow is soft, and people can point at different spots. Then the use decides, for example how many bins the team can empty every day. 3 The spread always shrinks with more groups. With one bin per litter spot it would be zero, and tell you nothing.</p>
+<p><strong>D.</strong> 1 A run with spread 198, the smallest. 2 Each run started from different centers, and some got stuck in a poor grouping: K-means stops as soon as nothing changes, even if the grouping is poor. 3 The runs found different groups, so their centers don't belong together. You keep the single run with the smallest spread.</p>
+<p><strong>E.</strong> 1 It likes round groups of similar size. 2 One extreme dot drags a center. 3 Distance needs scaling (lesson 5): grams are huge numbers next to years. 4 The start matters: run it from several starts and keep the smallest spread. 5 You have to choose K yourself: try a few, look for the elbow, and think about the use.</p>
+<p><strong>F.</strong> Nothing moves. Every center is already at the average of its dots, and no dot changed group, so the averages are the same. That's why K-means stops there.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

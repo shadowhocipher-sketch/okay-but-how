@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13 · Boosting, step by step · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: run the rounds yourself: choose each question, watch the slices grow and shrink, and add up the vote.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 13 · Practice pack</p>
+<h1>Boosting, step by step</h1>
+<p class="lead">Run the Rounds: run the rounds yourself: choose each question, watch the slices grow and shrink, and add up the vote.</p>
+<p class="btns"><a class="btn" href="1_Run_the_Rounds.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson13_practice_pack.zip" download>Download everything (.zip, 21 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Run_the_Rounds.html">1_Run_the_Rounds.html</a></strong>: open it in any browser. Run boosting by hand on Mia's sixteen plants: choose each one-question tree, watch the weights grow and shrink as slices of a bar, read each member's say off the curve, and add up the team's vote. Then see what one wrong label does after many rounds. 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): five short exercises with answers, including one round of re-weighting with pencil and paper. 10 minutes.</li>
+<li><strong><a href="3_adaboost_by_hand.py">3_adaboost_by_hand.py</a></strong> with <strong><a href="plants.csv">plants.csv</a></strong>: optional. AdaBoost from scratch in plain Python, no packages to install, about 100 lines. It prints the same numbers as the video. Run <code>python 3_adaboost_by_hand.py</code>.</li>
+</ol>
+<p>No math and no code needed for 1 and 2: fractions such as 1/16 and 1/2 are as far as it goes.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Run_the_Rounds.html">1_Run_the_Rounds.html</a></td><td>Interactive page: opens in your browser</td><td class="num">50 KB</td></tr><tr><td><a href="3_adaboost_by_hand.py" download>3_adaboost_by_hand.py</a></td><td>Python script</td><td class="num">5 KB</td></tr><tr><td><a href="plants.csv" download>plants.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 13 worksheet: boosting, step by step</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 13. About 10 minutes, with a pencil. Cover the answers at the bottom. Every example here is made up.</p>
+<p>Two rules from the video help:</p>
+<ul>
+<li>A member's <strong>weighted error</strong> is the total weight of the examples it gets wrong.</li>
+<li>After a round, the examples that member got wrong are made heavier and the rest lighter, until <strong>the wrong ones hold one half of the weight and the right ones the other half</strong>. Within each half, every example keeps its share of what it weighed before.</li>
+</ul>
+<h2>A. A cat detector's error</h2>
+<p>A cat detector is trained on eight photos. Every photo starts with the same weight: 1/8.</p>
+<ol>
+<li>A one-question rule gets photos 2 and 7 wrong. What is its weighted error?</li>
+<li>A second rule gets three photos wrong. Which of the two rules gets the bigger say?</li>
+<li>A third rule gets four of the eight photos wrong. What say does it get?</li>
+</ol>
+<h2>B. One round by pencil</h2>
+<p>A shop has ten customers, A to J, all with weight 1/10. In round one, the rule &quot;ordered more than five times this year? Then they stay&quot; gets customers C and H wrong.</p>
+<ol>
+<li>What is round one's weighted error?</li>
+<li>Re-weight: what does each of C and H weigh now? And each of the other eight?</li>
+<li>Check that all ten weights still add up to 1.</li>
+<li>Round two's rule gets C and H right, but gets customers A and B wrong. What is round two's weighted error?</li>
+<li>Both rules got exactly two customers wrong. Which one gets the bigger say, and why?</li>
+</ol>
+<h2>C. Reading the say curve</h2>
+<p>Here are a few points from the curve in the video.</p>
+<table>
+<thead>
+<tr>
+<th>weighted error</th>
+<th>10%</th>
+<th>20%</th>
+<th>30%</th>
+<th>40%</th>
+<th>50%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>say (about)</td>
+<td>1.1</td>
+<td>0.7</td>
+<td>0.4</td>
+<td>0.2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>One member has a weighted error of 20%, another of 40%. Roughly how many times as much does the first one's vote count?</li>
+<li>Going from 20% down to 10% raises the say by about 0.4. Going from 50% down to 40% raises it by about 0.2. Where on the curve does a little less error buy the most say?</li>
+<li>A rule has a weighted error of 60%. Why is it no use as it is, and what simple change would make it useful?</li>
+</ol>
+<h2>D. A weighted vote, no plants</h2>
+<p>A weather team of four members votes on tomorrow. Their says are:</p>
+<table>
+<thead>
+<tr>
+<th>member</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>say</td>
+<td>0.3</td>
+<td>0.4</td>
+<td>0.5</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>votes</td>
+<td>rain</td>
+<td>rain</td>
+<td>rain</td>
+<td>dry</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Counting heads, which side wins? Adding says, which side wins?</li>
+<li>If member 4's say were 1.1 instead, what would the team say?</li>
+<li>Why can a team of boosted members not just count heads?</li>
+</ol>
+<h2>E. True or false?</h2>
+<ol>
+<li>A member's weighted error counts how many examples it gets wrong.</li>
+<li>A member that is wrong on exactly half of the weight gets no say.</li>
+<li>After re-weighting, the examples the last member got wrong hold exactly half of the weight.</li>
+<li>So the next member can just repeat the last member's question.</li>
+<li>More rounds always make the team better on new examples.</li>
+<li>In gradient boosting, each new tree learns what the team so far still gets wrong, and is added with a small step size.</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1. 2 × 1/8 = 2/8 = 1/4, or 25%. 2. The first one: three photos weigh 3/8, a bigger error, so the second rule gets the smaller say. 3. None: four of eight is half the weight, a coin flip, and guessing earns no vote.</p>
+<p><strong>B.</strong> 1. 2/10 = 1/5, or 20%. 2. C and H share one half: 1/4 each. The other eight share the other half: 1/16 each. 3. 2 × 1/4 + 8 × 1/16 = 1/2 + 1/2 = 1. 4. A and B now weigh 1/16 each: 2/16 = 1/8, or 12.5%. 5. Round two. Its two mistakes were on light customers, so its weighted error (12.5%) is smaller than round one's (20%), and a smaller error means a bigger say. Counting mistakes would call it a draw.</p>
+<p><strong>C.</strong> 1. About 0.7 against 0.2: three to four times as much. 2. Near the small errors: there, a little less error raises the say a lot. Near a coin flip the curve is flat. 3. It is worse than guessing. But flip its answer (&quot;yes → dies&quot; instead of &quot;yes → thrives&quot;) and it is wrong on the other 40%, a useful member with a small say.</p>
+<p><strong>D.</strong> 1. Heads: rain, three against one. Says: rain has 0.3 + 0.4 + 0.5 = 1.2, dry has 1.3, so the team says dry. 2. Rain: 1.2 against 1.1. 3. Because the members are not equally good. A member that made small mistakes on heavy examples earned a big say, and the sums let one strong member outvote several weak ones.</p>
+<p><strong>E.</strong> 1. False: it adds up the weight of the examples it gets wrong, so a mistake on a heavy example costs more. 2. True. 3. True: that's the rule behind the re-weighting. 4. False: on the new weights, the same question is wrong on exactly half, a coin flip with no say. The next member has to find a different question. 5. False: on the examples it learns from the error keeps falling, but on new examples it can rise, especially with a wrong label. Choose the number of rounds on validation data. 6. True. It's the other big family, behind libraries such as XGBoost and LightGBM.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

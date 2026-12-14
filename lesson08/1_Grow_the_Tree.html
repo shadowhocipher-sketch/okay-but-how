@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grow the Tree · Okay, But How?</title>
+<style>
+@font-face{font-family:"OK Pixel";src:url(data:font/ttf;base64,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ZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVkASxk/gxkyGT+cGRkZP7UyMhkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRVkZGRkZGRkZGRkZGQB9AJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gzIZMj+DGRkZGRk/gxkZGRkZP4MZAEsZP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABAAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AAARNTMVITUzFQU1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MyMhk/gxkZGRkZP4MZGRkZGT+DGTIyP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1IRVkASz+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+cAEsAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAkAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFQc1MxUHNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGRkZAJYZGRkZGRkZGRkZGRkZGRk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ZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUFNTMVITUzFQU1IRUFNTMVFTUhFWQBLP5wZAEsZP4MAfT+DGQBLAGQZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAGQArwAAwAHAAsADwATABcAGwAAEzUzFQU1MxUHNSEVBTUzFQc1MxUHNTMVBzUzFcjI/tRkyAGQ/tRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAA/zgB9AH0AAMABwALAA8AEwAXABsAHwAjACcAABM1IRUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVBzUzFQU1IRVkAZD+DGQBLGT+DGQBLGT+DGQBLGT+cAGQZGT+cAEsAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkZGRkAZD+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABgAAAAAAZAK8AAMABwALAA8AEwAXAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZGRkZGRkZAJYZGTIZGRkZGRkZGRkZGRkZGQACQAA/zgBLAK8AAMABwALAA8AEwAXABsAHwAjAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUFNTMVMzUzFQc1MxXIZGRkZGRkZGRkZGT+1GRkZMhkAlhkZMhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAsAAAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1MxUHNTMVBzUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVZGRkZGTIZP5wZGRk/tTIyGRkZP7UZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAK8AfQAAwAHAAsADwATABcAGwAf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ZGRkyGTIZMhkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGTIZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVFTUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVZGRkZGRkZGRkZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUHNTMVBzUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWRkyGRkZP7UZGRkyGTIZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTM1MxUFNTMVMzUzFQc1MxUHNTMVBzUzFQc1MxUzNTMVBTUzFTM1MxXIyGT+DMjIZMhkyGTIZMhkyMj+DGTIyAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNTMVMzUzFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUzFTM1MxVkZGRk/tRkZGT+cAH0/nBkZGT+cAH0/nBkZGT+1GRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAABkAfQCWAADAAcACwAPABMAFwAbAB8AIwAAETUzFTM1MxUzNTMVBTUhFQU1IRUFNSEVBTUzFTM1MxUzNTMVZGRkZGT+cAEs/nAB9P5wASz+cGRkZGRkAfRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAEAAAEsAGQBkAADAAARNTMVZAEsZGQAAAMAAAAAAfQAZAADAAcACwAAMTUzFTM1MxUzNTMVZGRkZGRkZGRkZGQAAAUAAABkAfQCWAADAAcACwAPABMAABM1MxUVNTMVBTUhFQc1MxUHNTMVyGRk/nAB9MhkyGQB9GRkZGRkZGRkZGRkZGRkAAAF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AScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkBOgE7ATwBPQE+AT8BQAFBAUIBQwFEAUUBRgFHAUgBSQFKAUsBTAFNAU4BTwFQAVEBUgFTAVQBVQFWAVcBWAFZAVoBWwFcAV0BXgFfAWABYQFiAWMBZAFlAWYBZwFoAWkBagFrBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDYxBXUwMDYyBXUwMDYzBXUwMDY0BXUwMDY1BXUwMDY2BXUwMDY3BXUwMDY4BXUwMDY5BXUwMDZBBXUwMDZCBXUwMDZDBXUwMDZEBXUwMDZFBXUwMDZGBXUwMDcwBXUwMDcxBXUwMDcyBXUwMDczBXUwMDc0BXUwMDc1BXUwMDc2BXUwMDc3BXUwMDc4BXUwMDc5BXUwMDdBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDJFBXUwMDJDBXUwMDIxBXUwMDNGBXUwMDI3BXUyMDE5BXUyMDE4BXUwMDIyBXUyMDFDBXUyMDFEBXUwMDNBBXUwMDNCBXUwMDJEBXUyMDEzBXUyMDE0BXUwMDJCBXUwMDNEBXUwMDJGBXUwMDI4BXUwMDI5BXUwMDI2BXUwMDI1BXUwMDIzBXUwMDJBBXUwMEI3BXUyMDI2BXUyMTkyBXUyMTkwBXUyMTkxBXUyMTkzBXUyNzEzBXUyNzE3BXUwMEJEBXUwMDQwBXUwMDI0BXUwMDVGBXUwMDNFBXUwMDNDBXUwMDdDBXUwMDVCBXUwMDVEBXUyNDYwBXUyNDYxBXUyNDYyAAA=)}
+:root{--bg:#1a1c2c;--p:#252c56;--ink:#f4f4f4;--mute:#a3b8d0;--acc:#ffcd75;--bad:#ff6b7a;--ok:#a7f070;--edge:#566c9c;--row:#333c6b;--deep:#11131f;--red:#f0805f;--blue:#79b1f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}h1,h2,h3,button,.px{font-family:"OK Pixel",monospace;font-weight:400}
+h1{font-size:44px;margin:0;color:var(--acc)}h2{font-size:30px;margin:0 0 10px}h3{font-size:22px;margin:18px 0 8px;color:var(--acc)}
+.card{background:var(--p);border:4px solid var(--ink);box-shadow:6px 6px 0 #0b0c16;padding:20px;margin:24px 0}
+.tag{margin:0 0 4px;color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+button{font-size:19px;background:var(--acc);color:#1a1c2c;border:4px solid var(--ink);padding:6px 14px;cursor:pointer;box-shadow:4px 4px 0 #0b0c16;margin:6px 8px 6px 0}
+button.alt{background:var(--deep);color:var(--ink)}button.sm{font-size:16px;padding:4px 10px;border-width:3px;box-shadow:3px 3px 0 #0b0c16}
+button.on{background:var(--ok);color:#11131f}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #41a6f6;outline-offset:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute)}.small{font-size:15px}.acc{color:var(--acc)}.r{color:var(--red)}.b{color:var(--blue)}
+svg.pl{width:24px;height:24px;display:inline-block;vertical-align:bottom;image-rendering:pixelated}
+/* the tree */
+#tree{background:var(--deep);border:3px solid var(--edge);padding:14px 8px;overflow-x:auto}
+.nd{display:flex;flex-direction:column;align-items:center;min-width:0}
+.kids{display:flex;gap:8px;width:100%;margin-top:6px;border-top:3px solid var(--edge);padding-top:4px}
+.br{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.yn{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:2px}
+.bx{font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;color:var(--ink);background:var(--p);border:3px solid var(--edge);box-shadow:3px 3px 0 #0b0c16;margin:0;padding:6px 8px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bx.q{border-color:var(--acc);font-weight:700;font-size:16px}.bx.q small{font-weight:400;color:var(--mute);font-size:13px}
+.bx.sel{outline:4px solid #41a6f6;outline-offset:2px}.bx.pth{background:#4a3f22}
+.bx .ic{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:220px}
+.nw{white-space:nowrap}.bx .vd{font-family:"OK Pixel",monospace;font-size:17px}
+.score{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0;font-size:17px}.score b{font-family:"OK Pixel",monospace;font-weight:400;font-size:22px;color:var(--acc)}
+#ask{background:var(--row);border-left:6px solid #41a6f6;padding:10px 14px;margin:12px 0}
+#ask .opt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 90px 190px;gap:8px;align-items:center;padding:6px 0;border-bottom:2px solid var(--edge)}
+#ask .opt.best .oo{color:var(--ok)}#ask .oo{font-weight:700;text-align:center}#ask .opt>*{min-width:0}
+#ask .hd{color:var(--mute);font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-bottom:none;padding-bottom:0}
+.rule{background:var(--deep);padding:10px 14px;border-left:6px solid var(--acc);margin:10px 0}
+.mis{list-style:none;padding:0;margin:8px 0 0}.mis li{display:flex;gap:12px;align-items:flex-start;background:var(--row);border-left:6px solid var(--edge);padding:10px 12px;margin:8px 0}
+.mis li.done{border-color:var(--ok)}.mis .box{flex:none;width:26px;height:26px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;color:#11131f}
+.mis li.done .box{background:var(--ok)}.mis .fb{color:var(--ok);font-size:15px;display:block}
+.wrap{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px 8px;border-bottom:2px solid var(--edge);text-align:left;white-space:nowrap}
+th{font-weight:400;color:var(--mute)}
+.verdict{font-size:22px;margin:10px 0 4px;line-height:1.3}.verdict b{font-family:"OK Pixel",monospace;font-weight:400;font-size:26px}
+.tog{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:6px 0}.tog span{min-width:190px}
+svg.line{width:100%;height:auto;display:block;background:var(--deep);border:3px solid var(--edge)}
+.ax{fill:var(--mute);font:14px system-ui,"Segoe UI",sans-serif}.axl{fill:var(--ink);font:600 15px system-ui,"Segoe UI",sans-serif}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.cutrow{display:flex;align-items:center;gap:14px;margin:10px 0 2px}.cutrow .px{font-size:26px;color:var(--acc)}
+.piles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}.piles>div{background:var(--deep);border:3px solid var(--edge);padding:8px 12px;min-width:0}
+details{background:var(--row);border-left:6px solid var(--edge);padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:640px){.kids{flex-direction:column;border-top:none;border-left:3px solid var(--edge);padding:0 0 0 8px;gap:6px}.br{align-items:stretch}.nd{align-items:stretch}.bx{width:100%}
+ .yn{align-self:flex-start}#ask .opt{grid-template-columns:1fr 1fr;}.tog span{min-width:150px}#ask .opt .qn{grid-column:1/-1}#ask .hd{display:none}}
+@media(max-width:560px){body{font-size:16px}main{padding:18px 8px 40px}.card{padding:12px}h1{font-size:34px}h2{font-size:24px}button{font-size:16px}td,th{padding:5px 4px;font-size:13px}.piles{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Grow the Tree</h1>
+<p class="mute">Practice for lesson 8 of "Okay, But How?". About 15 minutes. Nothing to install, and nothing you do leaves this page.</p>
+<p>These are Mia's sixteen houseplants from the video. All of them are made up. For each plant we know three things: is it by a sunny window, is it watered every week, and is its pot red or blue? And we know how it ended: it thrived, or it died. You are the computer now: pick each question, watch the piles, and see where the tree starts memorising.</p>
+
+<section class="card" id="c1"><p class="tag">Part 1 · grow it</p><h2>1. Pick the questions</h2>
+<p>Click a pile in the tree, then pick a question to ask it. For each question you see the two piles it would make. <b>Odd plants out</b> are the plants that ended differently from the rest of their pile: the fewer, the less mixed.</p>
+<div><button class="sm alt" id="reset">Start again</button><button class="sm alt" id="two">The two-question tree from the video</button><button class="sm alt" id="full">Grow it to the end</button></div>
+<div id="tree" aria-live="polite"></div>
+<div class="score" id="score"></div>
+<div id="ask"></div>
+<p class="small mute">A leaf answers with the majority of its plants. If a leaf is a tie, this page lets the pile one step up decide.</p>
+<details><summary>See all sixteen plants</summary><div class="wrap"><table id="all16"></table></div></details>
+<h3>Missions</h3>
+<ul class="mis">
+ <li id="m1"><span class="box"></span><span><b>The best first question.</b> Ask the whole pile the question that leaves the fewest odd plants out.<span class="fb"></span></span></li>
+ <li id="m2"><span class="box"></span><span><b>Two questions deep.</b> Under that first question, ask one more question on each side. How many leaves now?<span class="fb"></span></span></li>
+ <li id="m3"><span class="box"></span><span><b>Every leaf pure.</b> Keep asking until every leaf holds plants that all ended the same way.<span class="fb"></span></span></li>
+ <li id="m4"><span class="box"></span><span><b>Fewer questions, more right.</b> After mission 3, look at the new plants in part 2. Then find a smaller tree that gets more of them right.<span class="fb"></span></span></li>
+ <li id="m5"><span class="box"></span><span><b>The best cut.</b> In part 3, find the cut that leaves the fewest odd plants out.<span class="fb"></span></span></li>
+</ul>
+</section>
+
+<section class="card" id="c2"><p class="tag">Part 2 · new plants</p><h2>2. Plants it has never seen</h2>
+<p>A tree is only useful if it works on plants it has not seen. Here are eight new plants, also made up. Your tree from part 1 answers for each one, and the table updates every time you change the tree.</p>
+<div class="wrap"><table id="newT"></table></div>
+<p class="verdict" id="newOut" aria-live="polite"></p>
+<h3>Ask the tree about a plant</h3>
+<div class="tog"><span>☀️ Sunny window?</span><button class="sm alt" data-t="sun" data-v="1">yes</button><button class="sm alt" data-t="sun" data-v="0">no</button></div>
+<div class="tog"><span>💧 Watered every week?</span><button class="sm alt" data-t="wat" data-v="1">yes</button><button class="sm alt" data-t="wat" data-v="0">no</button></div>
+<div class="tog"><span>🪴 Pot colour?</span><button class="sm alt" data-t="pot" data-v="r">red</button><button class="sm alt" data-t="pot" data-v="b">blue</button></div>
+<p id="walk" class="rule small"></p>
+</section>
+
+<section class="card" id="c3"><p class="tag">Part 3 · numbers</p><h2>3. Hours of sun</h2>
+<p>A number becomes a question too: "more than this many hours of sun?" Here are ten more made-up plants, lined up by how many hours of sun they get each day. Move the cut, and the computer's job is yours: find the cut that leaves the least mixed piles.</p>
+<svg class="line" id="sun" viewBox="0 0 640 200" role="img" aria-label="Ten plants on a line from 0 to 12 hours of sun, with a cut you can move"></svg>
+<div class="cutrow"><span class="px" id="cutOut"></span></div>
+<input type="range" id="cut" min="0" max="12" value="2" aria-label="The cut, in hours of sun">
+<div class="piles"><div id="pl"></div><div id="pr"></div></div>
+<p class="verdict" id="cutV" aria-live="polite"></p>
+</section>
+
+<section class="card" id="c4"><p class="tag">Part 4 · what you found</p><h2>4. Think it over</h2>
+<p>Answer in your head first, then open each one.</p>
+<details><summary>Why is "sunny window?" the best first question?</summary><p>It leaves just one odd plant out in each pile: two in all. Watering leaves four, and the pot leaves eight, because each pot colour is half and half. The question that leaves the least mixed piles goes first.</p></details>
+<details><summary>The pot was useless at the top. How can it help further down?</summary><p>Deep in the tree, the piles are tiny. In a pile of two plants, almost any question splits them apart. The pot separates the cactus from its neighbour by chance, not because pot colour matters. That's a rule about one plant, not about plants.</p></details>
+<details><summary>The tree grown to the end gets all sixteen right. Why does it do worse on new plants?</summary><p>It memorised. Its last questions only fit the cactus and the fern, and they send new plants the wrong way: a new blue pot in a sunny spot with no watering is called a goner. That's overfitting, from lesson 2. Lesson 9 shows how to stop a tree before this happens.</p></details>
+<details><summary>Away from the window, watering and the pot leave the same number of odd plants out. Which one should the tree ask?</summary><p>By counting alone, it's a tie. This page picks the question listed first, watering, like the video. Lesson 9 gives a finer way to measure "mixed" with a number, and that measure prefers watering on the sunny side.</p></details>
+<details><summary>Hours of sun and litres of water use very different numbers. Did you have to rescale anything?</summary><p>No. Each question looks at one feature on its own, like "more than six hours of sun?", so a tree never adds up or compares different features. That's why trees need no scaling (lesson 5).</p></details>
+</section>
+<p class="small mute">From "Okay, But How?" with Sam &amp; Mia. Everything here was written for this lesson; all plants and numbers are invented.</p>
+</main>
+<script>
+"use strict";
+// Mia's sixteen plants from the video (made up): sunny window, watered every week, pot colour, thrived. 7 is the cactus, 9 the fern.
+const PL=[[1,1,1,"r",1],[2,1,1,"r",1],[3,1,1,"r",1],[4,1,1,"b",1],[5,1,1,"b",1],[6,1,1,"b",1],[7,1,0,"r",1,"the cactus"],[8,1,0,"b",0],
+ [9,0,1,"b",1,"the fern"],[10,0,1,"r",0],[11,0,1,"r",0],[12,0,1,"r",0],[13,0,0,"r",0],[14,0,0,"b",0],[15,0,0,"b",0],[16,0,0,"b",0]]
+ .map(([id,sun,wat,pot,ok,nm])=>({id,sun:!!sun,wat:!!wat,pot,ok:!!ok,nm:nm||"plant "+id}));
+// eight new plants (made up), never used to grow the tree
+const NEW=[["Basil",1,1,"b",1],["Parsley",1,1,"r",1],["Aloe",1,0,"b",1],["Mint",1,0,"r",0],["Orchid",0,1,"b",0],["Tomato",0,1,"r",0],["Chilli",0,0,"r",0],["Rosemary",0,0,"b",0]]
+ .map(([nm,sun,wat,pot,ok])=>({nm,sun:!!sun,wat:!!wat,pot,ok:!!ok}));
+// questions, in the order used to break ties
+const QS=[["sun","☀️ Sunny window?",p=>p.sun],["wat","💧 Watered every week?",p=>p.wat],["pot","🪴 Red pot?",p=>p.pot==="r"]];
+const Q=Object.fromEntries(QS.map(([k,t,f])=>[k,{t,f}]));
+let T={}, SEL="", ASK={sun:null,wat:null,pot:null};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+// ---------- tree logic ----------
+const nodeAt=key=>{let n=T;for(const c of key)n=c==="Y"?n.y:n.n;return n;};
+function idsAt(key,set=PL){let ids=set,n=T;for(const c of key){const f=Q[n.q].f;ids=ids.filter(p=>c==="Y"?f(p):!f(p));n=c==="Y"?n.y:n.n;}return ids;}
+function askedOn(key){const a=[];let n=T;for(const c of key){a.push(n.q);n=c==="Y"?n.y:n.n;}return a;}
+const count=ids=>{const t=ids.filter(p=>p.ok).length;return{t,d:ids.length-t};};
+const odd=ids=>{const c=count(ids);return Math.min(c.t,c.d);};
+function answer(key){const c=count(idsAt(key));
+ if(c.t>c.d)return{a:"thrives",tie:false};if(c.d>c.t)return{a:"dies",tie:false};
+ if(key==="")return{a:null,tie:true};const up=answer(key.slice(0,-1));return{a:up.a,tie:true};}
+function walk(p){let n=T,key="";const steps=[];while(n.q){const yes=Q[n.q].f(p);steps.push([n.q,yes]);key+=yes?"Y":"N";n=yes?n.y:n.n;}return{key,steps,ans:answer(key)};}
+const right=p=>walk(p).ans.a===(p.ok?"thrives":"dies");
+const leaves=(n=T)=>n.q?leaves(n.y)+leaves(n.n):1;
+function leafKeys(key=""){const n=nodeAt(key);return n.q?[...leafKeys(key+"Y"),...leafKeys(key+"N")]:[key];}
+const allPure=()=>leafKeys().every(k=>odd(idsAt(k))===0);
+function splitInfo(key,q){const ids=idsAt(key),f=Q[q].f,y=ids.filter(f),n=ids.filter(p=>!f(p));return{y,n,odd:odd(y)+odd(n)};}
+function ask(key,q){const n=nodeAt(key);n.q=q;n.y={};n.n={};}
+function grow(key=""){const ids=idsAt(key);if(odd(ids)===0)return;const used=askedOn(key);
+ let best=null;for(const[q]of QS){if(used.includes(q))continue;const s=splitInfo(key,q);if(!best||s.odd<best.odd)best={q,odd:s.odd};}
+ if(!best)return;ask(key,best.q);grow(key+"Y");grow(key+"N");}
+window.TREE={PL,NEW,QS,get T(){return T},set T(v){T=v},walk,right,grow,allPure,splitInfo,leaves,
+ score:()=>({mia:PL.filter(right).length,neu:NEW.filter(right).length,leaves:leaves()})};
+
+// ---------- pixel plants ----------
+const SPR={std:["....G..G....","...GG.GGG...","..GGGgGGgG..",".GgGGgGgGGG.",".GGgGGsGgGG.","..GG.s.GG...",".....s......"],
+ dead:["............","............","....b.......","...b.bB.....","..B..b..BB..",".BB...b..bB.","B.....b...B."],
+ cactus:[".....GG.....","..G..GgG....","..G..GgG.G..","..GG.GGg.G..","...GGGgGGG..",".....GGg....",".....GgG...."],
+ fern:["G....G....G.",".G..GGG..G..","..GgGgGgG...","GG.GgGgG.GG.","..GGgGgGG...",".G..GsG..G..",".....s......"]};
+const POT=["RRRRRRRRRRRR",".PPPPPPPPPP.",".PPPPPPPPPP.","..PPPPPPPP..","..PPPPPPPP.."];
+const CLR={G:"#8fd65e",g:"#4f9a3a",s:"#4c7d33",B:"#b08452",b:"#7a5a3a"},POTC={r:{R:"#f0805f",P:"#c9503a"},b:{R:"#79b1f0",P:"#3f74c4"}};
+function sprite(kind,pot,title){const rows=SPR[kind].concat(POT);let r="";
+ rows.forEach((row,y)=>{let x=0;while(x<12){const c=row[x];if(c==="."){x++;continue;}let w=1;while(x+w<12&&row[x+w]===c)w++;r+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${CLR[c]||POTC[pot][c]}"/>`;x+=w;}});
+ return `<svg class="pl" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img"><title>${esc(title)}</title>${r}</svg>`;}
+const desc=p=>`${p.nm}: ${p.sun?"sunny window":"no sunny window"}, ${p.wat?"watered every week":"not watered every week"}, ${p.pot==="r"?"red":"blue"} pot, ${p.ok?"thrived":"died"}`;
+const icon=p=>sprite(p.id===7?"cactus":p.id===9?"fern":p.ok?"std":"dead",p.pot,desc(p));
+
+// ---------- drawing ----------
+const tree=document.getElementById("tree");
+function pathOf(){const a=ASK;if(a.sun===null||a.wat===null||a.pot===null)return null;return walk({sun:a.sun,wat:a.wat,pot:a.pot}).key;}
+function nodeHTML(key,pk){const n=nodeAt(key),ids=idsAt(key),c=count(ids),cls=(key===SEL?" sel":"")+(pk!==null&&pk.startsWith(key)?" pth":"");
+ if(n.q)return`<div class="nd"><button class="bx q${cls}" data-k="${key}">${Q[n.q].t}<small><span class="nw">${ids.length} plants ·</span> <span class="nw">${c.t} thrived ·</span> <span class="nw">${c.d} died</span></small></button>
+  <div class="kids"><div class="br"><span class="yn">yes</span>${nodeHTML(key+"Y",pk)}</div><div class="br"><span class="yn">no</span>${nodeHTML(key+"N",pk)}</div></div></div>`;
+ const an=answer(key);const v=an.a===null?'<span class="vd acc">a tie: no answer yet</span>':
+  `<span class="vd ${an.a==="thrives"?"ok":"bad"}">${an.tie?"a tie → ":""}${an.a}</span>`;
+ return`<div class="nd"><button class="bx${cls}" data-k="${key}"><span class="ic">${ids.map(icon).join("")}</span><span><span class="nw">${c.t} thrived ·</span> <span class="nw">${c.d} died</span></span>${v}</button></div>`;}
+function pathText(key){if(key==="")return"the whole pile";let n=T;const out=[];for(const c of key){out.push(`${Q[n.q].t} ${c==="Y"?"yes":"no"}`);n=c==="Y"?n.y:n.n;}return out.join(" → ");}
+function drawAsk(){const el=document.getElementById("ask"),n=nodeAt(SEL),ids=idsAt(SEL),c=count(ids),used=askedOn(SEL);
+ let h=`<p style="margin:0 0 6px"><b>Selected pile:</b> ${esc(pathText(SEL))}. ${ids.length} plants: <span class="ok">${c.t} thrived</span>, <span class="bad">${c.d} died</span>.</p>`;
+ if(!n.q&&odd(ids)===0){h+=`<p class="ok" style="margin:0">This pile is pure: every plant in it ended the same way. The tree stops asking here.</p>`;el.innerHTML=h;return;}
+ const opts=QS.filter(([q])=>!used.includes(q)).map(([q])=>({q,...splitInfo(SEL,q)}));
+ if(!opts.length){h+=`<p style="margin:0">No questions left to ask on this path. The tree has to stop, even though the pile is mixed.</p>`;el.innerHTML=h;return;}
+ const min=Math.min(...opts.map(o=>o.odd));
+ h+=`<div class="opt hd"><span>question</span><span>yes pile</span><span>no pile</span><span style="text-align:center">odd plants out</span><span></span></div>`;
+ const pc=ids=>{const k=count(ids);return`<span class="ok">${k.t}</span> · <span class="bad">${k.d}</span>`;};
+ h+=opts.map(o=>`<div class="opt${o.odd===min?" best":""}"><span class="qn"><b>${Q[o.q].t}</b></span><span>yes: ${pc(o.y)}</span><span>no: ${pc(o.n)}</span><span class="oo">${o.odd}</span>
+   <span>${n.q===o.q?'<span class="mute small">asked here</span>':`<button class="sm" data-q="${o.q}">${n.q?"Ask this instead":"Ask this"}</button>`}</span></div>`).join("");
+ h+=`<p class="small mute" style="margin:6px 0 0">yes / no piles show <span class="ok">thrived</span> · <span class="bad">died</span>. Green odd-plants-out = the least mixed choice.${used.length?" Questions already asked on the way down are left out: they would put every plant on the same side.":""}</p>`;
+ if(n.q)h+=`<button class="sm alt" id="back">Take this question back</button>`;
+ el.innerHTML=h;
+ el.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{ask(SEL,b.dataset.q);draw();}));
+ const bk=document.getElementById("back");if(bk)bk.addEventListener("click",()=>{const m=nodeAt(SEL);delete m.q;delete m.y;delete m.n;draw();});}
+const done={};let sawFull=false,fullNeu=null;
+function tick(id,msg){if(done[id])return;done[id]=1;const li=document.getElementById(id);li.classList.add("done");li.querySelector(".box").textContent="✓";li.querySelector(".fb").textContent=msg;}
+function draw(){const pk=pathOf();
+ if(!(()=>{try{const n=nodeAt(SEL);return n&&typeof n==="object";}catch(e){return false;}})())SEL="";
+ tree.innerHTML=nodeHTML("",pk);
+ tree.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{SEL=b.dataset.k;draw();}));
+ const s=TREE.score();
+ document.getElementById("score").innerHTML=`<span>Leaves: <b>${s.leaves}</b></span><span>Right on Mia's 16 plants: <b>${s.mia} of 16</b></span><span>Right on the 8 new plants: <b>${s.neu} of 8</b> <span class="small mute">(part 2)</span></span>`;
+ drawAsk();drawNew();drawWalk();
+ // missions
+ if(T.q==="sun")tick("m1","Sunny window: one odd plant out on each side, two in all. Watering leaves four, the pot leaves eight.");
+ if(T.q==="sun"&&T.y.q&&T.n.q&&leaves()===4)tick("m2",`${leaves()} leaves. `+(T.y.q==="wat"&&T.n.q==="wat"?"That's the tree from the video.":"In both piles, watering and the pot tie on odd plants out; the video picks watering. Lesson 9 breaks that tie with a finer measure."));
+ if(allPure()){if(!sawFull)fullNeu=s.neu;tick("m3",`All 16 right with ${leaves()} leaves. Now look at part 2: it gets ${s.neu} of the 8 new plants right.`);sawFull=true;}
+ if(sawFull&&!allPure()&&s.neu>fullNeu)tick("m4",`${s.neu} of 8 with ${s.leaves} leaves, against ${fullNeu} of 8 for your tree grown to the end. Its last questions only fit single plants, like the cactus and the fern.`);}
+function drawNew(){const tb=document.getElementById("newT");
+ tb.innerHTML=`<tr><th>New plant</th><th>sunny window</th><th>watered weekly</th><th>pot</th><th>what happened</th><th>tree says</th><th></th></tr>`+NEW.map(p=>{const w=walk(p).ans,ok=right(p);
+  return`<tr><td>${icon(p)} ${esc(p.nm)}</td><td>${p.sun?"yes":"no"}</td><td>${p.wat?"yes":"no"}</td><td class="${p.pot}">${p.pot==="r"?"red":"blue"}</td><td class="${p.ok?"ok":"bad"}">${p.ok?"thrived":"died"}</td><td>${w.a===null?"no answer":w.a}${w.tie&&w.a?" (tie)":""}</td><td class="${ok?"ok":"bad"}">${ok?"✓":"✗"}</td></tr>`;}).join("");
+ const n=NEW.filter(right).length;
+ document.getElementById("newOut").innerHTML=`Your tree gets <b>${n} of 8</b> new plants right <span class="small mute">(and ${PL.filter(right).length} of Mia's 16, with ${leaves()} leaves)</span>.`;}
+document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.t,v=b.dataset.v;ASK[t]=t==="pot"?v:v==="1";
+ document.querySelectorAll(`[data-t="${t}"]`).forEach(x=>x.classList.toggle("on",x===b));draw();}));
+function drawWalk(){const el=document.getElementById("walk"),a=ASK;
+ if(a.sun===null||a.wat===null||a.pot===null){el.textContent="Pick an answer for all three, and the tree walks it down from the top. The path lights up in part 1.";return;}
+ const w=walk({sun:a.sun,wat:a.wat,pot:a.pot}),c=count(idsAt(w.key));
+ const steps=w.steps.map(([q,y])=>`${Q[q].t} <b>${y?"yes":"no"}</b>`).join(" → ");
+ el.innerHTML=(steps?steps+" → ":"No questions yet → ")+`a leaf with ${c.t} thrived and ${c.d} died → `+(w.ans.a===null?"<b>no answer</b> (a tie)":`<b class="${w.ans.a==="thrives"?"ok":"bad"}">${w.ans.a}</b>${w.ans.tie?" (a tie, so the pile one step up decides)":""}`);}
+
+// ---------- part 3: hours of sun (ten more made-up plants) ----------
+const SUN=[[1,0],[2,0],[3,0],[4,0],[5,0],[7,1],[8,1],[9,1],[10,0],[11,1]].map(([h,ok],i)=>({h,ok:!!ok,pot:i%2?"b":"r",nm:`${h} hours of sun`}));
+const NS="http://www.w3.org/2000/svg",sv=document.getElementById("sun");
+const mk=(t,a,p=sv)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const X=h=>40+h*46;
+mk("line",{x1:X(0),y1:150,x2:X(12),y2:150,stroke:"#566c9c","stroke-width":3});
+for(let h=0;h<=12;h++){mk("line",{x1:X(h),y1:146,x2:X(h),y2:154,stroke:"#566c9c","stroke-width":2});mk("text",{x:X(h),y:172,"text-anchor":"middle",class:"ax"}).textContent=h;}
+mk("text",{x:X(6),y:194,"text-anchor":"middle",class:"axl"}).textContent="hours of sun a day →";
+SUN.forEach(p=>{const g=mk("g",{transform:`translate(${X(p.h)-14},112)`});g.innerHTML=sprite(p.ok?"std":"dead",p.pot,`${p.h} hours of sun, ${p.ok?"thrived":"died"}`).replace('class="pl"','width="28" height="28"');});
+const cutL=mk("line",{y1:60,y2:158,stroke:"#ffcd75","stroke-width":4});
+const cutT=mk("text",{y:50,"text-anchor":"middle",fill:"#ffcd75",style:"font:700 16px system-ui,sans-serif"});
+const cutOdd=c=>{const L=SUN.filter(p=>p.h<=c),R=SUN.filter(p=>p.h>c);return{L,R,odd:odd(L)+odd(R)};};
+const CUTS=Array.from({length:13},(_,c)=>cutOdd(c).odd), CMIN=Math.min(...CUTS);
+window.TREE.CUTS=CUTS;
+const cutIn=document.getElementById("cut");
+function drawCut(){const c=+cutIn.value,{L,R,odd:o}=cutOdd(c),x=X(c)+23*(c<12?1:-1)*0;
+ const cx=c===12?X(12)+12:X(c)+23;cutL.setAttribute("x1",cx);cutL.setAttribute("x2",cx);cutT.setAttribute("x",Math.min(Math.max(cx,90),560));cutT.textContent=`more than ${c}?`;
+ document.getElementById("cutOut").textContent=`More than ${c} hours of sun?`;
+ const pile=(lab,ids)=>{const k=count(ids);return`<b>${lab}</b><br>${ids.length?ids.map(p=>sprite(p.ok?"std":"dead",p.pot,p.nm)).join(""):'<span class="mute">no plants</span>'}<br><span class="ok">${k.t} thrived</span> · <span class="bad">${k.d} died</span> · odd plants out: <b>${odd(ids)}</b>`;};
+ document.getElementById("pl").innerHTML=pile("no (that many or fewer)",L);document.getElementById("pr").innerHTML=pile("yes (more)",R);
+ document.getElementById("cutV").innerHTML=`Odd plants out in all: <b class="${o===CMIN?"ok":""}">${o}</b>`+(o===CMIN?` <span class="ok">· the least mixed cut.</span> <span class="small mute">More than 5 and more than 6 make the same piles here, because no plant gets exactly 6 hours. The video says six.</span>`:"");
+ if(o===CMIN)tick("m5",`More than ${c} hours: 5 of 5 died below the cut, 4 of 5 thrived above it. Every possible cut is just one more question to try.`);}
+cutIn.addEventListener("input",drawCut);
+
+// ---------- table of the sixteen ----------
+document.getElementById("all16").innerHTML=`<tr><th>Plant</th><th>sunny window</th><th>watered weekly</th><th>pot</th><th>what happened</th></tr>`+
+ PL.map(p=>`<tr><td>${icon(p)} ${p.id}${p.id===7||p.id===9?" ("+p.nm+")":""}</td><td>${p.sun?"yes":"no"}</td><td>${p.wat?"yes":"no"}</td><td class="${p.pot}">${p.pot==="r"?"red":"blue"}</td><td class="${p.ok?"ok":"bad"}">${p.ok?"thrived":"died"}</td></tr>`).join("");
+document.getElementById("reset").addEventListener("click",()=>{T={};SEL="";draw();});
+document.getElementById("two").addEventListener("click",()=>{T={q:"sun",y:{q:"wat",y:{},n:{}},n:{q:"wat",y:{},n:{}}};SEL="";draw();});
+document.getElementById("full").addEventListener("click",()=>{T={};grow();SEL="";draw();});
+draw();drawCut();
+</script></body></html>

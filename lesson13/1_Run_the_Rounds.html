@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run the Rounds · Okay, But How?</title>
+<style>
+@font-face{font-family:"OK Pixel";src:url(data:font/ttf;base64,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ZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVkASxk/gxkyGT+cGRkZP7UyMhkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRVkZGRkZGRkZGRkZGQB9AJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gzIZMj+DGRkZGRk/gxkZGRkZP4MZAEsZP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABAAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AAARNTMVITUzFQU1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MyMhk/gxkZGRkZP4MZGRkZGT+DGTIyP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1IRVkASz+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+cAEsAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAkAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFQc1MxUHNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGRkZAJYZGRkZGRkZGRkZGRkZGRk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ZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUFNTMVITUzFQU1IRUFNTMVFTUhFWQBLP5wZAEsZP4MAfT+DGQBLAGQZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAGQArwAAwAHAAsADwATABcAGwAAEzUzFQU1MxUHNSEVBTUzFQc1MxUHNTMVBzUzFcjI/tRkyAGQ/tRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAA/zgB9AH0AAMABwALAA8AEwAXABsAHwAjACcAABM1IRUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVBzUzFQU1IRVkAZD+DGQBLGT+DGQBLGT+DGQBLGT+cAGQZGT+cAEsAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkZGRkAZD+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABgAAAAAAZAK8AAMABwALAA8AEwAXAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZGRkZGRkZAJYZGTIZGRkZGRkZGRkZGRkZGQACQAA/zgBLAK8AAMABwALAA8AEwAXABsAHwAjAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUFNTMVMzUzFQc1MxXIZGRkZGRkZGRkZGT+1GRkZMhkAlhkZMhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAsAAAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1MxUHNTMVBzUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVZGRkZGTIZP5wZGRk/tTIyGRkZP7UZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAK8AfQAAwAHAAsADwATABcAGwAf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ZGRkyGTIZMhkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGTIZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVFTUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVZGRkZGRkZGRkZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUHNTMVBzUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWRkyGRkZP7UZGRkyGTIZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTM1MxUFNTMVMzUzFQc1MxUHNTMVBzUzFQc1MxUzNTMVBTUzFTM1MxXIyGT+DMjIZMhkyGTIZMhkyMj+DGTIyAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNTMVMzUzFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUzFTM1MxVkZGRk/tRkZGT+cAH0/nBkZGT+cAH0/nBkZGT+1GRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAABkAfQCWAADAAcACwAPABMAFwAbAB8AIwAAETUzFTM1MxUzNTMVBTUhFQU1IRUFNSEVBTUzFTM1MxUzNTMVZGRkZGT+cAEs/nAB9P5wASz+cGRkZGRkAfRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAEAAAEsAGQBkAADAAARNTMVZAEsZGQAAAMAAAAAAfQAZAADAAcACwAAMTUzFTM1MxUzNTMVZGRkZGRkZGRkZGQAAAUAAABkAfQCWAADAAcACwAPABMAABM1MxUVNTMVBTUhFQc1MxUHNTMVyGRk/nAB9MhkyGQB9GRkZGRkZGRkZGRkZGRkAAAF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AScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkBOgE7ATwBPQE+AT8BQAFBAUIBQwFEAUUBRgFHAUgBSQFKAUsBTAFNAU4BTwFQAVEBUgFTAVQBVQFWAVcBWAFZAVoBWwFcAV0BXgFfAWABYQFiAWMBZAFlAWYBZwFoAWkBagFrBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDYxBXUwMDYyBXUwMDYzBXUwMDY0BXUwMDY1BXUwMDY2BXUwMDY3BXUwMDY4BXUwMDY5BXUwMDZBBXUwMDZCBXUwMDZDBXUwMDZEBXUwMDZFBXUwMDZGBXUwMDcwBXUwMDcxBXUwMDcyBXUwMDczBXUwMDc0BXUwMDc1BXUwMDc2BXUwMDc3BXUwMDc4BXUwMDc5BXUwMDdBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDJFBXUwMDJDBXUwMDIxBXUwMDNGBXUwMDI3BXUyMDE5BXUyMDE4BXUwMDIyBXUyMDFDBXUyMDFEBXUwMDNBBXUwMDNCBXUwMDJEBXUyMDEzBXUyMDE0BXUwMDJCBXUwMDNEBXUwMDJGBXUwMDI4BXUwMDI5BXUwMDI2BXUwMDI1BXUwMDIzBXUwMDJBBXUwMEI3BXUyMDI2BXUyMTkyBXUyMTkwBXUyMTkxBXUyMTkzBXUyNzEzBXUyNzE3BXUwMEJEBXUwMDQwBXUwMDI0BXUwMDVGBXUwMDNFBXUwMDNDBXUwMDdDBXUwMDVCBXUwMDVEBXUyNDYwBXUyNDYxBXUyNDYyAAA=)}
+:root{--bg:#1a1c2c;--p:#252c56;--ink:#f4f4f4;--mute:#a3b8d0;--acc:#ffcd75;--bad:#ff6b7a;--ok:#a7f070;--edge:#566c9c;--row:#333c6b;--deep:#11131f;--fun:#ef9a4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}h1,h2,h3,button,.px{font-family:"OK Pixel",monospace;font-weight:400}
+h1{font-size:44px;margin:0;color:var(--acc)}h2{font-size:30px;margin:0 0 10px}h3{font-size:22px;margin:18px 0 8px;color:var(--acc)}
+.card{background:var(--p);border:4px solid var(--ink);box-shadow:6px 6px 0 #0b0c16;padding:20px;margin:24px 0}
+.kick{margin:0 0 4px;color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+button{font-size:19px;background:var(--acc);color:#1a1c2c;border:4px solid var(--ink);padding:6px 14px;cursor:pointer;box-shadow:4px 4px 0 #0b0c16;margin:6px 8px 6px 0}
+button.alt{background:var(--deep);color:var(--ink)}button.sm{font-size:16px;padding:4px 10px;border-width:3px;box-shadow:3px 3px 0 #0b0c16}
+button.on{background:var(--ok);color:#11131f}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #41a6f6;outline-offset:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute)}.small{font-size:15px}.acc{color:var(--acc)}.bo{color:var(--fun)}
+.rule{background:var(--deep);padding:10px 14px;border-left:6px solid var(--acc);margin:10px 0}
+.mis{list-style:none;padding:0;margin:8px 0 0}.mis li{display:flex;gap:12px;align-items:flex-start;background:var(--row);border-left:6px solid var(--edge);padding:10px 12px;margin:8px 0}
+.mis li.done{border-color:var(--ok)}.mis .box{flex:none;width:26px;height:26px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;color:#11131f}
+.mis li.done .box{background:var(--ok)}.mis .fb{color:var(--ok);font-size:15px;display:block}
+.verdict{font-size:20px;margin:10px 0 4px;line-height:1.35}.verdict b{font-family:"OK Pixel",monospace;font-weight:400;font-size:24px}
+details{background:var(--row);border-left:6px solid var(--edge);padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0}
+.two figure{margin:0;min-width:0;background:var(--deep);border:3px solid var(--edge);padding:8px}
+.two figcaption{font-family:"OK Pixel",monospace;font-size:20px;color:var(--acc);margin:0 0 4px}
+svg.ch,svg.bar{width:100%;height:auto;display:block}svg.bar{background:var(--deep);border:3px solid var(--edge);margin:4px 0}
+.ax{fill:var(--mute);font:14px system-ui,"Segoe UI",sans-serif}.axl{fill:var(--ink);font:600 14px system-ui,"Segoe UI",sans-serif}
+.lbl{font:700 15px system-ui,"Segoe UI",sans-serif}.lbl2{font:700 22px system-ui,"Segoe UI",sans-serif}
+.pk{cursor:pointer}.pk:focus{outline:none}.pk:focus .hit{stroke:#41a6f6;stroke-width:3}
+.tog{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:6px 0}.tog>span{min-width:150px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.qline{font-size:20px;font-weight:700;margin:8px 0 2px}
+.wrap{overflow-x:auto;margin:10px 0}
+table.tm{border-collapse:collapse;width:100%;min-width:560px}
+.tm th,.tm td{padding:6px 8px;border-bottom:2px solid var(--edge);text-align:left;vertical-align:middle}
+.tm th{font-weight:400;color:var(--mute);font-size:14px}.tm td.n{font-family:"OK Pixel",monospace;font-size:18px;white-space:nowrap}
+.say{display:inline-block;height:14px;background:var(--fun);vertical-align:middle;margin-right:8px;box-shadow:2px 2px 0 #0b0c16}
+table.vt{border-collapse:collapse;width:100%;font-size:15px}.vt td{padding:4px 6px;border-bottom:2px solid var(--edge)}
+.tot{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700}.tot .b{height:20px;box-shadow:2px 2px 0 #0b0c16}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--mute);margin:4px 0}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid #0b0c16}
+select{font:16px system-ui,"Segoe UI",sans-serif;background:var(--deep);color:var(--ink);border:3px solid var(--edge);padding:4px;max-width:100%}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.tog>span{min-width:120px}}
+@media(max-width:560px){body{font-size:16px}main{padding:18px 8px 40px}.card{padding:12px}h1{font-size:34px}h2{font-size:24px}button{font-size:16px}}
+</style></head><body><main>
+<h1>Run the Rounds</h1>
+<p class="mute">Practice for lesson 13 of "Okay, But How?". About 15 minutes. Nothing to install, and nothing you do leaves this page.</p>
+<p>In the video, boosting turned "pay more attention to the mistakes" into sums: every plant has a <span class="acc">weight</span>, every member gets a <span class="bo">say</span>, and the team adds up the says. Here you run the rounds yourself on Mia's sixteen plants: hours of sun a day across, waterings a month up. All plants and numbers are made up.</p>
+
+<section class="card" id="c1"><p class="kick">Part 1 · one member</p><h2>1. Pick a question, read its error</h2>
+<p>Choose a tree with just one question. The plants it gets wrong get a <span class="bad">red ring</span>. Its <b>weighted error</b> is the total weight of those plants: the red slices of the bar. Heavier plants are drawn bigger.</p>
+<div class="tog"><span>Ask about</span><button class="sm alt" data-f="0">☀️ sun</button><button class="sm alt" data-f="1">💧 water</button></div>
+<p class="qline" id="qTxt"></p>
+<input type="range" id="th" min="0" max="11" value="3" aria-label="The number in the question">
+<div class="tog"><span>If yes, it says</span><button class="sm alt" data-p="1">thrives</button><button class="sm alt" data-p="-1">dies</button></div>
+<div class="two"><figure><figcaption id="c1Cap">Round 1</figcaption><svg class="ch" id="ch1" viewBox="0 0 440 450" role="img" aria-label="Mia's sixteen plants, drawn by weight, with the question's cut"></svg></figure>
+ <figure><figcaption>How much say?</figcaption><svg class="ch" id="cv" viewBox="0 0 440 300" role="img" aria-label="The say curve: the smaller the weighted error, the bigger the say"></svg>
+ <p class="small mute">The smaller the weighted error, the bigger the say. A coin flip, wrong on half the weight, gets no say at all. For the curious: say = ½ · ln((1 − error) ÷ error). You never need it by hand.</p></figure></div>
+<p class="small mute" style="margin:8px 0 0">The weight bar: one slice per plant, all slices together make 1. The plants this question gets wrong come first.</p>
+<svg class="bar" id="bar" viewBox="0 0 1000 130" role="img" aria-label="The weight bar"></svg>
+<p class="rule" id="qOut" aria-live="polite"></p>
+<div><button id="add">Add to the team</button><button class="alt" id="best">Best question</button><button class="alt" id="r0">Start again</button></div>
+<p class="verdict" id="addOut" aria-live="polite"></p>
+<h3>Missions</h3>
+<ul class="mis">
+ <li id="m1"><span class="box"></span><span><b>Round one.</b> Find a question that misses exactly the three drowned plants: eight hours of sun, watered eight or more times a month.<span class="fb"></span></span></li>
+ <li id="m2"><span class="box"></span><span><b>Worse than a coin.</b> While every plant still weighs 1/16, find a question whose weighted error is more than one half. Then flip its answer.<span class="fb"></span></span></li>
+ <li id="m3"><span class="box"></span><span><b>Try to repeat.</b> Add a member to the team, then leave the same question in place. What is its error now, and its say?<span class="fb"></span></span></li>
+</ul>
+</section>
+
+<section class="card" id="c2"><p class="kick">Part 2 · the team</p><h2>2. The team so far</h2>
+<p>When you add a member, the plants it got wrong are made heavier and the rest lighter, and then everything is scaled back up to 1. Watch the bar in part 1 while you add one.</p>
+<div class="wrap"><table class="tm" id="tm"></table></div>
+<h3>Missions</h3>
+<ul class="mis">
+ <li id="m4"><span class="box"></span><span><b>Most mistakes, biggest say.</b> Build a team in which the member with the most mistakes, counted, gets the biggest say.<span class="fb"></span></span></li>
+</ul>
+</section>
+
+<section class="card" id="c3"><p class="kick">Part 3 · the vote</p><h2>3. The team votes</h2>
+<p>Every member votes thrives or dies, and the team adds up the says on each side. The bigger total wins. Click a plant on the chart, or choose it in the list, to see its vote.</p>
+<div class="two"><figure><figcaption id="c3Cap">The team's answer</figcaption><svg class="ch" id="ch3" viewBox="0 0 440 450" role="img" aria-label="The team's answer over the whole chart"></svg>
+ <div class="legend"><span><span class="sw" style="background:#5f8f3e"></span>team says thrives</span><span><span class="sw" style="background:#7a5236"></span>team says dies</span><span>red ring: the team is wrong</span><span>gold ring: the plant you chose</span></div></figure>
+ <figure><figcaption>One plant's vote</figcaption><label class="small" for="pick">Plant </label><select id="pick"></select><div id="vote" aria-live="polite"></div></figure></div>
+<p class="verdict" id="teamOut" aria-live="polite"></p>
+<h3>Missions</h3>
+<ul class="mis">
+ <li id="m5"><span class="box"></span><span><b>All sixteen.</b> Build a team that gets all sixteen plants right.<span class="fb"></span></span></li>
+ <li id="m6"><span class="box"></span><span><b>Outvoted, still right.</b> Choose a plant that exactly one member gets wrong, while the team gets it right.<span class="fb"></span></span></li>
+</ul>
+</section>
+
+<section class="card" id="c4"><p class="kick">Part 4 · how many rounds?</p><h2>4. One wrong word in the notebook</h2>
+<p>Here the computer picks the best question every round. Add rounds and watch two numbers: mistakes on the sixteen plants it learns from, and mistakes on 169 new plants, one at every spot of the chart, made up with the same pattern as Mia's. Then write one wrong label into the notebook: plant 5 thrived (8 hours of sun, watered 4 times a month), but the notebook says it died.</p>
+<div><button class="alt" id="nFlip" aria-pressed="false">Mislabel plant 5</button><button id="n1">+1 round</button><button class="alt" id="n11">Run to round 11</button><button class="alt" id="n0">Back to round 0</button></div>
+<div class="two"><figure><figcaption id="c4Cap">Round 0</figcaption><svg class="ch" id="ch4" viewBox="0 0 440 450" role="img" aria-label="The plants drawn by weight, with the team's answer"></svg></figure>
+ <figure><figcaption>Mistakes, round by round</figcaption><svg class="ch" id="ln" viewBox="0 0 440 300" role="img" aria-label="Mistakes on the sixteen plants and on the new plants, round by round"></svg>
+ <div class="legend"><span><span class="sw" style="background:#a7f070"></span>wrong on the 16, by the notebook</span><span><span class="sw" style="background:#ff6b7a"></span>wrong on the 169 new plants</span></div></figure></div>
+<svg class="bar" id="bar4" viewBox="0 0 1000 130" role="img" aria-label="The weight bar after this round"></svg>
+<p class="rule" id="nOut" aria-live="polite"></p>
+<h3>Missions</h3>
+<ul class="mis">
+ <li id="m7"><span class="box"></span><span><b>One wrong word.</b> Mislabel plant 5, then add rounds until the team agrees with the notebook on all sixteen plants. Compare its mistakes on new plants with round 3.<span class="fb"></span></span></li>
+</ul>
+<details><summary>Why does this happen?</summary><p>The team keeps disagreeing with the notebook about plant 5, so its slice grows heavy round after round, and later members bend their questions to fit it. In the end the team agrees with the wrong label, and a whole patch of the chart around it comes out wrong. That's why the number of rounds is chosen on validation data: examples kept aside, where you stop at the round that does best.</p></details>
+</section>
+<p class="small mute">Made for "Okay, But How?", lesson 13: Boosting, step by step. The recipe on this page is called AdaBoost, short for adaptive boosting.</p>
+</main>
+<script>
+"use strict";
+// ---- Mia's sixteen made-up plants: [hours of sun a day, waterings a month, thrived 1 / died 0] (same as the video) ----
+const P=[[8,6,1],[3,2,0],[12,4,1],[7,2,1],[8,4,1],[8,8,0],[8,10,0],[8,12,0],[6,7,1],[10,12,1],[4,4,1],[3,12,0],[1,4,0],[0,6,0],[3,9,0],[1,10,0]];
+const N=16, X=P.map(p=>[p[0],p[1]]), Y=P.map(p=>p[2]?1:-1);
+// one-question trees: "more than t?" about sun (f 0) or water (f 1); yes -> p (1 thrives, -1 dies)
+const STUMPS=[];for(const f of [0,1])for(let t=0;t<12;t++)for(const p of [1,-1])STUMPS.push([f,t,p]);
+const h=(s,x)=>x[s[0]]>s[1]+0.5?s[2]:-s[2];
+const tupLess=(a,b)=>{for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]<b[i];return false;};
+const $=id=>document.getElementById(id);
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- exact fractions (BigInt), so 1/6, 1/26, 1/2 stay exact ----
+function fr(n,d){n=BigInt(n);d=BigInt(d===undefined?1:d);if(d<0n){n=-n;d=-d;}let a=n<0n?-n:n,b=d;while(b){const r=a%b;a=b;b=r;}a=a||1n;return {n:n/a,d:d/a};}
+const fadd=(x,y)=>fr(x.n*y.d+y.n*x.d,x.d*y.d), fsub=(x,y)=>fr(x.n*y.d-y.n*x.d,x.d*y.d), fmul=(x,y)=>fr(x.n*y.n,x.d*y.d), fdiv=(x,y)=>fr(x.n*y.d,x.d*y.n);
+const fcmp=(x,y)=>{const l=x.n*y.d,r=y.n*x.d;return l<r?-1:l>r?1:0;}, fnum=x=>Number(x.n*1000000000000n/x.d)/1e12;
+const ONE=fr(1), HALF=fr(1,2), ZERO=fr(0);
+const pc=x=>{const p=100*x;return (p===0||p>=9.95?String(Math.round(p)):p.toFixed(1))+"%";};
+const fs=x=>x.d===1n?String(x.n):(x.d<=300n?`${x.n}/${x.d}`:null);
+const fpc=x=>{const s=fs(x), exact=(100n*x.n)%x.d===0n;return s?`${s} ${exact?"=":"≈"} ${pc(fnum(x))}`:`≈ ${pc(fnum(x))}`;};
+const sayOf=e=>0.5*Math.log((1-e)/e);
+const qText=s=>(s[0]===0?`☀️ More than ${s[1]} hour${s[1]===1?"":"s"} of sun a day?`:`💧 Watered more than ${s[1]} time${s[1]===1?"":"s"} a month?`)+` Yes → ${s[2]===1?"thrives":"dies"}`;
+const qShort=s=>(s[0]===0?`sun more than ${s[1]}?`:`water more than ${s[1]}?`)+` yes → ${s[2]===1?"thrives":"dies"}`;
+const plantTxt=i=>`plant ${i+1}: ${P[i][0]} h of sun, watered ${P[i][1]} times a month, ${P[i][2]?"thrived":"died"}`;
+const missOf=(s,Yl=Y)=>{const m=[];for(let i=0;i<N;i++)if(h(s,X[i])!==Yl[i])m.push(i);return m;};
+const errOf=(s,W)=>missOf(s).reduce((a,i)=>fadd(a,W[i]),ZERO);
+
+// ---- pixel plants (as in the video) ----
+const SPR={std:["....G..G....","...GG.GGG...","..GGGgGGgG..",".GgGGgGgGGG.",".GGgGGsGgGG.","..GG.s.GG...",".....s......"],
+ dead:["............","............","....b.......","...b.bB.....","..B..b..BB..",".BB...b..bB.","B.....b...B."]};
+const POT=["RRRRRRRRRRRR",".PPPPPPPPPP.",".PPPPPPPPPP.","..PPPPPPPP..","..PPPPPPPP.."];
+const CLR={G:"#8fd65e",g:"#4f9a3a",s:"#4c7d33",B:"#b08452",b:"#7a5a3a",R:"#f0805f",P:"#c9503a"};
+const SPRR={};for(const k in SPR){let r="";SPR[k].concat(POT).forEach((row,y)=>{let x=0;while(x<12){const c=row[x];if(c==="."){x++;continue;}let w=1;while(x+w<12&&row[x+w]===c)w++;r+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${CLR[c]}"/>`;x+=w;}});SPRR[k]=r;}
+const spr=(k,x,y,S)=>`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" viewBox="0 0 12 12" shape-rendering="crispEdges">${SPRR[k]}</svg>`;
+
+// ---- drawing: a chart of the plants (sun across, water up), a weight bar, the say curve ----
+const px=v=>40+(v+0.5)*30, py=v=>10+(12.5-v)*30;
+function drawChart(svg,o){
+  let s=`<rect x="40" y="10" width="390" height="390" fill="#0b1a20" stroke="#566c9c" stroke-width="2"/>`;
+  if(o.map){for(let j=0;j<26;j++){let i=0;while(i<26){const v=o.map([-0.25+i*0.5,-0.25+j*0.5])>0;let n=1;while(i+n<26&&(o.map([-0.25+(i+n)*0.5,-0.25+j*0.5])>0)===v)n++;
+      s+=`<rect x="${40+i*15}" y="${10+(25-j)*15}" width="${n*15}" height="15" fill="${v?"rgba(143,214,94,.30)":"rgba(196,120,70,.30)"}"/>`;i+=n;}}}
+  if(o.q){const q=o.q,c=(q[1]+0.5),yes=q[2]===1?"rgba(143,214,94,.24)":"rgba(196,120,70,.24)",no=q[2]===1?"rgba(196,120,70,.24)":"rgba(143,214,94,.24)";
+    if(q[0]===0){const x=px(c);s+=`<rect x="40" y="10" width="${x-40}" height="390" fill="${no}"/><rect x="${x}" y="10" width="${430-x}" height="390" fill="${yes}"/><line x1="${x}" y1="4" x2="${x}" y2="406" stroke="#ffcd75" stroke-width="4"/>`;}
+    else{const y=py(c);s+=`<rect x="40" y="10" width="390" height="${y-10}" fill="${yes}"/><rect x="40" y="${y}" width="390" height="${400-y}" fill="${no}"/><line x1="34" y1="${y}" x2="436" y2="${y}" stroke="#ffcd75" stroke-width="4"/>`;}}
+  [4,8].forEach(v=>{s+=`<line x1="${px(v)}" y1="10" x2="${px(v)}" y2="400" stroke="#1e3a40" stroke-width="1.5"/><line x1="40" y1="${py(v)}" x2="430" y2="${py(v)}" stroke="#1e3a40" stroke-width="1.5"/>`;});
+  [0,4,8,12].forEach(v=>{s+=`<text class="ax" x="${px(v)}" y="418" text-anchor="middle">${v}</text><text class="ax" x="32" y="${py(v)+5}" text-anchor="end">${v}</text>`;});
+  s+=`<text class="axl" x="235" y="442" text-anchor="middle">hours of sun a day →</text><text class="axl" x="12" y="205" text-anchor="middle" transform="rotate(-90 12 205)">waterings a month →</text>`;
+  for(let i=0;i<N;i++){const S=Math.min(66,24*Math.sqrt(16*o.w[i])), cx=px(P[i][0]), cy=py(P[i][1]);
+    const kind=(o.flip===i)?"dead":(P[i][2]?"std":"dead"), ring=o.sel===i?"#ffcd75":o.red&&o.red.has(i)?"#ff6b7a":null, m=4;
+    s+=`<g class="pk" data-i="${i}" ${o.click?`tabindex="0" role="button" aria-label="${plantTxt(i)}"`:""}><rect class="hit" x="${cx-Math.max(S,18)/2-m}" y="${cy-Math.max(S,18)/2-m}" width="${Math.max(S,18)+2*m}" height="${Math.max(S,18)+2*m}" fill="transparent" stroke="${ring||"none"}" stroke-width="3"/>${spr(kind,cx-S/2,cy-S/2,S)}</g>`;
+    if(o.flip===i)s+=`<text class="lbl" x="${cx+16}" y="${cy+28}" fill="#ff6b7a">✎ notebook: died</text>`;}
+  svg.innerHTML=s;
+  if(o.click)svg.querySelectorAll(".pk").forEach(g=>{const go=()=>o.click(+g.dataset.i);g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+}
+function drawBar(svg,w,order,red,label,flip){
+  const X0=20,U=900;let s="",x=X0;
+  order.forEach(i=>{const W=w[i]*U, inner=Math.max(0,W-3), Sz=Math.min(66,inner-6);
+    s+=`<rect x="${x.toFixed(1)}" y="36" width="${inner.toFixed(1)}" height="86" fill="${P[i][2]?"rgba(143,214,94,.14)":"rgba(196,120,70,.16)"}" stroke="${red.has(i)?"#ff6b7a":"#566c9c"}" stroke-width="3"/>`;
+    if(Sz>=10)s+=spr(P[i][2]&&flip!==i?"std":"dead",x+inner/2-Sz/2,79-Sz/2,Sz);x+=W;});
+  s+=`<line x1="${X0+U}" y1="28" x2="${X0+U}" y2="128" stroke="#ffcd75" stroke-width="3" stroke-dasharray="6 5"/><text class="lbl2" x="${X0+U+10}" y="90" fill="#ffcd75" style="font-size:30px">= 1</text>`;
+  if(label){let a=0;order.slice(0,label.k).forEach(i=>a+=w[i]);s+=`<text class="lbl" style="font-size:24px" x="${X0+Math.max(a*U/2,4)}" y="26" text-anchor="${a*U<180?"start":"middle"}" fill="#ff6b7a">${label.t}</text>`;}
+  svg.innerHTML=s;
+}
+function tween(from,to,ms,draw,done){
+  if(RM||ms<=0){draw(to);done&&done();return;}
+  const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/ms),e=p*p*(3-2*p);draw(from.map((v,i)=>v+(to[i]-v)*e));if(p<1)requestAnimationFrame(step);else done&&done();};requestAnimationFrame(step);
+}
+function drawCurve(e,members){
+  const L=50,R=420,T=20,B=250, ex=v=>L+v/0.5*(R-L), sy=a=>B-a/2*(B-T), E0=1/(1+Math.exp(4));
+  let s=`<line x1="${L}" y1="${B}" x2="${R+8}" y2="${B}" stroke="#566c9c" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T-8}" stroke="#566c9c" stroke-width="2"/>`;
+  [0,0.1,0.2,0.3,0.4,0.5].forEach(v=>{s+=`<text class="ax" x="${ex(v)}" y="${B+18}" text-anchor="middle">${Math.round(v*100)}%</text>`;});
+  [0,1,2].forEach(a=>{s+=`<text class="ax" x="${L-8}" y="${sy(a)+5}" text-anchor="end">${a}</text>`;});
+  s+=`<text class="axl" x="${(L+R)/2}" y="${B+42}" text-anchor="middle">weighted error →</text><text class="axl" x="${L+60}" y="${T+4}" fill="#ef9a4a">say ↑</text>`;
+  let d="";for(let k=0;k<=160;k++){const v=E0+(0.5-E0)*k/160;d+=(k?"L":"M")+ex(v).toFixed(1)+","+sy(sayOf(v)).toFixed(1);}
+  s+=`<path d="${d}" fill="none" stroke="#ef9a4a" stroke-width="4"/>`;
+  members.forEach((m,k)=>{const v=fnum(m.e);if(v<E0)return;s+=`<rect x="${ex(v)-6}" y="${sy(m.a)-6}" width="12" height="12" fill="#ef9a4a" stroke="#11131f" stroke-width="2"/><text class="lbl" x="${ex(v)+8}" y="${sy(m.a)-8}" fill="#ef9a4a">${k+1}</text>`;});
+  if(e!==null){
+    if(e>=0.5){s+=`<rect x="${ex(0.5)-8}" y="${B-8}" width="16" height="16" fill="#ffcd75"/><text class="lbl" x="${ex(0.5)-4}" y="${B-34}" text-anchor="end" fill="#ffcd75">${e>0.5?"worse than a coin: no say":"a coin flip: say 0"}</text>`;}
+    else{const a=sayOf(e),ee=Math.max(e,E0),aa=Math.min(a,2);
+      s+=`<line x1="${ex(ee)}" y1="${B}" x2="${ex(ee)}" y2="${sy(aa)}" stroke="#ff6b7a" stroke-width="2" stroke-dasharray="6 5"/><line x1="${L}" y1="${sy(aa)}" x2="${ex(ee)}" y2="${sy(aa)}" stroke="#ef9a4a" stroke-width="2" stroke-dasharray="6 5"/>`;
+      s+=`<rect x="${ex(ee)-8}" y="${sy(aa)-8}" width="16" height="16" fill="#ff6b7a"/><text class="lbl" x="${ex(ee)+14}" y="${sy(aa)-12}" fill="#f4f4f4">say ≈ ${a.toFixed(2)}${a>2?" (off the top)":""}</text>`;}}
+  $("cv").innerHTML=s;
+}
+
+// ---- parts 1-3: the learner's own team, with exact weights ----
+let W, team, cur, sel, busy=false;
+const missions={};
+function done(id,fb){if(missions[id])return;missions[id]=true;const li=$(id);li.classList.add("done");li.querySelector(".box").textContent="✓";li.querySelector(".fb").textContent=fb;}
+function reset(){W=Array.from({length:N},()=>fr(1,16));team=[];cur=[0,3,1];sel=0;$("addOut").textContent="";renderAll();}
+const teamSum=(x,k=team.length)=>team.slice(0,k).reduce((a,m)=>a+m.a*h(m.s,x),0);
+function renderAll(){
+  // controls
+  document.querySelectorAll("[data-f]").forEach(b=>{const on=+b.dataset.f===cur[0];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+  document.querySelectorAll("[data-p]").forEach(b=>{const on=+b.dataset.p===cur[2];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+  $("th").value=cur[1];$("qTxt").textContent=qText(cur);
+  const miss=missOf(cur), e=errOf(cur,W), en=fnum(e), red=new Set(miss), wf=W.map(fnum);
+  $("c1Cap").textContent=team.length?`Round ${team.length+1} · weights after ${team.length} member${team.length>1?"s":""}`:"Round 1 · every plant 1/16";
+  drawChart($("ch1"),{w:wf,q:cur,red});
+  const order=miss.concat([...Array(N).keys()].filter(i=>!red.has(i)).sort((a,b)=>P[a][0]-P[b][0]||P[a][1]-P[b][1]));
+  drawBar($("bar"),wf,order,red,miss.length?{k:miss.length,t:`missed: ${fs(e)||pc(en)}`}:null);
+  drawCurve(miss.length?en:null,team);
+  let t=`Gets ${N-miss.length} of 16 right, misses ${miss.length}. Weighted error: ${fpc(e)}. `;
+  const c=fcmp(e,HALF);
+  if(miss.length===0)t+="It gets every plant right: nothing left to boost.";
+  else if(c<0)t+=`Say ≈ ${sayOf(en).toFixed(2)}.`;
+  else if(c===0)t+="That's a coin flip on these weights: its say would be zero. Find a different question.";
+  else t+=`Worse than a coin flip: no say. Flip its answer and its error becomes ${fpc(fsub(ONE,e))}.`;
+  $("qOut").textContent=t;
+  $("add").disabled=busy||c>=0||miss.length===0||team.length>=10;
+  // missions in part 1
+  if(miss.length===3&&miss.join()==="5,6,7")done("m1","That's round one from the video: 3/16 ≈ 19%, a say of about 0.7.");
+  if(!team.length&&c>0)done("m2",`Error ${fpc(e)}: worse than guessing. Flipped, the same cut misses the other plants: ${fpc(fsub(ONE,e))}.`);
+  if(team.length&&cur.join()===team[team.length-1].s.join())done("m3","Exactly 1/2: on the new weights the member who just played is a coin flip, so it would get no say. The next member must be different.");
+  renderTeam();renderVote();
+}
+function renderTeam(){
+  let s=`<tr><th>#</th><th>question</th><th>mistakes (counted)</th><th>weighted error</th><th>say</th></tr>`;
+  if(!team.length)s+=`<tr><td colspan="5" class="mute">No members yet. Add one in part 1.</td></tr>`;
+  team.forEach((m,k)=>{s+=`<tr><td class="n">${k+1}</td><td>${qText(m.s)}</td><td class="n">${m.count} of 16</td><td class="n">${fpc(m.e)}</td><td class="n"><span class="say" style="width:${Math.round(60*m.a)}px"></span>${m.a.toFixed(2)}</td></tr>`;});
+  $("tm").innerHTML=s;
+  if(team.length>=2){const cm=Math.max(...team.map(m=>m.count)),am=Math.max(...team.map(m=>m.a));
+    const ic=team.filter(m=>m.count===cm), ia=team.filter(m=>m.a===am);
+    if(ic.length===1&&ia.length===1&&ic[0]===ia[0]&&Math.min(...team.map(m=>m.count))<cm)done("m4",`Member ${team.indexOf(ic[0])+1} makes ${cm} mistakes, the most, yet its mistakes are on the lightest plants, so its weighted error is the smallest and its say the biggest.`);}
+}
+function renderVote(){
+  const right=i=>teamSum(X[i])>0===(Y[i]>0), nRight=team.length?[...Array(N).keys()].filter(right).length:0;
+  const wrong=new Set(team.length?[...Array(N).keys()].filter(i=>!right(i)):[]);
+  $("c3Cap").textContent=team.length?`The team of ${team.length}: ${nRight} of 16 right`:"No team yet";
+  drawChart($("ch3"),{w:Array(N).fill(1/16),map:team.length?(x=>teamSum(x)):null,red:wrong,sel,click:i=>{sel=i;$("pick").value=i;renderVote();}});
+  $("pick").value=sel;
+  if(!team.length){$("vote").innerHTML=`<p class="mute">Add a member in part 1 first.</p>`;$("teamOut").textContent="";return;}
+  let s=`<p class="small">${plantTxt(sel)}</p><table class="vt">`,th=0,di=0,nw=0;
+  team.forEach((m,k)=>{const v=h(m.s,X[sel]),ok=v===Y[sel];if(!ok)nw++;if(v>0)th+=m.a;else di+=m.a;
+    s+=`<tr><td>${k+1}</td><td>${qShort(m.s)}</td><td class="${v>0?"ok":"bad"}">${v>0?"thrives":"dies"}</td><td>${ok?"✓":"✗"}</td><td><span class="say" style="width:${Math.round(40*m.a)}px"></span>${m.a.toFixed(2)}</td></tr>`;});
+  const mx=Math.max(th,di,0.01);
+  s+=`</table><div class="tot"><span style="width:70px" class="ok">thrives</span><span class="b" style="width:${Math.round(160*th/mx)}px;background:#8fd65e"></span>${th.toFixed(2)}</div>`;
+  s+=`<div class="tot"><span style="width:70px" class="bad">dies</span><span class="b" style="width:${Math.round(160*di/mx)}px;background:#c47846"></span>${di.toFixed(2)}</div>`;
+  const ans=th>di?1:-1, ok=ans===Y[sel];
+  s+=`<p><b>${th>di?"Thrives":"Dies"}</b> wins: the team is <b class="${ok?"ok":"bad"}">${ok?"right":"wrong"}</b>.</p>`;
+  $("vote").innerHTML=s;
+  const best1=Math.max(...team.map(m=>N-m.count));
+  $("teamOut").innerHTML=`The team gets <b>${nRight} of 16</b> right. Its best member, on its own, gets ${best1}.`;
+  if(nRight===N)done("m5",`All sixteen, with ${team.length} member${team.length>1?"s":""}. No single one-question tree gets more than 13 of them.`);
+  if(team.length>=2&&nw===1&&ok)done("m6","The members that got it right had more say together than the one that got it wrong.");
+}
+function best(){let be=null,bs=null;for(const s of STUMPS){const e=errOf(s,W);const c=be?fcmp(e,be):-1;if(c<0||(c===0&&tupLess(s,bs))){be=e;bs=s;}}return bs;}
+function addMember(){
+  const s=cur.slice(),miss=missOf(s),e=errOf(s,W),en=fnum(e),a=sayOf(en),red=new Set(miss);
+  const before=W.map(fnum), mult=before.map((w,i)=>w*Math.exp(red.has(i)?a:-a)), tot=mult.reduce((x,y)=>x+y,0);
+  const after=W.map((w,i)=>red.has(i)?fdiv(w,fmul(fr(2),e)):fdiv(w,fmul(fr(2),fsub(ONE,e))));
+  const half=miss.reduce((x,i)=>fadd(x,after[i]),ZERO), each=miss.every(i=>fcmp(after[i],after[miss[0]])===0)?after[miss[0]]:null;
+  const order=miss.concat([...Array(N).keys()].filter(i=>!red.has(i)).sort((p,q)=>P[p][0]-P[q][0]||P[p][1]-P[q][1]));
+  busy=true;$("add").disabled=true;
+  $("addOut").innerHTML=`Member ${team.length+1} joins with a say of <b>${a.toFixed(2)}</b>. Its ${miss.length} missed plant${miss.length>1?"s":""} ×${Math.exp(a).toFixed(2)}, the other ${N-miss.length} ×${Math.exp(-a).toFixed(2)}: the bar now adds up to ${tot.toFixed(2)}…`;
+  tween(before,mult,RM?0:900,w=>drawBar($("bar"),w,order,red,null),()=>{
+    setTimeout(()=>tween(mult,after.map(fnum),RM?0:900,w=>drawBar($("bar"),w,order,red,null),()=>{
+      W=after;team.push({s,e,a,miss,count:miss.length});busy=false;
+      $("addOut").innerHTML=`Member ${team.length} joined with a say of <b>${a.toFixed(2)}</b>. After scaling back up to 1, the ${miss.length} plant${miss.length>1?"s":""} it missed hold <b>${fs(half)}</b> of the weight${each&&fs(each)?` (${fs(each)} each)`:""}. Now choose the next question.`;
+      renderAll();}),RM?0:500);});
+}
+
+// ---- part 4: the computer picks the best question each round (floating point, as in the video's numbers) ----
+const NEW=[];for(let s=0;s<13;s++)for(let w=0;w<13;w++)NEW.push([s,w]);
+const rule=x=>((x[0]>3&&x[1]<=7)||x[0]>9)?1:-1, NY=NEW.map(rule), FL=4, RMAX=20;
+function runFloat(Yl){let w=Array(N).fill(1/N);const R=[];
+  for(let k=0;k<RMAX;k++){let be=Infinity,bs=null;
+    for(const s of STUMPS){let e=0;for(let i=0;i<N;i++)if(h(s,X[i])!==Yl[i])e+=w[i];if(e<be||(e===be&&tupLess(s,bs))){be=e;bs=s;}}
+    if(be<1e-12){R.push({s:bs,a:10});break;}
+    const a=sayOf(be);R.push({s:bs,a});w=w.map((v,i)=>v*Math.exp(-a*Yl[i]*h(bs,X[i])));const t=w.reduce((x,y)=>x+y,0);w=w.map(v=>v/t);R[k].wAfter=w.slice();}
+  const rows=[{k:0,w:Array(N).fill(1/N),nb:null,nw:null}];
+  for(let k=1;k<=R.length;k++){const sum=x=>R.slice(0,k).reduce((a,r)=>a+r.a*h(r.s,x),0);
+    rows.push({k,w:R[k-1].wAfter||rows[k-1].w,sum,nb:X.filter((x,i)=>(sum(x)>0)!==(Yl[i]>0)).length,nw:NEW.filter((x,i)=>(sum(x)>0)!==(NY[i]>0)).length,s:R[k-1].s});}
+  return rows;}
+const Y4=Y.slice();Y4[FL]=-1;
+const RUNS={clean:runFloat(Y),flip:runFloat(Y4)};
+let nk=0,flipped=false;
+function renderN(){
+  const rows=RUNS[flipped?"flip":"clean"], K=Math.min(nk,rows.length-1), r=rows[K], Yl=flipped?Y4:Y;
+  $("nFlip").textContent=flipped?"Fix the notebook":"Mislabel plant 5";$("nFlip").setAttribute("aria-pressed",flipped);$("nFlip").classList.toggle("on",flipped);
+  $("n1").disabled=K>=rows.length-1;
+  $("c4Cap").textContent=K?`After round ${K} · ${qShort(r.s)}`:"Round 0 · no members yet";
+  const wrong=new Set(K?[...Array(N).keys()].filter(i=>(r.sum(X[i])>0)!==(Yl[i]>0)):[]);
+  drawChart($("ch4"),{w:r.w,map:K?r.sum:null,red:wrong,flip:flipped?FL:null});
+  const order=(flipped?[FL]:[]).concat([...Array(N).keys()].filter(i=>!(flipped&&i===FL)).sort((a,b)=>P[a][0]-P[b][0]||P[a][1]-P[b][1]));
+  drawBar($("bar4"),r.w,order,wrong,flipped?{k:1,t:`plant 5: ${pc(r.w[FL])}`}:null,flipped?FL:null);
+  // the line chart
+  const L=50,Rr=420,T=20,B=250, ex=k=>L+k/RMAX*(Rr-L), sy=v=>B-v/0.5*(B-T);
+  let s=`<line x1="${L}" y1="${B}" x2="${Rr+8}" y2="${B}" stroke="#566c9c" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T-8}" stroke="#566c9c" stroke-width="2"/>`;
+  [0,5,10,15,20].forEach(k=>{s+=`<text class="ax" x="${ex(k)}" y="${B+18}" text-anchor="middle">${k}</text>`;});
+  [0,0.25,0.5].forEach(v=>{s+=`<text class="ax" x="${L-8}" y="${sy(v)+5}" text-anchor="end">${v*100}%</text>`;});
+  s+=`<text class="axl" x="${(L+Rr)/2}" y="${B+42}" text-anchor="middle">rounds →</text>`;
+  const line=(f,col)=>{let d="";rows.slice(1).forEach((q,j)=>{d+=(j?"L":"M")+ex(q.k).toFixed(1)+","+sy(Math.min(0.5,f(q))).toFixed(1);});return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3"/>`;};
+  s+=line(q=>q.nb/16,"#a7f070")+line(q=>q.nw/169,"#ff6b7a");
+  if(K)s+=`<line x1="${ex(K)}" y1="${T-8}" x2="${ex(K)}" y2="${B}" stroke="#ffcd75" stroke-width="2" stroke-dasharray="5 4"/>`;
+  $("ln").innerHTML=s;
+  $("nOut").textContent=K?`After round ${K}: wrong on the 16 plants, by the notebook: ${r.nb} of 16. Wrong on the 169 new plants: ${r.nw} (${pc(r.nw/169)}).`+(flipped?` Plant 5 holds ${pc(r.w[FL])} of the weight.`:""):"No members yet: press +1 round.";
+  if(flipped&&K&&r.nb===0){const r3=rows[3];done("m7",`Round ${K}: the team agrees with the notebook on all sixteen, but ${pc(r.nw/169)} of new plants are wrong, up from ${pc(r3.nw/169)} after round 3.`);}
+}
+
+// ---- wiring ----
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;cur[0]=+b.dataset.f;renderAll();}));
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;cur[2]=+b.dataset.p;renderAll();}));
+$("th").addEventListener("input",()=>{if(busy)return;cur[1]=+$("th").value;renderAll();});
+$("best").addEventListener("click",()=>{if(busy)return;cur=best().slice();renderAll();});
+$("add").addEventListener("click",()=>{if(!busy)addMember();});
+$("r0").addEventListener("click",()=>{if(!busy)reset();});
+$("pick").innerHTML=P.map((p,i)=>`<option value="${i}">${plantTxt(i)}</option>`).join("");
+$("pick").addEventListener("change",()=>{sel=+$("pick").value;renderVote();});
+$("nFlip").addEventListener("click",()=>{flipped=!flipped;renderN();});
+$("n1").addEventListener("click",()=>{nk++;renderN();});
+$("n11").addEventListener("click",()=>{nk=11;renderN();});
+$("n0").addEventListener("click",()=>{nk=0;renderN();});
+reset();renderN();
+</script>
+</body></html>

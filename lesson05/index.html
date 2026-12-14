@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 · Measuring distance &amp; feature scaling · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: switch scaling on and off, and watch who Anna&#x27;s nearest neighbors are.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Lesson 5 · Practice pack</p>
+<h1>Measuring distance &amp; feature scaling</h1>
+<p class="lead">Who Is Nearest: switch scaling on and off, and watch who Anna&#x27;s nearest neighbors are.</p>
+<p class="btns"><a class="btn" href="1_Who_Is_Nearest.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson05_practice_pack.zip" download>Download everything (.zip, 20 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<ol>
+<li><strong><a href="1_Who_Is_Nearest.html">1_Who_Is_Nearest.html</a></strong>: open it in any browser. You switch feature scaling on and off, and watch who Anna's nearest neighbors are. 10 to 15 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
+<li><strong><a href="3_neighbors_lab.py">3_neighbors_lab.py</a></strong> and <strong><a href="customers.csv">customers.csv</a></strong>: optional. The same idea in Python, with four experiments. No packages needed.</li>
+</ol>
+<p>No math and no code needed for 1 and 2. A few small sums in the worksheet are worked out in the answers.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Who_Is_Nearest.html">1_Who_Is_Nearest.html</a></td><td>Interactive page: opens in your browser</td><td class="num">47 KB</td></tr><tr><td><a href="3_neighbors_lab.py" download>3_neighbors_lab.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="customers.csv" download>customers.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Lesson 5 worksheet: What &quot;nearest&quot; really means</h2>
+<p>Practice for &quot;Okay, But How?&quot;, lesson 5. About 15 minutes. Cover the answers at the bottom.</p>
+<h2>A. Straight line or city block?</h2>
+<p>Which distance fits each story better: <strong>straight line</strong> (as the crow flies) or <strong>city block</strong> (across plus up, like a taxi)?</p>
+<ol>
+<li>A delivery robot drives along the streets of a city with a grid of square blocks, like much of Barcelona's Eixample.</li>
+<li>A drone flies from a warehouse to a rooftop.</li>
+<li>You compare two customers by age and income, after scaling, and you have no special reason to pick either.</li>
+<li>A warehouse robot can only move along the aisles between shelves, never diagonally.</li>
+</ol>
+<h2>B. Measure it</h2>
+<p>On graph paper, point P is 6 squares across and 8 squares up from point Q.</p>
+<ol>
+<li>What is the city-block distance?</li>
+<li>What is the straight-line distance? (Square the across, square the up, add them, take the square root.)</li>
+<li>Can the straight-line distance ever be longer than the city-block distance?</li>
+</ol>
+<h2>C. Which feature shouts?</h2>
+<p>Without scaling, which feature would decide who is nearest?</p>
+<ol>
+<li>Yearly salary in euros (20,000 to 90,000) and years of work experience (0 to 40).</li>
+<li>Height in centimetres (150 to 200) and number of children (0 to 5).</li>
+<li>Seconds spent on a web page (0 to 600) and pages visited (1 to 20).</li>
+<li>A flat's size in square metres (30 to 150) and its distance to the nearest train station in kilometres (0.2 to 5).</li>
+</ol>
+<h2>D. Scale it</h2>
+<p>A gym's training data: the youngest member is 18, the oldest is 68. The average age is 38, and the typical spread is 10 years.</p>
+<ol>
+<li>With min-max scaling, what does a 43-year-old become? (Their age minus the youngest, divided by oldest minus youngest.)</li>
+<li>Standardized, what does the same 43-year-old become? (Their age minus the average, divided by the typical spread.)</li>
+<li>A 28-year-old: what are the min-max and standardized values?</li>
+<li>A new member is 78. Min-max gives 1.2, more than 1. Is something broken?</li>
+</ol>
+<h2>E. Right or wrong?</h2>
+<p>Is each person doing the right thing? If not, what's the problem?</p>
+<ol>
+<li>Kim works out the average and spread of every feature from all her customers. Then she splits them into a training set and a test set.</li>
+<li>Raj works out the youngest and oldest ages from his training set. He uses the same two numbers to scale the test set and every new customer.</li>
+<li>Lea scales her training customers, but forgets to scale new customers before she measures distance.</li>
+<li>A new customer's standardized income comes out at 4.2. Tom recalculates the average and spread to include her.</li>
+<li>Mo's income column has one value of $9,000,000 among incomes of about $50,000. He goes straight to min-max scaling.</li>
+</ol>
+<h2>F. After the activity</h2>
+<ol>
+<li>In step 2, with no scaling, where did Clara come in the list of Anna's nearest customers, and how far away was she?</li>
+<li>In step 3, with scaling on, did switching from straight line to city block change Anna's three nearest neighbors?</li>
+<li>In step 5, who dropped out of Anna's top 3 when Victor joined, and why?</li>
+</ol>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong> 1. City block: the robot has to follow the streets, so the gaps add up. 2. Straight line: nothing is in the way. 3. Straight line: it's the usual default. 4. City block: aisles work like streets.</p>
+<p><strong>B.</strong> 1. 6 + 8 = 14. 2. 6 × 6 = 36 and 8 × 8 = 64. Together 100, and the square root of 100 is 10. 3. Never. The straight line is the shortest way there is. At best the two tie, when the points differ in only one direction.</p>
+<p><strong>C.</strong> 1. Salary: its gaps run into the thousands, experience only into the tens. 2. Height, though less dramatically: heights differ by up to 50, children by up to 5. Scale anyway. 3. Seconds on the page. 4. Size: a gap of 50 square metres would swamp a gap of 3 kilometres, which may matter much more to someone looking for a flat.</p>
+<p><strong>D.</strong> 1. (43 − 18) ÷ (68 − 18) = 25 ÷ 50 = 0.5. 2. (43 − 38) ÷ 10 = 0.5: half a typical spread above average. (The two methods give the same number here only by coincidence.) 3. Min-max: (28 − 18) ÷ 50 = 0.2. Standardized: (28 − 38) ÷ 10 = −1, one step below average. 4. No. The new member is simply older than everyone in the training data. Keep the training numbers.</p>
+<p><strong>E.</strong> 1. Wrong. The test set helped set the ruler: a little peek. Split first, then work out the scaling numbers from the training set only. 2. Right. 3. Wrong. The training customers are on the new ruler, the new ones still in years and dollars, so every distance is meaningless. Everything that gets measured must be scaled with the same numbers. 4. Wrong. Values outside the usual range are fine for new customers. Keep the training numbers; otherwise the ruler changes every time someone new arrives. 5. Risky. That one value would squeeze every other income close to 0. First check whether it's a typo (cleaning comes before scaling). If it's real, think about whether min-max is the right choice; standardizing is the usual first choice, though one extreme value stretches it too.</p>
+<p><strong>F.</strong> 1. Clara came 5th, about 4,000 away, because her $4,000 extra income counted as 4,000 steps while Ben's 30 years counted as only 30. 2. No. The top three stayed Clara, Yuki and Omar. Here, scaling mattered far more than which distance you used. 3. Clara. Victor stretched the income ruler so much that income differences almost vanished, and age decided nearly alone. Tomás, who is 28 but earns $21,000 more than Anna, came in instead.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>

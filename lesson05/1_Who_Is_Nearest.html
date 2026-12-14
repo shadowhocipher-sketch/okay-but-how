@@ -1,0 +1,313 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who's Nearest? · Okay, But How?</title>
+<style>
+@font-face{font-family:"OK Pixel";src:url(data:font/ttf;base64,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ZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVkASxk/gxkyGT+cGRkZP7UyMhkZGT+1GTIZP5wZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRVkZGRkZGRkZGRkZGQB9AJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkASxk/gzIZMj+DGRkZGRk/gxkZGRkZP4MZAEsZP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABAAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AAARNTMVITUzFQU1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MyMhk/gxkZGRkZP4MZGRkZGT+DGTIyP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1IRVkASz+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+cAEsAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAkAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAAETUhFQU1MxUhNTMVBTUzFSE1MxUFNSEVBTUzFQc1MxUHNTMVAZD+cGQBLGT+DGQBLGT+DAGQ/nBkZGRkZAJYZGRkZGRkZGRkZGRkZGRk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ZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAH0AfQAAwAHAAsADwATABcAABM1IRUFNTMVITUzFQU1IRUFNTMVFTUhFWQBLP5wZAEsZP4MAfT+DGQBLAGQZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAGQArwAAwAHAAsADwATABcAGwAAEzUzFQU1MxUHNSEVBTUzFQc1MxUHNTMVBzUzFcjI/tRkyAGQ/tRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAA/zgB9AH0AAMABwALAA8AEwAXABsAHwAjACcAABM1IRUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNSEVBzUzFQU1IRVkAZD+DGQBLGT+DGQBLGT+DGQBLGT+cAGQZGT+cAEsAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFQc1MxUHNSEVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVkZGRkAZD+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABgAAAAAAZAK8AAMABwALAA8AEwAXAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZGRkZGRkZAJYZGTIZGRkZGRkZGRkZGRkZGQACQAA/zgBLAK8AAMABwALAA8AEwAXABsAHwAjAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUFNTMVMzUzFQc1MxXIZGRkZGRkZGRkZGT+1GRkZMhkAlhkZMhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAsAAAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1MxUHNTMVBzUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVZGRkZGTIZP5wZGRk/tTIyGRkZP7UZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAK8AfQAAwAHAAsADwATABcAGwAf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ZGRkyGTIZMhkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAATNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVZGTIZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAAMgCvAADAAcACwAPABMAFwAbAAARNTMVFTUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVZGRkZGRkZGRkZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUHNTMVBzUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFWRkyGRkZP7UZGRkyGTIZGRkZGT+DGTIZP7UyGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTM1MxUFNTMVMzUzFQc1MxUHNTMVBzUzFQc1MxUzNTMVBTUzFTM1MxXIyGT+DMjIZMhkyGTIZMhkyMj+DGTIyAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAATNTMVMzUzFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUhFQU1MxUzNTMVBTUzFTM1MxVkZGRk/tRkZGT+cAH0/nBkZGT+cAH0/nBkZGT+1GRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAABkAfQCWAADAAcACwAPABMAFwAbAB8AIwAAETUzFTM1MxUzNTMVBTUhFQU1IRUFNSEVBTUzFTM1MxUzNTMVZGRkZGT+cAEs/nAB9P5wASz+cGRkZGRkAfRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAEAAAEsAGQBkAADAAARNTMVZAEsZGQAAAMAAAAAAfQAZAADAAcACwAAMTUzFTM1MxUzNTMVZGRkZGRkZGRkZGQAAAUAAABkAfQCWAADAAcACwAPABMAABM1MxUVNTMVBTUhFQc1MxUHNTMVyGRk/nAB9MhkyGQB9GRkZGRkZGRkZGRkZGRkAAAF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AScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkBOgE7ATwBPQE+AT8BQAFBAUIBQwFEAUUBRgFHAUgBSQFKAUsBTAFNAU4BTwFQAVEBUgFTAVQBVQFWAVcBWAFZAVoBWwFcAV0BXgFfAWABYQFiAWMBZAFlAWYBZwFoAWkBagFrBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDYxBXUwMDYyBXUwMDYzBXUwMDY0BXUwMDY1BXUwMDY2BXUwMDY3BXUwMDY4BXUwMDY5BXUwMDZBBXUwMDZCBXUwMDZDBXUwMDZEBXUwMDZFBXUwMDZGBXUwMDcwBXUwMDcxBXUwMDcyBXUwMDczBXUwMDc0BXUwMDc1BXUwMDc2BXUwMDc3BXUwMDc4BXUwMDc5BXUwMDdBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDJFBXUwMDJDBXUwMDIxBXUwMDNGBXUwMDI3BXUyMDE5BXUyMDE4BXUwMDIyBXUyMDFDBXUyMDFEBXUwMDNBBXUwMDNCBXUwMDJEBXUyMDEzBXUyMDE0BXUwMDJCBXUwMDNEBXUwMDJGBXUwMDI4BXUwMDI5BXUwMDI2BXUwMDI1BXUwMDIzBXUwMDJBBXUwMEI3BXUyMDI2BXUyMTkyBXUyMTkwBXUyMTkxBXUyMTkzBXUyNzEzBXUyNzE3BXUwMEJEBXUwMDQwBXUwMDI0BXUwMDVGBXUwMDNFBXUwMDNDBXUwMDdDBXUwMDVCBXUwMDVEBXUyNDYwBXUyNDYxBXUyNDYyAAA=)}
+:root{--bg:#1a1c2c;--p:#252c56;--ink:#f4f4f4;--mute:#a3b8d0;--acc:#ffcd75;--bad:#ff6b7a;--ok:#a7f070;--blue:#41a6f6;--pur:#d59cff;--sea:#62d6c8;--edge:#566c9c;--row:#333c6b;--deep:#11131f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:28px 16px 60px}h1,h2,h3,button,.big,.flow{font-family:"OK Pixel",monospace;font-weight:400}
+h1{font-size:44px;margin:0;color:var(--acc)}h2{font-size:30px;margin:0 0 10px}h3{font-size:22px;margin:22px 0 8px;color:var(--acc)}
+.card{background:var(--p);border:4px solid var(--ink);box-shadow:6px 6px 0 #0b0c16;padding:20px;margin:24px 0}
+.tag{margin:0 0 4px;color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;font-size:16px}
+.flow li{padding:4px 10px;border:3px solid var(--edge);color:var(--mute)}.flow li.now{border-color:var(--acc);color:var(--acc)}.flow li.done{border-color:var(--ok);color:var(--ok)}
+button{font-size:22px;background:var(--acc);color:#1a1c2c;border:4px solid var(--ink);padding:8px 18px;cursor:pointer;box-shadow:4px 4px 0 #0b0c16;margin:6px 10px 6px 0;text-align:left}
+button:disabled{opacity:.4;cursor:default}button.alt{background:var(--deep);color:var(--ink)}button.sm{font-size:18px;padding:5px 12px;border-width:3px;box-shadow:3px 3px 0 #0b0c16}
+button.chosen:disabled{opacity:1}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin:4px 0 8px}.seg b{font-weight:600;min-width:84px;color:var(--mute);font-size:15px}
+.seg button{font-size:17px;padding:4px 12px;border-width:3px;box-shadow:3px 3px 0 #0b0c16;margin:4px 6px 4px 0;background:var(--deep);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#1a1c2c}
+.wrap{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:2px solid var(--edge);text-align:left;white-space:nowrap;vertical-align:middle}
+th{font-weight:400;color:var(--mute);vertical-align:bottom}.n{text-align:right}
+tr.me td{background:rgba(255,205,117,.12)}
+.fb{min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute)}.acc{color:var(--acc)}.small{font-size:15px}.big{font-size:28px;margin:8px 0;line-height:1.25}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}.grid>*{min-width:0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+svg.plot{width:100%;height:auto;display:block;background:var(--deep);border:3px solid var(--edge)}
+.gl{stroke:#2c3462;stroke-width:1}.ax{fill:var(--mute);font-family:system-ui,"Segoe UI",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border:2px solid #0b0c16;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.rule{background:var(--deep);padding:10px 14px;border-left:6px solid var(--acc);margin:0 0 14px}
+.tip{background:var(--row);border-left:6px solid var(--pur);padding:10px 14px;margin:18px 0 0}
+.vote{background:var(--deep);border:3px solid var(--acc);padding:10px 14px;margin:10px 0}
+.todo{list-style:none;padding:0;margin:8px 0}.todo li{padding:2px 0;color:var(--mute)}.todo li::before{content:"\2610  "}.todo li.done{color:var(--ok)}.todo li.done::before{content:"\2611  "}
+.strip{margin:6px 0 14px}.strip svg{width:100%;height:auto;display:block;background:var(--deep);border:3px solid var(--edge)}
+details{margin:12px 0}summary{cursor:pointer;color:var(--acc);font-weight:600}
+@media(max-width:560px){body{font-size:16px}main{padding:18px 8px 40px}.card{padding:12px;margin:18px 0}h1{font-size:34px}h2{font-size:24px}h3{font-size:19px}
+ button{font-size:18px;padding:6px 12px}td,th{padding:5px 4px;font-size:14px}.big{font-size:22px}.seg b{min-width:100%}.lg{display:none}}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Who's Nearest?</h1><p class="mute">Practice for lesson 5 of "Okay, But How?". About 15 minutes. Nothing to install, and nothing you do leaves this page.</p>
+<p>A travel site suggests holidays by finding the customers most like you. You switch feature scaling on and off, and watch who Anna's nearest neighbors are.</p>
+<ol class="flow" id="flow"><li>1 Meet</li><li>2 Ask the computer</li><li>3 Scale it</li><li>4 New customers</li><li>5 One extreme value</li></ol>
+
+<section class="card" id="c1"><p class="tag">Step 1</p><h2>1 · Meet the customers</h2>
+<p>The travel site has <b>30 customers</b> in its training data. For each one it knows two <b>features</b>, age and yearly income, and the holiday they booked. <b class="acc">Anna</b> is new: 30 years old, $50,000 a year. The site wants to suggest a holiday to her.</p>
+<div class="grid"><div><svg class="plot" id="p1" viewBox="0 0 540 440" role="img" aria-label="Chart of the 30 customers: age across, income up"></svg><div class="legend" id="lg1"></div></div>
+<div><p class="big">Who looks most like Anna?</p>
+<button class="sm" data-pick="Ben" id="pickBen">Ben · 60 · $50,000</button><button class="sm" data-pick="Clara" id="pickClara">Clara · 33 · $54,000</button>
+<p id="fb1" class="fb" aria-live="polite"></p>
+<details><summary>See all 30 customers as a table</summary><div class="wrap"><table id="tAll"></table></div></details></div></div>
+<p class="small mute">All people, numbers and holidays are made up for this activity.</p>
+<button id="next1" hidden>Next: ask the computer →</button></section>
+
+<section class="card" id="c2" hidden><p class="tag">Step 2</p><h2>2 · Ask the computer</h2>
+<p>The computer gets the data the way it is stored: age in years, income in plain dollars. It measures the <b>straight-line distance</b> from Anna to every customer and keeps the <b>3 nearest</b>. Then they vote: the holiday most of them booked is the suggestion. (That's K nearest neighbors from lesson 4, with K = 3.)</p>
+<button id="run2">Find Anna's 3 nearest neighbors</button>
+<div id="out2" hidden>
+<div class="grid"><div><div class="wrap"><table id="t2"></table></div><div class="vote" id="vote2"></div><p id="clara2"></p></div>
+<div><svg class="plot" id="p2" viewBox="0 0 540 440" role="img" aria-label="The same customers, drawn the way the computer measures them"></svg>
+<p class="small mute">This chart is drawn the way the computer measures: one year takes up exactly as much room as one dollar.</p></div></div>
+<p class="big">Why did the computer pick Ben and Rosa?</p>
+<button class="sm alt" data-why="a">They earn exactly what Anna earns, and to the computer one dollar counts as much as one year.</button>
+<button class="sm alt" data-why="b">The computer knows that older customers book more holidays.</button>
+<button class="sm alt" data-why="c">Ben and Rosa both booked a cruise, so they must be similar.</button>
+<p id="fb2" class="fb" aria-live="polite"></p></div>
+<button id="next2" hidden>Next: scale it →</button></section>
+
+<section class="card" id="c3" hidden><p class="tag">Step 3</p><h2>3 · Scale it</h2>
+<p>Feature scaling puts every feature on the same kind of ruler. Switch it on, and try the other choices too.</p>
+<div class="seg" id="sScale"><b>Scaling</b><button data-v="none" aria-pressed="true">No scaling</button><button data-v="mm" aria-pressed="false">Min-max</button><button data-v="z" aria-pressed="false">Standardize</button></div>
+<div class="seg" id="sDist"><b>Distance</b><button data-v="e" aria-pressed="true">Straight line</button><button data-v="c" aria-pressed="false">City block</button></div>
+<div class="seg" id="sK"><b>Neighbors</b><button data-v="1" aria-pressed="false">K = 1</button><button data-v="3" aria-pressed="true">K = 3</button><button data-v="5" aria-pressed="false">K = 5</button></div>
+<div class="grid"><div><svg class="plot" id="p3" viewBox="0 0 540 440" role="img" aria-label="Customers after scaling, with Anna's nearest neighbors"></svg><div class="legend" id="lg3"></div></div>
+<div><div class="rule" id="how3"></div><div class="wrap"><table id="t3"></table></div><div class="vote" id="vote3"></div></div></div>
+<h3>Try these</h3>
+<ul class="todo" id="todo"><li data-t="mm">Switch on min-max</li><li data-t="z">Switch on standardize</li><li data-t="c">Change to city block, with scaling on</li><li data-t="k5">Try K = 5, with scaling on</li></ul>
+<div id="q3" hidden><p class="big">With scaling on, who is always Anna's nearest neighbor, whatever else you choose?</p>
+<button class="sm alt" data-near="Ben">Ben</button><button class="sm alt" data-near="Clara">Clara</button><button class="sm alt" data-near="Yuki">Yuki</button>
+<p id="fb3" class="fb" aria-live="polite"></p></div>
+<button id="next3" hidden>Next: new customers →</button></section>
+
+<section class="card" id="c4" hidden><p class="tag">Step 4</p><h2>4 · New customers</h2>
+<p>The scaling numbers were worked out from the <b>30 training customers only</b>:</p>
+<div class="wrap"><table id="tS"></table></div>
+<p>Now three customers from the <b>test set</b> arrive. They are scaled with those same numbers. Nothing is worked out again.</p>
+<button id="run4">Let the test customers in</button>
+<div id="out4" hidden><div class="wrap"><table id="t4"></table></div>
+<p class="big">Kenji's min-max age is 1.1, more than 1. What should you do?</p>
+<button class="sm alt" data-k="a">Nothing. He is simply older than every training customer.</button>
+<button class="sm alt" data-k="b">Work the scaling numbers out again, with the test customers included.</button>
+<button class="sm alt" data-k="c">Leave Kenji out.</button>
+<p id="fb4" class="fb" aria-live="polite"></p></div>
+<button id="next4" hidden>Next: one extreme value →</button></section>
+
+<section class="card" id="c5" hidden><p class="tag">Step 5</p><h2>5 · One extreme value</h2>
+<p>One last experiment. <b>Victor</b> joins the training data: 44 years old, earning <b>$1,000,000</b> a year. Maybe that's true. Maybe someone typed one zero too many.</p>
+<button id="vic">Add Victor</button>
+<h3>Everyone's income after min-max</h3><div class="strip"><svg id="sv1" viewBox="0 0 540 70"></svg></div>
+<h3>Everyone's income after standardizing</h3><div class="strip"><svg id="sv2" viewBox="0 0 540 70"></svg></div>
+<div class="vote" id="vote5"></div>
+<p id="fb5" class="fb" aria-live="polite"></p></section>
+
+<section class="card" id="c6" hidden><h2>Done!</h2>
+<p>What you saw:</p><ol>
+<li>Without scaling, the feature with the biggest numbers (income in dollars) decided who was nearest. Ben, twice Anna's age, beat Clara.</li>
+<li>With min-max or standardizing, both features count, and Clara is nearest. Straight line or city block made little difference here; scaling made all the difference.</li>
+<li>The scaling numbers come from the training customers only. New customers are scaled with those same numbers, even when they land above 1.</li>
+<li>One extreme value stretches the ruler and squeezes everyone else together. Look for extreme values before you scale.</li></ol>
+<p>Next: the worksheet, <b>2_Worksheet.md</b>, in the same folder.</p></section>
+</main>
+<script>
+"use strict";
+// ---------- data (all invented): name, age, income in thousands of dollars, holiday booked ----------
+const HOL = { H: { n: "Hiking", e: "🥾", c: "#a7f070" }, C: { n: "City break", e: "🏙️", c: "#d59cff" }, B: { n: "Beach", e: "🏖️", c: "#62d6c8" }, S: { n: "Cruise", e: "🚢", c: "#ff6b7a" } };
+const TRAIN = [["Priya",26,36,"H"],["Tomás",28,71,"H"],["Yuki",30,62,"H"],["Omar",31,64,"C"],["Lena",32,20,"H"],["Kwame",32,92,"C"],["Sofia",33,31,"H"],["Mateo",35,96,"C"],["Aisha",35,78,"B"],["Lukas",35,120,"C"],
+  ["Mei",37,60,"B"],["Diego",39,68,"B"],["Fatima",40,47,"C"],["Jonas",40,54,"B"],["Nia",41,42,"B"],["Ravi",41,65,"B"],["Elena",42,81,"C"],["Hiro",43,57,"B"],["Zara",45,45,"B"],["Pedro",45,42,"B"],
+  ["Ingrid",46,46,"B"],["Kofi",46,78,"B"],["Marta",47,52,"B"],["Chen",47,70,"C"],["Olga",48,55,"B"],["Rashid",53,60,"S"],["Leo",20,54,"H"],["Rosa",70,50,"S"],["Ben",60,50,"S"],["Clara",33,54,"H"]]
+  .map(([n, a, i, h]) => ({ n, a, i, h }));
+const ANNA = { n: "Anna", a: 30, i: 50 };
+const TEST = [{ n: "Kenji", a: 75, i: 60 }, { n: "Amara", a: 29, i: 48 }, { n: "Lucía", a: 44, i: 66 }];
+const VICTOR = { n: "Victor", a: 44, i: 1000, h: "C" };
+
+const $ = id => document.getElementById(id);
+const money = k => "$" + Math.round(k * 1000).toLocaleString("en-US");
+const num = (x, d) => { const s = (+x.toFixed(d)).toString(); return s.replace("-", "−"); };
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, a, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+
+// ---------- scaling: the numbers always come from the training data that is passed in ----------
+function rulers(D) {
+  const m = v => v.reduce((s, x) => s + x, 0) / v.length, sd = v => { const mm = m(v); return Math.sqrt(v.reduce((s, x) => s + (x - mm) ** 2, 0) / v.length); };
+  const A = D.map(c => c.a), I = D.map(c => c.i);
+  return { amin: Math.min(...A), amax: Math.max(...A), am: m(A), as: sd(A), imin: Math.min(...I), imax: Math.max(...I), im: m(I), is: sd(I) };
+}
+function scale(p, mode, R) {
+  if (mode === "mm") return [(p.a - R.amin) / (R.amax - R.amin), (p.i - R.imin) / (R.imax - R.imin)];
+  if (mode === "z") return [(p.a - R.am) / R.as, (p.i - R.im) / R.is];
+  return [p.a, p.i * 1000];                                   // no scaling: years and plain dollars
+}
+function nearest(D, who, mode, dist, K) {
+  const R = rulers(D), w = scale(who, mode, R);
+  const L = D.map(c => { const s = scale(c, mode, R), dx = Math.abs(s[0] - w[0]), dy = Math.abs(s[1] - w[1]);
+    return { c, s, d: dist === "c" ? dx + dy : Math.hypot(dx, dy) }; }).sort((x, y) => x.d - y.d);
+  const nb = L.slice(0, K), votes = {};
+  nb.forEach(x => votes[x.c.h] = (votes[x.c.h] || 0) + 1);
+  const best = Object.entries(votes).sort((x, y) => y[1] - x[1] || nb.findIndex(z => z.c.h === x[0]) - nb.findIndex(z => z.c.h === y[0]))[0];
+  return { R, w, L, nb, votes, win: best[0], n: best[1] };
+}
+const fmtD = (d, mode) => mode === "none" ? (d < 100 ? num(d, 1) : Math.round(d).toLocaleString("en-US")) : num(d, 2);
+
+// ---------- tables ----------
+function nearTable(t, res, mode) {
+  t.innerHTML = `<tr><th>#</th><th>Customer</th><th class="n">Age</th><th class="n">Income</th><th>Booked</th><th class="n">Distance</th></tr>` +
+    res.nb.map((x, k) => `<tr><td>${k + 1}</td><td>${x.c.n}</td><td class="n">${x.c.a}</td><td class="n">${money(x.c.i)}</td><td>${HOL[x.c.h].e}<span class="lg"> ${HOL[x.c.h].n}</span></td><td class="n">${fmtD(x.d, mode)}</td></tr>`).join("");
+}
+function voteText(res) { const h = HOL[res.win]; return `Suggestion for Anna: <b class="acc">${h.e} ${h.n}</b> <span class="mute">(${res.n} of ${res.nb.length} vote${res.nb.length > 1 ? "s" : ""})</span>`; }
+
+// ---------- charts ----------
+function legend(el) { el.innerHTML = Object.values(HOL).map(h => `<span><i style="background:${h.c}"></i>${h.e} ${h.n}</span>`).join("") + `<span><i style="background:var(--acc);border-radius:0;transform:rotate(45deg)"></i>Anna</span>`; }
+function ticks(lo, hi, n) { const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(f => f * p).find(s => s >= raw); const out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
+const W = 540, H = 440, L0 = 64, R0 = 524, T0 = 16, B0 = 384;
+// friendly chart: age across in years, income up in thousands (not to the computer's scale)
+function drawFriendly(svg) {
+  svg.innerHTML = ""; const X = a => L0 + (a - 15) / 60 * (R0 - L0), Y = i => B0 - (i - 0) / 130 * (B0 - T0);
+  for (const a of [20, 30, 40, 50, 60, 70]) { mk("line", { x1: X(a), x2: X(a), y1: T0, y2: B0, class: "gl" }, svg); mk("text", { x: X(a), y: B0 + 20, "text-anchor": "middle", class: "ax", "font-size": 16 }, svg, a); }
+  for (const i of [0, 25, 50, 75, 100, 125]) { mk("line", { x1: L0, x2: R0, y1: Y(i), y2: Y(i), class: "gl" }, svg); mk("text", { x: L0 - 8, y: Y(i) + 5, "text-anchor": "end", class: "ax", "font-size": 16 }, svg, "$" + i + "k"); }
+  mk("text", { x: (L0 + R0) / 2, y: H - 12, "text-anchor": "middle", class: "ax", "font-size": 17 }, svg, "age, in years");
+  mk("text", { x: 16, y: (T0 + B0) / 2, "text-anchor": "middle", class: "ax", "font-size": 17, transform: `rotate(-90 16 ${(T0 + B0) / 2})` }, svg, "income per year");
+  dots(svg, TRAIN.map(c => ({ c, x: X(c.a), y: Y(c.i) })), { x: X(ANNA.a), y: Y(ANNA.i) }, []);
+}
+// the computer's view: both axes in the units the computer measures, one unit = the same length on screen
+function drawScaled(svg, res, mode, dist, D) {
+  svg.innerHTML = "";
+  const P = res.L.map(x => ({ c: x.c, s: x.s })), all = P.map(p => p.s).concat([res.w]);
+  const xs = all.map(s => s[0]), ys = all.map(s => s[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const span = Math.max(x1 - x0, y1 - y0) * 1.08, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const k = Math.min(R0 - L0, B0 - T0) / span, mx = (L0 + R0) / 2, my = (T0 + B0) / 2;
+  const X = v => mx + (v - cx) * k, Y = v => my - (v - cy) * k;
+  const xlo = cx - (R0 - L0) / 2 / k, xhi = cx + (R0 - L0) / 2 / k, ylo = cy - (B0 - T0) / 2 / k, yhi = cy + (B0 - T0) / 2 / k;
+  const yt = ticks(ylo, yhi, 5);
+  for (const v of yt) { mk("line", { x1: L0, x2: R0, y1: Y(v), y2: Y(v), class: "gl" }, svg); mk("text", { x: L0 - 8, y: Y(v) + 5, "text-anchor": "end", class: "ax", "font-size": 16 }, svg, mode === "none" ? "$" + Math.round(v / 1000) + "k" : num(v, 2)); }
+  if (mode !== "none") for (const v of ticks(xlo, xhi, 5)) { mk("line", { x1: X(v), x2: X(v), y1: T0, y2: B0, class: "gl" }, svg); mk("text", { x: X(v), y: B0 + 20, "text-anchor": "middle", class: "ax", "font-size": 16 }, svg, num(v, 2)); }
+  else ["← all 30 customers,", "aged 20 to 70,", "sit on this one line"].forEach((s, j) =>
+    mk("text", { x: X(cx) + (j ? 34 : 14), y: T0 + 22 + j * 20, class: "ax", "font-size": 16, fill: "var(--acc)" }, svg, s));
+  const lab = { none: ["age, in years", "income, in dollars"], mm: ["age after min-max", "income after min-max"], z: ["age, standardized", "income, standardized"] }[mode];
+  mk("text", { x: (L0 + R0) / 2, y: H - 12, "text-anchor": "middle", class: "ax", "font-size": 17 }, svg, lab[0]);
+  mk("text", { x: 16, y: (T0 + B0) / 2, "text-anchor": "middle", class: "ax", "font-size": 17, transform: `rotate(-90 16 ${(T0 + B0) / 2})` }, svg, lab[1]);
+  const A = { x: X(res.w[0]), y: Y(res.w[1]) };
+  const links = res.nb.map(x => ({ x: X(x.s[0]), y: Y(x.s[1]) }));
+  for (const q of links) {
+    if (dist === "c") mk("path", { d: `M${A.x} ${A.y} L${q.x} ${A.y} L${q.x} ${q.y}`, fill: "none", stroke: "var(--acc)", "stroke-width": 2.5, "stroke-dasharray": "5 3" }, svg);
+    else mk("line", { x1: A.x, y1: A.y, x2: q.x, y2: q.y, stroke: "var(--acc)", "stroke-width": 2.5, "stroke-dasharray": "5 3" }, svg);
+  }
+  dots(svg, P.map(p => ({ c: p.c, x: X(p.s[0]), y: Y(p.s[1]) })), A, res.nb.map(x => x.c.n));
+}
+function dots(svg, pts, A, ringed) {
+  for (const p of pts) {
+    if (ringed.includes(p.c.n)) mk("circle", { cx: p.x, cy: p.y, r: 12, fill: "none", stroke: "var(--ink)", "stroke-width": 2.5 }, svg);
+    mk("circle", { cx: p.x, cy: p.y, r: 6.5, fill: HOL[p.c.h].c, stroke: "#0b0c16", "stroke-width": 2 }, svg).appendChild(document.createElementNS(NS, "title")).textContent = `${p.c.n}, ${p.c.a}, ${money(p.c.i)}`;
+  }
+  mk("rect", { x: A.x - 8, y: A.y - 8, width: 16, height: 16, fill: "var(--acc)", stroke: "#0b0c16", "stroke-width": 2, transform: `rotate(45 ${A.x} ${A.y})` }, svg);
+  mk("text", { x: A.x - 14, y: A.y + 22, "text-anchor": "end", "font-size": 16, "font-weight": 700, fill: "var(--acc)", class: "ax" }, svg, "Anna");
+  for (const [n, dx, dy] of [["Ben", 14, 5], ["Clara", 12, -12]]) { const p = pts.find(q => q.c.n === n); if (p) mk("text", { x: p.x + dx, y: p.y + dy, "font-size": 17, "font-weight": 700, fill: "var(--ink)", class: "ax" }, svg, n); }
+}
+
+// ---------- flow ----------
+function step(n) { [...$("flow").children].forEach((li, k) => li.className = k < n - 1 ? "done" : k === n - 1 ? "now" : ""); }
+function show(id) { $(id).hidden = false; $(id).scrollIntoView({ behavior: "smooth", block: "start" }); }
+function answer(btns, chosen, good) { btns.forEach(b => { b.disabled = good; if (good && b === chosen) b.classList.add("chosen"); }); }
+
+// step 1
+step(1); drawFriendly($("p1")); legend($("lg1"));
+$("tAll").innerHTML = `<tr><th>Customer</th><th class="n">Age</th><th class="n">Income</th><th>Booked</th></tr>` + TRAIN.map(c => `<tr><td>${c.n}</td><td class="n">${c.a}</td><td class="n">${money(c.i)}</td><td>${HOL[c.h].e} ${HOL[c.h].n}</td></tr>`).join("") +
+  `<tr class="me"><td>Anna (new)</td><td class="n">30</td><td class="n">$50,000</td><td>?</td></tr>`;
+document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
+  $("fb1").innerHTML = b.dataset.pick === "Clara" ? `<span class="ok">That's what most people say:</span> almost the same age, almost the same pay. Now let's ask the computer.`
+    : `<span class="acc">Interesting!</span> Ben earns the same, but he's twice Anna's age. Most people pick Clara. Now let's ask the computer.`;
+  document.querySelectorAll("[data-pick]").forEach(x => { x.disabled = true; if (x === b) x.classList.add("chosen"); });
+  $("next1").hidden = false;
+});
+$("next1").onclick = () => { $("next1").hidden = true; step(2); show("c2"); };
+
+// step 2
+$("run2").onclick = () => {
+  const res = nearest(TRAIN, ANNA, "none", "e", 3);
+  nearTable($("t2"), res, "none"); $("vote2").innerHTML = voteText(res);
+  const rank = res.L.findIndex(x => x.c.n === "Clara");
+  $("clara2").innerHTML = `And Clara? She comes <b>number ${rank + 1}</b>, ${fmtD(res.L[rank].d, "none")} away: her $4,000 more counts as 4,000 "steps", while Ben's 30 years count as only 30.`;
+  drawScaled($("p2"), res, "none", "e", TRAIN);
+  $("out2").hidden = false; $("run2").disabled = true;
+};
+const why = [...document.querySelectorAll("[data-why]")];
+why.forEach(b => b.onclick = () => {
+  const k = b.dataset.why;
+  $("fb2").innerHTML = k === "a" ? `<span class="ok">Yes.</span> Income comes in thousands, age comes in tens, so the big numbers shout and the small ones whisper. Fifty years of age difference is less than one percent of the income range.`
+    : k === "b" ? `<span class="bad">Not quite.</span> The computer knows nothing about people. It only measures distance between numbers. Try again.`
+    : `<span class="bad">Not quite.</span> The holiday isn't used to measure distance at all. It only counts in the vote afterwards. Try again.`;
+  answer(why, b, k === "a"); if (k === "a") $("next2").hidden = false;
+});
+$("next2").onclick = () => { $("next2").hidden = true; step(3); show("c3"); upd3(); };
+
+// step 3
+const S3 = { scale: "none", dist: "e", k: 3 }, tried = new Set();
+legend($("lg3"));
+for (const [id, key] of [["sScale", "scale"], ["sDist", "dist"], ["sK", "k"]]) {
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    S3[key] = key === "k" ? +b.dataset.v : b.dataset.v; upd3();
+  });
+}
+function upd3() {
+  const res = nearest(TRAIN, ANNA, S3.scale, S3.dist, S3.k), R = res.R;
+  drawScaled($("p3"), res, S3.scale, S3.dist, TRAIN); nearTable($("t3"), res, S3.scale); $("vote3").innerHTML = voteText(res);
+  $("how3").innerHTML = S3.scale === "none" ? `<b>No scaling.</b> Anna is 30 years and 50,000 dollars. To the computer, one year counts as much as one dollar.`
+    : S3.scale === "mm" ? `<b>Min-max:</b> youngest → 0, oldest → 1.<br>Age: (30 − ${R.amin}) ÷ (${R.amax} − ${R.amin}) = <b>${num(res.w[0], 2)}</b><br>Income: (50,000 − 20,000) ÷ (120,000 − 20,000) = <b>${num(res.w[1], 2)}</b>`
+    : `<b>Standardize:</b> how many typical spreads from the average.<br>Age: (30 − ${num(R.am, 1)}) ÷ ${num(R.as, 1)} = <b>${num(res.w[0], 2)}</b><br>Income: (50,000 − 60,000) ÷ 20,000 = <b>${num(res.w[1], 2)}</b>`;
+  if (S3.scale !== "none") { tried.add(S3.scale); if (S3.dist === "c") tried.add("c"); if (S3.k === 5) tried.add("k5"); }
+  document.querySelectorAll("#todo li").forEach(li => li.classList.toggle("done", tried.has(li.dataset.t)));
+  if (tried.size === 4) $("q3").hidden = false;
+}
+const nearB = [...document.querySelectorAll("[data-near]")];
+nearB.forEach(b => b.onclick = () => {
+  const good = b.dataset.near === "Clara";
+  $("fb3").innerHTML = good ? `<span class="ok">Yes: Clara, every time.</span> Scaling changed the answer completely. Straight line or city block barely mattered here: the top three stayed the same.`
+    : b.dataset.near === "Ben" ? `<span class="bad">Ben only wins with no scaling.</span> Switch scaling on and look again.` : `<span class="bad">Yuki is close, but not the closest.</span> Look at row 1 of the table.`;
+  answer(nearB, b, good); if (good) $("next3").hidden = false;
+});
+$("next3").onclick = () => { $("next3").hidden = true; step(4); show("c4"); };
+
+// step 4
+const R4 = rulers(TRAIN);
+$("tS").innerHTML = `<tr><th>Feature</th><th class="n">Youngest / lowest</th><th class="n">Oldest / highest</th><th class="n">Average</th><th class="n">Typical spread</th></tr>
+<tr><td>Age</td><td class="n">${R4.amin}</td><td class="n">${R4.amax}</td><td class="n">${num(R4.am, 1)}</td><td class="n">${num(R4.as, 1)}</td></tr>
+<tr><td>Income</td><td class="n">${money(R4.imin)}</td><td class="n">${money(R4.imax)}</td><td class="n">${money(R4.im)}</td><td class="n">${money(R4.is)}</td></tr>`;
+$("run4").onclick = () => {
+  $("t4").innerHTML = `<tr><th>Test customer</th><th class="n">Age</th><th class="n">Income</th><th class="n">Min-max<br>age, income</th><th class="n">Standardized<br>age, income</th><th>Suggestion<br><span class="small">(standardized, K = 3)</span></th></tr>` +
+    TEST.map(t => { const m = scale(t, "mm", R4), z = scale(t, "z", R4), r = nearest(TRAIN, t, "z", "e", 3);
+      return `<tr><td>${t.n}</td><td class="n">${t.a}</td><td class="n">${money(t.i)}</td><td class="n">${num(m[0], 2)}, ${num(m[1], 2)}</td><td class="n">${num(z[0], 2)}, ${num(z[1], 2)}</td><td>${HOL[r.win].e} ${HOL[r.win].n}</td></tr>`; }).join("");
+  $("out4").hidden = false; $("run4").disabled = true;
+};
+const kB = [...document.querySelectorAll("[data-k]")];
+kB.forEach(b => b.onclick = () => {
+  const k = b.dataset.k;
+  $("fb4").innerHTML = k === "a" ? `<span class="ok">Right.</span> Scaled values above 1 or below 0 are fine for new customers. The ruler stays the same; Kenji just sits past its end.`
+    : k === "b" ? `<span class="bad">That's a little peek.</span> The test set would help set the ruler, and the test score would no longer be a fair surprise. Worse, the ruler would change every time a new customer arrived. Try again.`
+    : `<span class="bad">No.</span> Real new customers will sometimes be older or richer than anyone in the training data. The model has to handle them. Try again.`;
+  answer(kB, b, k === "a"); if (k === "a") $("next4").hidden = false;
+});
+$("next4").onclick = () => { $("next4").hidden = true; step(5); show("c5"); upd5(); };
+
+// step 5
+let withVic = false;
+function strip(svg, vals, lo, hi, tks, extra) {
+  svg.innerHTML = ""; const X = v => 20 + (v - lo) / (hi - lo) * 500;
+  mk("line", { x1: 20, x2: 520, y1: 34, y2: 34, stroke: "var(--mute)", "stroke-width": 2 }, svg);
+  for (const t of tks) { mk("line", { x1: X(t), x2: X(t), y1: 28, y2: 40, stroke: "var(--mute)", "stroke-width": 2 }, svg); mk("text", { x: X(t), y: 62, "text-anchor": "middle", class: "ax", "font-size": 16 }, svg, num(t, 2)); }
+  vals.forEach(v => mk("circle", { cx: X(v.x), cy: 34, r: v.big ? 8 : 5.5, fill: v.big ? "var(--bad)" : v.me ? "var(--acc)" : "#62d6c8", stroke: "#0b0c16", "stroke-width": 1.5, opacity: v.big || v.me ? 1 : .8 }, svg));
+  if (extra) mk("text", { x: X(extra.x), y: 18, "text-anchor": extra.x > (lo + hi) / 2 ? "end" : "start", class: "ax", "font-size": 16, fill: "var(--ink)" }, svg, extra.t);
+}
+function upd5() {
+  const D = withVic ? TRAIN.concat([VICTOR]) : TRAIN, R = rulers(D);
+  const pts = mode => D.map(c => ({ x: scale(c, mode, R)[1], big: c === VICTOR })).concat([{ x: scale(ANNA, mode, R)[1], me: true }]);
+  const mm = pts("mm"), zz = pts("z");
+  const sq = v => { const o = v.filter(p => !p.big && !p.me).map(p => p.x); return Math.max(...o) - Math.min(...o); };
+  strip($("sv1"), mm, 0, 1, [0, .25, .5, .75, 1], { x: withVic ? 0 : .5, t: withVic ? `everyone but Victor fits in 0 to ${num(sq(mm), 2)}` : "everyone spreads from 0 to 1" });
+  strip($("sv2"), zz, -2.5, 6, [-2, 0, 2, 4, 6], { x: withVic ? -2.4 : 1.8, t: withVic ? `everyone but Victor fits in a width of ${num(sq(zz), 2)}` : `a width of ${num(sq(zz), 1)} typical spreads` });
+  const r = nearest(D, ANNA, "mm", "e", 3);
+  $("vote5").innerHTML = `Anna's 3 nearest (min-max, straight line): <b>${r.nb.map(x => x.c.n).join(", ")}</b>`;
+  $("fb5").innerHTML = withVic ? `Victor stretched both rulers, and squeezed everyone else together. Income now barely counts, so age decides almost alone: <b>Clara dropped out</b> of Anna's top 3. Min-max is hit hardest, because its 1 is set by Victor alone; standardizing is squeezed too. <b>Before you scale, look for extreme values:</b> is it a typo, or real? Cleaning the data comes first (lesson 2).`
+    : `Without Victor, incomes spread nicely and Clara is Anna's nearest neighbor.`;
+  $("vic").textContent = withVic ? "Remove Victor" : "Add Victor";
+}
+$("vic").onclick = () => { withVic = !withVic; upd5(); if (withVic && $("c6").hidden) { step(6); $("c6").hidden = false; } };
+</script></body></html>

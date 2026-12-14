@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice 3 · Practice: predicting player rankings with a random forest · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: the made-up matches, the script with a comment on every line, and four small experiments.">
+<link rel="stylesheet" href="../style.css"></head><body>
+
+<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
+<main>
+<section class="noprint">
+<p class="kicker">Practice 3 · Practice pack</p>
+<h1>Practice: predicting player rankings with a random forest</h1>
+<p class="lead">Player Ranking Lab: the made-up matches, the script with a comment on every line, and four small experiments.</p>
+<p class="btns"><a class="btn" href="3_Predict_the_Finish.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="practice3_practice_pack.zip" download>Download everything (.zip, 128 KB)</a></p>
+<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. The code, the exercises and the data were all made for this lesson. <strong>The data is made up</strong>: the game, the sixty matches and the six thousand players do not exist (see the end of this page).</p>
+<p>The game is a battle-royale video game: a hundred players drop onto an island, and the last one still in the game wins. For each player in each match we know a few numbers (how far they moved, what they picked up, how often they healed, how many opponents they put out of the game) and where they finished. A random forest learns to guess the finish from the other numbers.</p>
+<ol>
+<li><strong><a href="1_ranking_lab.py">1_ranking_lab.py</a></strong> with <strong><a href="matches.csv">matches.csv</a></strong>: the script from the video, with a comment on every line, plus four small experiments. 20 to 30 minutes.</li>
+<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): eight short exercises and a bonus, with answers. Exercises A to C need no code. 20 minutes.</li>
+<li><strong><a href="3_Predict_the_Finish.html">3_Predict_the_Finish.html</a></strong>: no Python? Open it in any browser (double-click it; no internet needed). Look at the data, remove the impossible rows, pick the clues, try the leak, compare the forest with one tree and a lazy guess, read the ranking, and see what more trees cost. 10 to 15 minutes.</li>
+<li><strong><a href="4_make_matches.py">4_make_matches.py</a></strong>: the short seeded script that made up the matches, if you are curious. Not needed for anything else.</li>
+</ol>
+<h2>Run the script</h2>
+<p>You need Python 3 and two free add-ons, pandas and scikit-learn. Nothing else.</p>
+<ol>
+<li><strong>Install Python</strong> from python.org (version 3.9 or newer). On Windows, tick &quot;Add python.exe to PATH&quot; in the first installer screen.</li>
+<li><strong>Open a terminal in this folder.</strong>
+<ul>
+<li>Windows: open the folder in File Explorer, click the address bar, type <code>cmd</code>, press Enter.</li>
+<li>Mac: right-click the folder in Finder, choose &quot;New Terminal at Folder&quot;.</li>
+</ul>
+</li>
+<li><strong>Install the add-ons</strong> (once). This is the one install line:<pre><code>python -m pip install pandas scikit-learn
+</code></pre>
+On a Mac, type <code>python3</code> instead of <code>python</code>, here and in step 4.</li>
+<li><strong>Run it</strong> (it takes a few seconds):<pre><code>python 1_ranking_lab.py
+</code></pre>
+You should see:<pre><code>(6000, 8)
+   match  walked_km  driven_km  items_found  healing_used  knockouts  minutes_survived  finish
+0      1       0.35       0.84            5             1          0               5.2    0.33
+1      1       1.74       0.85            3             3          0              13.3    0.61
+2      1       0.00       0.00            9             3          4              27.4    0.93
+3      1       0.48       1.48            7             8          3              29.9    0.98
+4      1       2.04       0.00           12             3          2              18.8    0.75
+18
+0.4
+0.08
+0.255
+0.101
+moved_km 0.55
+items_found 0.05
+healing_used 0.3
+knockouts 0.09
+with minutes_survived (0.013, 0.28)
+10 trees (0.082, 0.02)
+500 trees (0.08, 1.26)
+</code></pre>
+Same numbers as in the video: 6,000 rows and 8 columns, 18 impossible rows, an average miss of 0.08 for the forest (about 8 places in a match of 100), 0.255 for the lazy guess that always answers 0.5 (about 25 places), 0.101 for one deep tree (about 10 places), and the forest's ranking of the four clues. The last three lines are the extra runs the video shows: with the leak <code>minutes_survived</code> added, then with 10 and 500 trees.</li>
+<li><strong>Try the experiments</strong> at the bottom of the script. Change one thing, run it again, compare. Answers are in the worksheet.</li>
+</ol>
+<p><strong>The seconds are different every time.</strong> The line after <code>18</code> (0.4 in the video) and the second number in the last three lines are seconds of training. They depend on your computer and on whatever else it is doing at that moment: on the computer used for the video, the same script printed anything from 0.3 to 0.9 for the hundred trees on different runs. Everything else should match exactly.</p>
+<p><strong>Reading the ranking:</strong> <code>moved_km 0.55</code> means that 55% of all the &quot;less mixed piles&quot; the forest achieved came from questions about moved_km. It says which clue was most useful for predicting in this data. It does not say that moving causes a good finish: players who last longer simply have more time to move, and more time to heal.</p>
+<p><strong>Rather use a notebook</strong> (Jupyter, or Google Colab in the browser)? Put <code>matches.csv</code> next to the notebook (in Colab: the folder icon on the left, then upload), paste the code into a cell, and leave out the housekeeping lines near the top (<code>import os</code>, <code>os.chdir(...)</code>, and the two <code>pandas.set_option</code> lines; without those, pandas may hide some columns behind &quot;...&quot;).</p>
+<p><strong>If something goes wrong:</strong></p>
+<ul>
+<li><code>No module named 'pandas'</code> or <code>No module named 'sklearn'</code>: step 3 did not run, or ran for a different Python. Run the install line again with the same word (<code>python</code> or <code>python3</code>) you use to run the script.</li>
+<li><code>No such file or directory: 'matches.csv'</code>: keep the CSV file in the same folder as the script.</li>
+<li>The table prints with <code>...</code> in the middle: your window is narrow. Make it wider, or ignore it; the numbers are the same.</li>
+<li>Slightly different last digits on another computer are possible but rare. The video's numbers come from Python 3.11 with pandas 3.0, scikit-learn 1.9 and numpy 1.26.</li>
+</ul>
+<h2>What is in matches.csv</h2>
+<p>One row per player per match: 60 matches of 100 players, 6,000 rows, eight columns.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>match</td>
+<td>which match the row comes from, 1 to 60 (just a label, not a clue)</td>
+</tr>
+<tr>
+<td>walked_km</td>
+<td>kilometres the player walked</td>
+</tr>
+<tr>
+<td>driven_km</td>
+<td>kilometres the player drove, in a vehicle</td>
+</tr>
+<tr>
+<td>items_found</td>
+<td>how many items (gear) the player picked up</td>
+</tr>
+<tr>
+<td>healing_used</td>
+<td>how many times the player used healing</td>
+</tr>
+<tr>
+<td>knockouts</td>
+<td>how many opponents this player put out of the game</td>
+</tr>
+<tr>
+<td>minutes_survived</td>
+<td>how long the player stayed in the game</td>
+</tr>
+<tr>
+<td>finish</td>
+<td>where the player finished: 0 = first out, 1 = the winner, 0.5 = outlasted half the players. This is the answer (the label).</td>
+</tr>
+</tbody>
+</table>
+<p>Two things to know before you start:</p>
+<ul>
+<li><strong>18 rows are impossible on purpose</strong>: they never moved at all, yet they put several opponents out. In real game data, rows like that usually mean cheating software or a glitch. The script finds and removes them.</li>
+<li><strong>minutes_survived is a leak</strong>: sort one match's players by it and you get the finishing order. It is the answer written as a time, and nobody knows it while a match is still running. The script leaves it out.</li>
+</ul>
+<h2>Where the data comes from</h2>
+<p>Nowhere real. <code>4_make_matches.py</code> drew every match at random (with a fixed seed, so it always gives the same file). Each player gets a hidden skill and a hidden bit of luck; together they decide the finishing order, and everything else is drawn from that with plenty of noise. Then 18 impossible rows were planted. The forest never sees skill or luck. No real game, studio, competition or player is behind any of it, and the column names are our own.</p>
+<p>The made-up data is free to use for anything.</p>
+</div>
+<h2>Files</h2>
+<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_ranking_lab.py" download>1_ranking_lab.py</a></td><td>Python script</td><td class="num">12 KB</td></tr><tr><td><a href="3_Predict_the_Finish.html">3_Predict_the_Finish.html</a></td><td>Interactive page: opens in your browser</td><td class="num">219 KB</td></tr><tr><td><a href="4_make_matches.py" download>4_make_matches.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="matches.csv" download>matches.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">167 KB</td></tr></table>
+</section>
+<section id="worksheet" class="worksheet">
+<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
+<h2 class="wtitle">Worksheet · Practice 3: Predicting player rankings with a random forest</h2>
+<p>Seven short exercises and a bonus. <strong>A to C need no code</strong>: pen and paper, or just your head. D to G use the experiments at the bottom of <code>1_ranking_lab.py</code>. H uses <code>3_Predict_the_Finish.html</code>. Answers are at the end; try first.</p>
+<p>All data is made up (see the notes at the top of this page). <code>finish</code> runs from 0 (first out) to 1 (the winner); in a match of 100 players, one place is about 0.01.</p>
+<hr />
+<h2>A. Spot the impossible rows (no code)</h2>
+<p>Five rows from <code>matches.csv</code> (the number on the left is the row number):</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>match</th>
+<th>walked_km</th>
+<th>driven_km</th>
+<th>items_found</th>
+<th>healing_used</th>
+<th>knockouts</th>
+<th>minutes_survived</th>
+<th>finish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>0.46</td>
+<td>0.00</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2.7</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>7.06</td>
+<td>0.00</td>
+<td>7</td>
+<td>6</td>
+<td>3</td>
+<td>29.3</td>
+<td>0.97</td>
+</tr>
+<tr>
+<td>76</td>
+<td>1</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.4</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>207</td>
+<td>3</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>7</td>
+<td>4</td>
+<td>6</td>
+<td>18.1</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>94</td>
+<td>1</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.3</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Which row is impossible? Why?</li>
+<li>Rows 76 and 94 never moved either. Should they go too?</li>
+<li>Row 7 drove 0 km. Is that a problem?</li>
+</ol>
+<h2>B. Leak or clue? (no code)</h2>
+<p>We want to guess a player's finish <strong>while the match is still running</strong>, from things we could know by then. For each column, say <em>clue</em> or <em>leak</em>:</p>
+<ol>
+<li><code>knockouts</code></li>
+<li><code>minutes_survived</code></li>
+<li><code>moved_km</code></li>
+<li><code>players_left_when_out</code>: how many players were still in the game at the moment this player was out (an imaginary column)</li>
+<li><code>items_per_minute</code>: items_found divided by minutes_survived</li>
+</ol>
+<h2>C. Read the results (no code)</h2>
+<p>The script prints: forest <code>0.08</code>, lazy guess <code>0.255</code>, one deep tree <code>0.101</code>.</p>
+<ol>
+<li>Turn each into &quot;about how many places off&quot;.</li>
+<li>Why compare with a lazy guess at all? What would it mean if the forest scored 0.25?</li>
+<li>Mia asks: &quot;The forest only wins by two places. Is that all?&quot; What would you answer?</li>
+</ol>
+<h2>D. Two parts instead of one total (experiment 1)</h2>
+<p>Use <code>[&quot;walked_km&quot;, &quot;driven_km&quot;, &quot;items_found&quot;, &quot;healing_used&quot;, &quot;knockouts&quot;]</code> as the feature list.</p>
+<ol>
+<li>What is the average miss now, compared with 0.08?</li>
+<li>Look at the ranking. Where did moved_km's 0.55 go?</li>
+<li>What does that tell you about reading a ranking?</li>
+</ol>
+<h2>E. A leak through the back door (experiment 2)</h2>
+<p>Add <code>items_per_minute</code> (items_found divided by minutes_survived), keep minutes_survived out.</p>
+<ol>
+<li>What happens to the average miss?</li>
+<li>minutes_survived is not in the list. So why?</li>
+</ol>
+<h2>F. How many clues per question? (experiment 3)</h2>
+<p>Change <code>max_features=2</code> to <code>4</code>, then to <code>1</code>.</p>
+<ol>
+<li>Does the score change much?</li>
+<li>Does the ranking change much? Compare moved_km and knockouts.</li>
+<li>Is the ranking a fixed fact about the game?</li>
+</ol>
+<h2>G. Another shuffle (experiment 4)</h2>
+<p>Change <code>random_state=42</code> in the split to <code>7</code>, then to <code>1</code>.</p>
+<ol>
+<li>How far does the forest's score move?</li>
+<li>Someone tunes a setting and the miss goes from 0.080 to 0.079. Would you celebrate?</li>
+</ol>
+<h2>H. In the browser (3_Predict_the_Finish.html)</h2>
+<ol>
+<li>Which single clue predicts best on its own (without minutes_survived)?</li>
+<li>Put the 18 impossible rows back. How much does the score change? So why remove them at all?</li>
+<li>What is the smallest number of trees that already scores 0.08?</li>
+</ol>
+<h2>Bonus</h2>
+<p>The forest ranks <code>healing_used</code> (0.3) far above <code>knockouts</code> (0.09), though Mia was sure the best players put the most opponents out. Because the data is made up, we can look at how it was made (<code>4_make_matches.py</code>). What really decides the finish there, and what does that say about &quot;moving wins&quot;?</p>
+
+<details class="answers"><summary>Show the answers</summary>
+<p><strong>A.</strong></p>
+<ol>
+<li>Row 207: 0 km walked, 0 km driven, yet 6 knockouts. In a fair game you cannot put opponents out without moving. In real game data such rows usually mean cheating software or a glitch in the records; in this file 18 of them were planted on purpose, and the script removes them.</li>
+<li>No. They have 0 knockouts and were out within half a minute: out the moment they landed. That is possible, so they stay (85 such rows).</li>
+<li>No. Plenty of players never use a vehicle. Only <em>no movement at all</em> together with knockouts is impossible.</li>
+</ol>
+<p><strong>B.</strong></p>
+<ol>
+<li>Clue. You know it during the match, and it only hints at the finish.</li>
+<li>Leak. Sort one match's players by it and you get the finishing order: it is the answer written as a time. With it, the average miss drops to 0.013, about one place.</li>
+<li>Clue. It grows with time in the game, so it hints at the finish, but it is not the order: two players out in the same minute can have moved very different distances (in the video: 1.03 km and 4.42 km, both out at minute 17.2).</li>
+<li>Leak. If 30 players were still in when you were out, you outlasted about 70 players: a finish of about 0.70. It is the finish in disguise.</li>
+<li>Leak, through the back door: it divides by minutes_survived, so the time comes in with it (see E).</li>
+</ol>
+<p><strong>C.</strong></p>
+<ol>
+<li>Forest: about 8 places. Lazy guess: about 25 places. One deep tree: about 10 places.</li>
+<li>A score means nothing on its own. The lazy guess shows what you get with no clues at all. A forest at 0.25 would have learned nothing.</li>
+<li>Two places on <em>every</em> player, on average, is a real gain. It comes from the trees making different mistakes: averaged, many of them cancel out.</li>
+</ol>
+<p><strong>D.</strong></p>
+<ol>
+<li>0.079: about the same as 0.08.</li>
+<li>It was shared: walked_km 0.41, driven_km 0.07 (and items_found 0.09, healing_used 0.31, knockouts 0.11). The total for moving is a little smaller, and items_found looks more important than before.</li>
+<li>A ranking depends on how you build your clues. Split one clue into two parts and each part looks less important, although nothing about the players changed.</li>
+</ol>
+<p><strong>E.</strong></p>
+<ol>
+<li>It drops to 0.025, about 2 or 3 places. Too good to be true.</li>
+<li>Items per minute only exists if you know the minutes. The division smuggles minutes_survived back in. Any column computed from a leak is a leak too.</li>
+</ol>
+<p><strong>F.</strong></p>
+<ol>
+<li>Hardly: 0.081 both times, against 0.08.</li>
+<li>A lot. With 4 clues per question: moved_km 0.81, knockouts 0.02. With 1: moved_km 0.40, knockouts 0.15 (items_found 0.15, healing_used 0.30).</li>
+<li>No. It describes this forest, grown with these settings on this data. When each question may look at every clue, the strongest clue wins almost every question and takes almost all the credit; when it may look at only one, the others get their turn.</li>
+</ol>
+<p><strong>G.</strong></p>
+<ol>
+<li>Very little: 0.078 with 7, 0.078 with 1 (the lazy guess moves to 0.252 and 0.253, because the test players are different).</li>
+<li>No. A different shuffle alone moves the score by 0.002. A difference of 0.001 tells you nothing.</li>
+</ol>
+<p><strong>H.</strong></p>
+<ol>
+<li>moved_km: 0.106 on its own. Then healing_used 0.133, items_found 0.184, knockouts 0.186. Together the four reach 0.08.</li>
+<li>Hardly: 0.077 instead of 0.08, on a slightly different test set. 18 rows among 6,000 barely move an average. We remove them because they are wrong, and because the forest would learn that standing still can win a match. With many such rows, or when you look at single players, they would do real harm.</li>
+<li>50 trees (25 give 0.081, one tree 0.102). After that the score stays at 0.08 while the seconds keep growing.</li>
+</ol>
+<p><strong>Bonus.</strong> In the generator, the finishing order comes from two hidden numbers: each player's skill and luck. Distance, healing and items are then drawn from <em>how long the player lasted</em>, plus noise. Healing grows steadily with time, so it tracks the finish well. Knockouts depend on skill but are small, noisy counts (83% of players have 0 or 1), so they help less. And moving causes nothing at all here: the forest reads moved_km and healing_used because they are clocks in disguise. That is exactly why a ranking shows what is useful for predicting, not what causes a win.</p>
+</details>
+</section>
+</main>
+<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
+<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
+<p>Free for your own learning.</p></footer></body></html>
