@@ -1,70 +1,124 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 1 · What AI really is · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: write rules against a spammer, then train a filter, and see who wins.">
-<link rel="stylesheet" href="../style.css"></head><body>
-
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 1 · Practice pack</p>
-<h1>What AI really is</h1>
-<p class="lead">Beat the Spammer: write rules against a spammer, then train a filter, and see who wins.</p>
-<p class="btns"><a class="btn" href="1_Beat_the_Spammer.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson01_practice_pack.zip" download>Download everything (.zip, 14 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all messages are invented.</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 1 practice: What AI really is · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 1 practice: What AI really is</h1>
+<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>AI is the goal, and learning from data is the main road there: instead of typing rules, you hand the machine examples and let it work out its own.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
 <ol>
-<li><strong><a href="1_Beat_the_Spammer.html">1_Beat_the_Spammer.html</a></strong>: open it in any browser. You write rules, the spammers change their tricks, then a filter learns from examples. 10 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): five short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_spam_lab.py">3_spam_lab.py</a></strong> and <strong><a href="messages.csv">messages.csv</a></strong>: optional. The same idea in Python, with three experiments.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Beat_the_Spammer.html">1_Beat_the_Spammer.html</a></td><td>Interactive page: opens in your browser</td><td class="num">30 KB</td></tr><tr><td><a href="3_spam_lab.py" download>3_spam_lab.py</a></td><td>Python script</td><td class="num">2 KB</td></tr><tr><td><a href="messages.csv" download>messages.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">3 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 1 worksheet: What AI really is</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 1. About 15 minutes. Cover the answers at the bottom.</p>
-<h2>A. Smallest circle that fits</h2>
-<p>For each one, write <strong>AI only</strong>, <strong>machine learning</strong> or <strong>deep learning</strong>. Pick the smallest circle that fits.</p>
-<ol>
-<li>A chess program from the 1980s that follows rules typed in by a grandmaster.</li>
-<li>A shop that predicts tomorrow's umbrella sales from last year's sales and weather table. A person chose which columns to use.</li>
-<li>An app that names the bird in your photo.</li>
-<li>A tax calculator that applies the official tax brackets.</li>
-<li>A program that turns your speech into text with a many-layered neural network.</li>
-</ol>
-<h2>B. Rules, or learning from data?</h2>
-<p>Choose one and give your reason in one sentence. Use the three tests from the video: too many rules to write, a world that keeps changing, plenty of examples.</p>
-<ol>
-<li>Checking that a password has at least 12 characters.</li>
-<li>Deciding which of 50,000 product reviews are fake.</li>
-<li>Working out the late fee on a library book.</li>
-<li>Spotting a strange payment on a credit card.</li>
-<li>Predicting sales of a product that nobody has ever sold before.</li>
-</ol>
-<h2>C. Find the three words</h2>
-<p>A bakery saves two years of daily sales. A program studies them and works out that rain on a Saturday means fewer croissants. Each night it suggests how many to bake.</p>
-<p>What is the <strong>data</strong>? What is the <strong>training</strong>? What is the <strong>model</strong>?</p>
-<h2>D. Explain it out loud</h2>
-<p>A friend says: &quot;AI is a robot that thinks like a person.&quot; Answer in two or three sentences, with one example. Say it out loud before you write it.</p>
-<h2>E. After the game</h2>
-<ol>
-<li>On which day did your rules lose the most, and why?</li>
-<li>Why can a trained filter struggle on the first day of a new trick?</li>
-<li>Why is &quot;Can you verify the budget numbers for me?&quot; hard for both a rule and a filter?</li>
-<li>Name a job where you still want clear rules.</li>
+<li>AI means getting a machine to do things that look smart, like seeing, talking and making decisions. AI is the goal.</li>
+<li>Machine learning flips the old way. Instead of typing rules, you hand the machine examples (the data), it works out its own rule of thumb (the model), and working it out is training.</li>
+<li>Learning from data wins when there are too many rules to write, when the world keeps changing, and when there are plenty of examples. When rules can't keep up, let the machine learn.</li>
+<li>Deep learning sits inside machine learning. It stacks tiny calculations in many layers, and the layers find the features by themselves: edges first, then parts, then the whole car.</li>
+<li>AI took off now because three things arrived together: data from the internet, better algorithms, and computing power from graphics chips that do thousands of small sums at once.</li>
 </ol>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> 1. AI only: a hand-written expert system. 2. Machine learning: it learns from data, and a person picked the features. 3. Deep learning: it recognises images, and the network finds its own features. 4. Not really any of them. It is ordinary software; some people would stretch &quot;AI&quot; to cover it, but nothing about it looks smart. 5. Deep learning.</p>
-<p><strong>B.</strong> 1. Rules: one short rule, and it never changes. 2. Learning: too many tricks to list, they keep changing, and there are plenty of examples. 3. Rules: the fee is fixed by policy, and people expect it to be exact. 4. Learning: thieves keep changing, and banks have huge numbers of past payments. 5. Neither is easy. With no examples there is nothing to learn from, so start with human judgement and collect data.</p>
-<p><strong>C.</strong> Data: two years of daily sales, with the weather. Training: the program studying those records. Model: the rule of thumb it worked out, which it uses each night.</p>
-<p><strong>D.</strong> One possible answer: &quot;The movie robot that can do everything doesn't exist. Real AI is narrow: each system does one kind of job. My spam filter sorts email very well, but it can't drive a car.&quot;</p>
-<p><strong>E.</strong> 1. Usually day 2 or 3, when the spellings change and the words you blocked disappear. 2. It has only seen the old trick, so it has no examples of the new one yet. Other clues, such as the hour, can still save it. 3. &quot;Verify&quot; is common in spam, but this message is normal. One word is not enough; you need the rest of the message. 4. Any job where the answer is fixed and must be explained exactly, such as tax, exam grading by a fixed key, or a safety cut-off.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Words to know</h2>
+<ul>
+<li><strong>data</strong>: the examples you hand the machine, such as emails people marked as spam.</li>
+<li><strong>model</strong>: the rule of thumb the machine works out from the data.</li>
+<li><strong>training</strong>: the working out. Data goes in, a model comes out.</li>
+<li><strong>feature</strong>: a clue the model looks at, such as a word in an email or the wheels on a car.</li>
+<li><strong>narrow AI</strong>: a system that does one job well, like playing chess, and nothing else.</li>
+</ul>
+
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. AI, machine learning and deep learning are three circles. Which one contains the other two?</h3>
+<ul>
+<li>A) Machine learning</li>
+<li>B) Deep learning</li>
+<li>C) AI</li>
+</ul>
+<details><summary>Show answer</summary><div><p>C) AI. AI is the goal. Machine learning sits inside it as the main road there, and deep learning sits inside machine learning.</p>
+</div></details>
+<h3>2. Your filter blocks every email with &quot;4U&quot;. The spammers start writing &quot;For U&quot;. What has to happen next?</h3>
+<ul>
+<li>A) The filter notices the change and fixes itself</li>
+<li>B) A person spots the new spelling and types another rule</li>
+<li>C) Nothing, because &quot;For U&quot; contains &quot;4U&quot;</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) A person spots the new spelling and types another rule. Typed rules never change by themselves. Then the spammers write &quot;F0R U&quot; and you are back on the treadmill.</p>
+</div></details>
+<h3>3. &quot;Data goes in, a model comes out, and that whole process is training.&quot; In a spam filter, what is the data and what is the model?</h3>
+<details><summary>Show answer</summary><div><p>The data is the emails people marked as spam or normal. The model is the rule of thumb the filter works out from them, for example &quot;For U&quot; means spam.</p>
+</div></details>
+<h3>4. People click &quot;Report spam&quot; on the new &quot;For U&quot; emails. Are they writing rules?</h3>
+<ul>
+<li>A) Yes, each click adds a rule</li>
+<li>B) No, they give examples, not reasons</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) No, they give examples, not reasons. Nobody tells the filter why an email is spam. It works out the why from the examples, and when the spammers switch again, it learns again.</p>
+</div></details>
+<h3>5. Which job is better done by learning from data?</h3>
+<ul>
+<li>A) Adding up a library's late fees: the same fee per day, for years</li>
+<li>B) Catching stolen card payments at a bank</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Catching stolen card payments. The thieves keep changing their tricks and there are millions of past payments to learn from. A fixed fee is one rule that never changes, so typing it in is easier.</p>
+</div></details>
+<h3>6. Your phone unlocks when it sees your face. What is the smallest circle that fits?</h3>
+<ul>
+<li>A) AI only</li>
+<li>B) Machine learning, but not deep learning</li>
+<li>C) Deep learning</li>
+</ul>
+<details><summary>Show answer</summary><div><p>C) Deep learning, so technically all three. Finding a face in a picture is the kind of job where layers find the features by themselves.</p>
+</div></details>
+<h3>7. A model has to spot cars in photos. Who picks the features in classic machine learning, and who picks them in deep learning?</h3>
+<details><summary>Show answer</summary><div><p>In classic machine learning a person picks them, such as wheels and windows. In deep learning the network finds them itself: the first layer finds edges and colors, the middle layers find parts, the deepest layers find the whole car.</p>
+</div></details>
+<h3>8. IBM's Deep Blue beat the world chess champion in 1997. Could it also filter your spam?</h3>
+<ul>
+<li>A) Yes, it was a powerful AI</li>
+<li>B) No, it could only play chess</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) No, it could only play chess. Every AI we have today is narrow: it does one job. The robot that can do everything exists only in films.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. Put these in order: deep learning wins a big image contest, &quot;can machines think?&quot;, ChatGPT arrives, a computer beats the world chess champion, two AI winters.</h3>
+<details><summary>Show answer</summary><div><p>&quot;Can machines think?&quot; in the 1950s, then two AI winters of big promises and weak computers, then the chess win in 1997, then the image contest in 2012, then ChatGPT in late 2022.</p>
+</div></details>
+<h3>2. Rules or learning? (a) A shop gives a 10 percent discount to everyone over 65. (b) A music app guesses which new song you will like. (c) A bank checks a card payment for a coffee in Lisbon, far from where Mia usually pays.</h3>
+<details><summary>Show answer</summary><div><p>(a) Rules: one fixed rule that never changes. (b) Learning: there are millions of plays to learn from and tastes keep changing. (c) Learning: the payment does not fit Mia's usual pattern, the thieves keep changing, and no person could type a rule for every customer.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook replays the video's spam story with a short made-up mailbox: three days of mail, with the spammers writing &quot;4U&quot;, then &quot;For U&quot;, then &quot;F0R U&quot;. You fight them with rules first, then train a real filter in scikit-learn and look inside it.</p>
+<ol>
+<li><strong>Write rules, then watch the spammers switch.</strong> Block &quot;4u&quot; and count what gets through each day.</li>
+<li><strong>Let the machine learn from reported spam.</strong> Train a filter on days 1 and 2 and judge day 3.</li>
+<li><strong>Look inside the filter.</strong> Print the strongest signs of spam, then add the hour each email was sent.</li>
+<li><strong>Many small sums at once.</strong> Add up five million numbers one at a time, then all at once.</li>
+<li><strong>Your turn.</strong> Write your own message and see how sure the filter is.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson01/lesson01_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson01_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson01_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>The video only described layers. To see them at work, TensorFlow Playground (playground.tensorflow.org) trains a tiny network in your browser. Pick the spiral data, add hidden layers one at a time, and watch the boundary bend. The notebook skips this so it runs with nothing extra.</li>
+<li>The video did not cover how the field started. In 1950 Alan Turing suggested a test: if you chat with something and cannot tell whether it is a machine or a person, call it intelligent. The name &quot;artificial intelligence&quot; comes from a summer meeting at Dartmouth College in 1956.</li>
+<li>No model is right every time. A filter gives the most likely answer, not a certain one (Task 5 prints how sure it is). Its job is to take most of the work off people, not all of it.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

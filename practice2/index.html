@@ -1,283 +1,124 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice 2 · Practice: airline customer value with K-means · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: the script from the video, the made-up member table, and four small experiments.">
-<link rel="stylesheet" href="../style.css"></head><body>
-
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Practice 2 · Practice pack</p>
-<h1>Practice: airline customer value with K-means</h1>
-<p class="lead">Airline Customer Groups: the script from the video, the made-up member table, and four small experiments.</p>
-<p class="btns"><a class="btn" href="3_Group_the_Flyers.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="practice2_practice_pack.zip" download>Download everything (.zip, 95 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. The code, the exercises and the data were all made for this lesson. <strong>The data is made up</strong>: Cloudberry Air is not a real airline, and no row is a real person (see the end of this page).</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice 2: Airline customer value with K-means · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Practice 2: Airline customer value with K-means</h1>
+<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>Scale first, choose K with the elbow and the use, and read the centers in real units, so every group gets a name and an action.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
 <ol>
-<li><strong><a href="1_customer_groups_lab.py">1_customer_groups_lab.py</a></strong> with <strong><a href="cloudberry_members.csv">cloudberry_members.csv</a></strong>: the script from the video, with a comment on every line, plus four small experiments. 20 to 30 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): eight short exercises and a bonus, with answers. Exercises A to C need no code. 20 minutes.</li>
-<li><strong><a href="3_Group_the_Flyers.html">3_Group_the_Flyers.html</a></strong>: no Python? Open it in any browser. Switch scaling on and off, choose K, look at the groups and name them. 10 minutes.</li>
-<li><strong><a href="4_how_the_data_was_made.py">4_how_the_data_was_made.py</a></strong>: the short seeded script that made up the table, if you are curious. Not needed for anything else.</li>
-</ol>
-<h2>Run the script</h2>
-<p>You need Python 3 and two free add-ons, numpy and scikit-learn. Nothing else.</p>
-<ol>
-<li><strong>Install Python</strong> from python.org (version 3.9 or newer). On Windows, tick &quot;Add python.exe to PATH&quot; in the first installer screen.</li>
-<li><strong>Open a terminal in this folder.</strong>
-<ul>
-<li>Windows: open the folder in File Explorer, click the address bar, type <code>cmd</code>, press Enter.</li>
-<li>Mac: right-click the folder in Finder, choose &quot;New Terminal at Folder&quot;.</li>
-</ul>
-</li>
-<li><strong>Install the add-ons</strong> (once):<pre><code>python -m pip install numpy scikit-learn
-</code></pre>
-On a Mac, type <code>python3</code> instead of <code>python</code>, here and in step 4.</li>
-<li><strong>Run it</strong> (it takes a few seconds):<pre><code>python 1_customer_groups_lab.py
-</code></pre>
-You should see:<pre><code>4006
-{'member_id': '100001', 'joined': '2026-07-23', 'home_region': 'North America', 'age': '50', 'last_flight': '2026-11-16', 'flights': '4', 'km': '8909', 'discount': '53'}
-[75, 81, 163, 185, 195, 220, 238, 256]
-4000
-[5.5, 8.6, 4.5, 4330.6, 29.0]
-[8.3, 3.0, 29.4, 58329.1, 9.8]
-[8.9, 0.9, 52.5, 90022.1, 6.2]
-[5.8, 3.7, 12.3, 14641.5, 35.2]
-[8.3, 4.6, 13.6, 36260.2, 12.1]
-1 20000
-2 13226
-3 7925
-4 5684
-5 4331
-6 3873
-7 3484
-8 3165
-0 1013 [5.0, 2.6, 13.6, 11111.3, 44.7]
-1 451 [8.9, 0.6, 47.3, 62490.7, 6.2]
-2 849 [0.7, 1.5, 3.6, 4628.0, 26.8]
-3 720 [8.2, 5.9, 5.3, 35889.7, 13.3]
-4 967 [9.9, 17.1, 3.0, 3919.2, 23.9]
-1.0
-1.0
-1.0
-0 2113 300.0 9478.0 771 905
-1 361 47347.0 73752.0 0 2
-2 133 74277.0 138924.0 0 0
-3 911 9488.0 25387.0 28 30
-4 482 25528.0 47291.0 0 2
-</code></pre>
-Same numbers as in the video: 4,006 members, six extreme ones set aside, the five centers without scaling (only the kilometers differ much), the spread for K = 1 to 8, the five groups, and 1.0 three times when K-means runs again. The last five lines are the extra check the video mentions: without scaling, every group is one slice of kilometers.</li>
-<li><strong>Try the experiments</strong> at the bottom of the script. Change one thing, run it again, compare. Answers are in the worksheet.</li>
-</ol>
-<p><strong>Reading a group line:</strong> <code>1 451 [8.9, 0.6, 47.3, 62490.7, 6.2]</code> means group 1 has 451 members, and its center is 8.9 years as a member, 0.6 months since the last flight, 47.3 flights, 62,490.7 km, and 6.2% off the full fare. The names (regulars, deal hunters and so on) are ours, not the computer's.</p>
-<p><strong>Rather use a notebook</strong> (Jupyter, or Google Colab in the browser)? Put <code>cloudberry_members.csv</code> next to the notebook (in Colab: the folder icon on the left, then upload), paste the code into a cell, and leave out the two housekeeping lines near the top (<code>import os</code> and <code>os.chdir(...)</code>).</p>
-<p><strong>If something goes wrong:</strong></p>
-<ul>
-<li><code>No module named 'sklearn'</code>: step 3 did not run, or ran for a different Python. Try <code>python -m pip install scikit-learn</code> again with the same word (<code>python</code> or <code>python3</code>) you use to run the script.</li>
-<li><code>No such file or directory: 'cloudberry_members.csv'</code>: keep the CSV file in the same folder as the script.</li>
-<li><code>TypeError</code> about <code>n_init</code>: your scikit-learn is very old. Update it with <code>python -m pip install -U scikit-learn</code>.</li>
-<li>Slightly different last digits on another computer are possible but rare. The video's numbers come from Python 3.12 with scikit-learn 1.9 and numpy 2.5. The group numbers (0 to 4) could come out in another order on another version; the groups themselves should not change.</li>
-</ul>
-<h2>What is in cloudberry_members.csv</h2>
-<p>One row per member of Cloudberry Air's frequent-flyer club, 4,006 rows, eight columns. The table was &quot;taken&quot; on 1 December 2026; flights, km and discount cover the two years before that day.</p>
-<table>
-<thead>
-<tr>
-<th>Column</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>member_id</td>
-<td>just a number that names the member, 100001 to 104006</td>
-</tr>
-<tr>
-<td>joined</td>
-<td>the day they joined the club</td>
-</tr>
-<tr>
-<td>home_region</td>
-<td>where they live: one of seven world regions</td>
-</tr>
-<tr>
-<td>age</td>
-<td>their age in years</td>
-</tr>
-<tr>
-<td>last_flight</td>
-<td>the day of their last flight</td>
-</tr>
-<tr>
-<td>flights</td>
-<td>flights in the last two years</td>
-</tr>
-<tr>
-<td>km</td>
-<td>kilometers flown in the last two years</td>
-</tr>
-<tr>
-<td>discount</td>
-<td>their usual discount: the average percent off the full fare (0 = always paid full fare)</td>
-</tr>
-</tbody>
-</table>
-<h2>Where the data comes from</h2>
-<p>Nowhere real. <code>4_how_the_data_was_made.py</code> drew every member at random (with a fixed seed, so it always gives the same table) from five hidden kinds of traveler, with plenty of noise, plus six extreme members who fly every few days. K-means is never told about the hidden kinds. That is the point of a made-up table: we can check afterwards how close K-means came, which you can never do with real customers. The age and home region are pure noise; they do not depend on the hidden kind.</p>
-<p>The made-up table is free to use for anything.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_customer_groups_lab.py" download>1_customer_groups_lab.py</a></td><td>Python script</td><td class="num">10 KB</td></tr><tr><td><a href="3_Group_the_Flyers.html">3_Group_the_Flyers.html</a></td><td>Interactive page: opens in your browser</td><td class="num">65 KB</td></tr><tr><td><a href="4_how_the_data_was_made.py" download>4_how_the_data_was_made.py</a></td><td>Python script</td><td class="num">5 KB</td></tr><tr><td><a href="cloudberry_members.csv" download>cloudberry_members.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">203 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Practice 2 worksheet: Airline customer value with K-means</h2>
-<p>Practice for &quot;Okay, But How?&quot;, practice lesson 2. About 20 minutes. Exercises A, B and C need no code. Cover the answers at the bottom. All airline data is made up.</p>
-<h2>A. Which columns describe behaviour? (no code)</h2>
-<p>A video-streaming service in Seoul wants to sort its subscribers into groups by <strong>how they watch</strong>. Its table has these columns:</p>
-<p><code>subscriber_id</code> · <code>country</code> · <code>date_joined</code> · <code>hours_watched_last_month</code> · <code>share_of_hours_on_kids_shows</code> · <code>date_of_last_login</code> · <code>age</code> · <code>devices_used</code> · <code>payment_card_type</code></p>
-<ol>
-<li>Which columns describe how people watch? Which would you leave out, and why?</li>
-<li>Two columns are dates, and a distance cannot use a date. Turn each one into a number.</li>
-<li>A colleague wants to keep <code>age</code>, &quot;because older people surely watch differently&quot;. What could go wrong, and what can you do instead?</li>
-</ol>
-<h2>B. Who shouts? (no code)</h2>
-<p>Two Cloudberry Air members are the same in every feature except two:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>km</th>
-<th>discount</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ana</td>
-<td>9,000</td>
-<td>53% off</td>
-</tr>
-<tr>
-<td>Ben</td>
-<td>12,000</td>
-<td>10% off</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>Without scaling, K-means adds up squared differences. Work out the km part and the discount part. How many times bigger is the km part?</li>
-<li>In the table, the typical spread (standard deviation) is about 21,958 km for kilometers and about 14.9 for the discount. Turn both differences into steps of their own typical spread. Which difference is bigger now?</li>
-<li>In one sentence: what does scaling change?</li>
-</ol>
-<h2>C. Read the results (no code)</h2>
-<p>The script prints the spread for K = 1 to 8: <code>20000, 13226, 7925, 5684, 4331, 3873, 3484, 3165</code>.</p>
-<ol>
-<li>How much does the spread drop at each step (1 to 2, 2 to 3, and so on)? Where do the drops become small?</li>
-<li>Why can the spread alone never choose K? (Think about K = 4,000.)</li>
-<li>This is what K = 4 prints (experiment 1):<pre><code>0 967 [9.9, 17.1, 3.0, 3913.5, 23.9]
-1 451 [8.9, 0.6, 47.3, 62490.7, 6.2]
-2 1842 [3.0, 2.1, 9.1, 8097.6, 36.9]
-3 740 [8.1, 5.8, 5.2, 35274.9, 13.2]
-</code></pre>
-The five numbers are years as a member, months since the last flight, flights, km and percent off. Give each group a name. Which group is hard to name, and why?</li>
-<li>Your manager asks: &quot;How accurate are these groups?&quot; Answer in two or three sentences.</li>
-</ol>
-<h2>D. Experiment 1: another K</h2>
-<p>Do experiment 1 at the bottom of the script: K = 4, then K = 6.</p>
-<ol>
-<li>With K = 4, which two of our five groups end up sharing one group?</li>
-<li>With K = 6, which group splits in two? What is the difference between the two halves? Would the airline treat them differently?</li>
-<li>With K = 6, one of the three rerun checks prints about 0.9996 instead of 1.0. Is that a problem?</li>
-</ol>
-<h2>E. Experiment 2: one start only</h2>
-<p>Do experiment 2: <code>n_init=1</code>, with <code>random_state</code> 0, 1, 2, 3 and 4, and print the spread.</p>
-<ol>
-<li>Write down the five spreads.</li>
-<li>Look at the groups of a run with the bigger spread. What went wrong?</li>
-<li>In those runs the rerun check prints about 0.63. Why?</li>
-<li>Why does the video always write <code>n_init=10</code> out, instead of trusting the default?</li>
-</ol>
-<h2>F. Experiment 3: other features</h2>
-<p>Do experiment 3: leave out the discount, keep K = 5.</p>
-<ol>
-<li>The groups look a lot like before. Which group would you no longer think of calling &quot;deal hunters&quot;, and why?</li>
-<li>About 150 of the 1,013 deal hunters move into another group. Which one, and why there?</li>
-<li>What does this experiment tell you about choosing features?</li>
-</ol>
-<h2>G. Experiment 4: keep the extreme members</h2>
-<p>Do experiment 4: put back the six members who fly more than 150 times.</p>
-<ol>
-<li>What are the five group sizes now?</li>
-<li>One group has only six members. Why does that make another group worse?</li>
-<li>Why do we set the six aside, instead of deleting them from the airline's records?</li>
-</ol>
-<h2>H. In your browser</h2>
-<p>Open <code>3_Group_the_Flyers.html</code> and finish the six missions. Which mission surprised you most?</p>
-<h2>Bonus: the hidden kinds (code)</h2>
-<p>The table is made up, so we can do something impossible with real customers: compare the groups with the hidden kinds the data was drawn from. Run <code>4_how_the_data_was_made.py</code> once (it writes <code>remade_members_kinds.txt</code>), then add these lines at the very end of the lab script, after step 6:</p>
-<pre><code>from collections import Counter
-kinds = [k for k in open(&quot;remade_members_kinds.txt&quot;).read().split() if k != &quot;extreme&quot;]
-for g in range(5):
-    print(g, Counter(k for k, label in zip(kinds, groups) if label == g).most_common(2))
-</code></pre>
-<ol>
-<li>For each group, which hidden kind is most common, and how many of the group's members is that?</li>
-<li>Add up the most common kind of each group. Out of 4,000, how many members landed with &quot;their&quot; kind?</li>
-<li>Why can you never run this check on a real airline's customers?</li>
+<li>Pick the columns that describe how members fly. Leave out the member number (just a label) and who they are (home region, age); you can look at those afterwards. Turn dates into numbers counted back from the day the table was taken: years as a member, months since the last flight.</li>
+<li>Clean first: drop rows with missing values, and set aside the few extreme members who fly every few days. They are not a group to plan offers for.</li>
+<li>Scale first. Without scaling, kilometers run into the tens of thousands and decide everything. <code>StandardScaler</code> turns every feature into steps above or below its own average, so each one counts.</li>
+<li>Choose K with the elbow and the use. The spread always shrinks as K grows; the bend is soft, and the marketing team can run about five campaigns, so K = 5.</li>
+<li>Read the centers in real units with <code>inverse_transform</code>, and give every group a name and an action. There is no accuracy score: check that the groups have sensible sizes, come back the same on a rerun, and lead to different actions.</li>
 </ol>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong></p>
+<h2>Words to know</h2>
+<ul>
+<li><strong>feature</strong>: a number about how a member flies, such as km.</li>
+<li><strong>scaling</strong>: measuring every feature in steps of its own typical spread.</li>
+<li><strong>spread</strong>: squared distances to the centers, added up (inertia, SSE).</li>
+<li><strong>center</strong>: the average member of a group.</li>
+<li><strong>inverse_transform</strong>: undoes the scaling, back to years, km and percent.</li>
+</ul>
+
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. Which columns do you leave out of the features?</h3>
+<ul>
+<li>A) Member number, home region and age</li>
+<li>B) Flights and km</li>
+<li>C) The two dates</li>
+</ul>
+<details><summary>Show answer</summary><div><p>A) Member number, home region and age. The member number is just a label, and region and age say who people are, not how they fly. The dates stay in, turned into numbers.</p>
+</div></details>
+<h3>2. How do you turn the day a member joined into a feature?</h3>
+<details><summary>Show answer</summary><div><p>Count the days from the day they joined to the day the table was taken, and divide by 365. That gives years as a member. A distance cannot use a date, but it can use a number.</p>
+</div></details>
+<h3>3. Without scaling, the five centers range from about 4,500 to about 90,000 km, and the discount never goes above about 70. Which feature decides the groups?</h3>
+<ul>
+<li>A) The discount, because it is a percentage</li>
+<li>B) Kilometers, because their differences are thousands of times bigger</li>
+<li>C) All five equally</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Kilometers. K-means adds up squared differences, and a gap of thousands of km drowns out a gap of a few percent. The groups become slices of km.</p>
+</div></details>
+<h3>4. Why is there no test set in this practice?</h3>
+<details><summary>Show answer</summary><div><p>Nobody gave us the right groups, so there are no answers to check a test set against. We scale and group all 4,000 members.</p>
+</div></details>
+<h3>5. The spread drops by 6,858, then 5,272, 2,111, 1,404, 448, 363 and 319 as K goes from 1 to 8. After which K do the drops become small?</h3>
+<ul>
+<li>A) After 3</li>
+<li>B) After 5</li>
+<li>C) After 8</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) After 5. Up to 5 every extra group still buys more than a thousand; after that, less than 450. Many people would stop at 3, but the bend goes on until 5, and the use decides too.</p>
+</div></details>
+<h3>6. A group's center: about 10 years in the club, last flight about 17 months ago, 3 flights. What would you call it, and what would you do?</h3>
+<details><summary>Show answer</summary><div><p>Drifting away. They have been members for a long time but stopped flying, so send them a come-back offer. The name is ours: K-means only knows a group number.</p>
+</div></details>
+<h3>7. Why does the video always write <code>n_init=10</code> out?</h3>
+<ul>
+<li>A) To make K-means run faster</li>
+<li>B) Ten starts keep the tightest result, and the default has changed between versions of scikit-learn</li>
+<li>C) Because K is 10</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Ten starts keep the tightest result, so one unlucky start does not matter, and writing it out gives the same thing on every version.</p>
+</div></details>
+<h3>8. Your manager asks: &quot;How accurate are these groups?&quot;</h3>
+<details><summary>Show answer</summary><div><p>There is no accuracy score, because nobody gave us the right groups to compare with. Instead we check that every group has hundreds of members, that a rerun finds the same groups, and that each group leads to a different action.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. The table was taken on 1 December 2026. A member joined on 1 June 2026, and last flew on 15 October 2026. Work out years as a member and months since the last flight.</h3>
+<details><summary>Show answer</summary><div><p>From 1 June to 1 December is 183 days: 183 / 365 = about 0.5 years.
+From 15 October to 1 December is 47 days: 47 / 30.4 = about 1.5 months.</p>
+</div></details>
+<h3>2. In the notebook's table, km has an average of about 18,000 and a typical spread of about 21,000. How many steps above the average is a member with 60,000 km? And one with 18,000 km?</h3>
+<details><summary>Show answer</summary><div><p>(60,000 - 18,000) / 21,000 = 42,000 / 21,000 = 2 steps above the average.
+(18,000 - 18,000) / 21,000 = 0 steps: exactly average.</p>
+</div></details>
+<h3>3. Two members differ by 3,000 km and by 40 points of discount. Compare the two squared differences without scaling. Then turn both into steps, with typical spreads of 21,000 km and 15 points.</h3>
+<details><summary>Show answer</summary><div><p>Without scaling: 3,000² = 9,000,000 and 40² = 1,600. The km part is 5,625 times bigger, so the discount is invisible.
+In steps: 3,000 / 21,000 = about 0.14 steps, and 40 / 15 = about 2.7 steps. Now the discount difference is about 19 times bigger. Scaling makes a difference count by how unusual it is, not by how big its unit happens to be.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook makes up the members of Cloudberry Air, an invented airline, with a fixed seed, so no file is needed. Then it follows the steps from the video: look, clean, build the features, scale, choose K, and read the groups.</p>
 <ol>
-<li>How they watch: <code>hours_watched_last_month</code>, <code>share_of_hours_on_kids_shows</code>, <code>date_of_last_login</code>, <code>devices_used</code>, and <code>date_joined</code> (how long a subscriber, like &quot;years as a member&quot;). Leave out <code>subscriber_id</code> (just a label), <code>country</code> and <code>age</code> (who people are, not how they watch) and <code>payment_card_type</code> (how they pay). You can still look at country and age for each group afterwards.</li>
-<li>Pick the day the table was taken. Then: months as a subscriber = days since <code>date_joined</code> ÷ 30.4, and days (or months) since the last login.</li>
-<li>The groups may split by age instead of by viewing: &quot;young&quot; and &quot;old&quot; groups that say little about what to offer. Leave age out of the features, and afterwards check each group's average age to see whether it differs.</li>
+<li><strong>Look at the members.</strong> See the table and spot the extreme members.</li>
+<li><strong>Clean the table.</strong> Drop rows with missing values and set aside the extreme members.</li>
+<li><strong>Build the features.</strong> Turn dates into years and months.</li>
+<li><strong>Scale first.</strong> See what goes wrong without scaling, then use <code>StandardScaler</code>.</li>
+<li><strong>Choose K.</strong> Find the soft bend in the spread.</li>
+<li><strong>Your turn, read the groups.</strong> Name five groups, then try four and six.</li>
 </ol>
-<p><strong>B.</strong></p>
-<ol>
-<li>km: 3,000² = 9,000,000. Discount: 43² = 1,849. The km part is about <strong>4,900 times</strong> bigger, so the distance is almost only kilometers. That Ana is a bargain hunter and Ben pays almost full fare is invisible.</li>
-<li>km: 3,000 ÷ 21,958 ≈ <strong>0.14 steps</strong>. Discount: 43 ÷ 14.9 ≈ <strong>2.9 steps</strong>. Now the discount difference is about 21 times bigger.</li>
-<li>Every feature is measured in steps of its own typical spread, so a difference counts by how unusual it is, not by how big its unit happens to be.</li>
-</ol>
-<p><strong>C.</strong></p>
-<ol>
-<li>Drops: 6,774 · 5,301 · 2,241 · 1,353 · 458 · 389 · 319. Huge up to K = 3, still clear to K = 5, small after 5. A soft bend somewhere between 3 and 5.</li>
-<li>More groups always means a smaller spread. With K = 4,000 every member is their own group and the spread is 0, so &quot;smallest spread&quot; would always pick the biggest K. Look instead for where an extra group stops buying much, and ask what the groups are for.</li>
-<li>0: drifting away (last flight 17 months ago). 1: regulars (47 flights, 6% off). 3: long-haul visitors (5 flights, 35,000 km). <strong>Group 2 is hard</strong>: 1,842 members, 3 years as a member, 9 flights, 37% off. It is an average of newcomers (under a year, few flights) and deal hunters (45% off, about 14 flights), and it describes neither well. One offer would not suit both.</li>
-<li>For example: &quot;There is no accuracy score, because nobody gave us the right groups to compare with. Instead we checked that every group has hundreds of members, that running it again finds the same groups, and that each group leads to a different action. The real test comes later: whether the offers work, for example by trying them on some members of each group and comparing with members who did not get them.&quot;</li>
-</ol>
-<p><strong>D.</strong></p>
-<ol>
-<li>Newcomers and deal hunters: one group of 1,842 (exercise C3).</li>
-<li>Drifting away splits into <strong>484</strong> members with about <strong>6.9 years</strong> as a member and <strong>485</strong> with about <strong>13.0 years</strong>. Everything else is almost the same: 17 months since the last flight, 3 flights. Maybe: a come-back offer could thank the thirteen-year members for their loyalty. Or maybe nobody would treat them differently, and five groups are enough.</li>
-<li>No. 0.9996 means a handful of members who sit between two groups switch sides; the groups are the same.</li>
-</ol>
-<p><strong>E.</strong></p>
-<ol>
-<li>random_state 0: <strong>5226</strong> · 1: <strong>4331</strong> · 2: <strong>4331</strong> · 3: <strong>4331</strong> · 4: <strong>5226</strong>.</li>
-<li>The start was unlucky and K-means got stuck: newcomers and deal hunters merged into one group of 1,842, and drifting away was cut into two halves (about 6.9 and 13.0 years as a member). It is a worse grouping, and its bigger spread shows it.</li>
-<li>The rerun check still uses ten starts, which find the good five groups. The stuck grouping and the good one only partly put the same members together, so the score is far below 1.</li>
-<li>With ten starts, K-means keeps the tightest result, so one unlucky start does not matter. And the default changed: older scikit-learn versions used 10 starts, newer ones use <code>&quot;auto&quot;</code>, which means a single start with the usual starting method. Written out, you get the same thing on every version.</li>
-</ol>
-<p><strong>F.</strong></p>
-<ol>
-<li>The group of about 1,000 that flies about 14 times on short trips is still there (it keeps 862 of the 1,013 deal hunters), but its center has no discount number any more. Nothing tells you these people love a bargain, so you would call them something like &quot;medium flyers&quot;, and the seat-sale alert idea would never come up.</li>
-<li>Into the newcomers group, which grows to 985. Without the discount, a deal hunter with few flights looks like a newcomer: both fly a little, short distances, and joined not too long ago.</li>
-<li>K-means can only find differences in the columns you give it. The features decide the story; another choice of features tells another story.</li>
-</ol>
-<p><strong>G.</strong></p>
-<ol>
-<li>961, 1,821, 760, <strong>6</strong> and 458.</li>
-<li>The six get a group of their own (209.5 flights, 487,150 km on average). With K = 5, that leaves only four groups for the other 4,000 members, so newcomers and deal hunters merge again (1,821). The six also stretch the typical spread of flights and kilometers, which squeezes everyone else closer together.</li>
-<li>They are customers too (crew, a weekly commuter, or a data error). Someone should check their rows and perhaps simply call them. They are just not a group to plan offers for.</li>
-</ol>
-<p><strong>H.</strong> It depends on you. A common surprise: with scaling off, the groups are nothing but slices of kilometers.</p>
-<p><strong>Bonus.</strong></p>
-<ol>
-<li>Group 0: 984 of 1,013 are the &quot;bargain&quot; kind. Group 1: all 451 are &quot;frequent&quot;. Group 2: 772 of 849 are &quot;new&quot;. Group 3: 687 of 720 are &quot;far_home&quot;. Group 4: 960 of 967 are &quot;lapsing&quot;.</li>
-<li>984 + 451 + 772 + 687 + 960 = <strong>3,854</strong> of 4,000, about 96%. The rest sit near a border: for example, 52 bargain hunters who joined recently landed with the newcomers.</li>
-<li>Real customers are not drawn from hidden kinds that someone wrote down. There are no true groups to compare with, which is exactly why clustering has no accuracy score.</li>
-</ol>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/practice2/practice2_practice.ipynb">Open in Google Colab</a><a class="btn" href="practice2_practice.ipynb" download>Download the notebook</a><a class="btn" href="practice2_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>Because the members are made up, you can check something that is impossible with real customers. After Task 6, run <code>print(pd.crosstab(hidden_kind[clean.index], groups))</code>: it compares the groups with the hidden kinds the table was drawn from. About 97 in every 100 members land with their own kind.</li>
+<li>Airline studies often use other features too, such as the fare paid per kilometer and how regular the gaps between flights are. Our table has no fare or gap columns. Try another feature set instead: in Task 3, leave out <code>discount</code> and run Tasks 4 to 6 again. The features decide the story. The video did not cover this.</li>
+<li>K-means can also shrink the colors in a photo: treat every pixel as a dot with three features (red, green, blue), group them, and repaint each pixel with its center. <code>load_sample_image(&quot;china.jpg&quot;)</code> in <code>sklearn.datasets</code> gives you a photo to try. The video did not cover this.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

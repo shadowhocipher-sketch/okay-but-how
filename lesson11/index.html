@@ -1,144 +1,115 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 11 · Random forests · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: draw the piles yourself, grow a small forest, and watch the vote beat a single tree.">
-<link rel="stylesheet" href="../style.css"></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 11 practice: Random forests · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 11 practice: Random forests</h1>
+<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>A random forest grows many trees, each from its own random draw of the examples, with a few random features at each question, and lets them vote.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
+<ol>
+<li>One tree is not enough. Grown to the end, it memorises the plants it learned from and does much worse on new ones. It is also jumpy: a small change near the top, and a different tree grows.</li>
+<li>Grow many trees, and let them vote. For thrive or die the majority wins; for a number, such as how tall a plant will grow, the forest takes the average of the trees' answers. A vote helps when the trees differ, so they make different mistakes, and when each one beats a coin flip.</li>
+<li>The trees differ because of two kinds of chance. Each tree learns from its own random draw of the examples, with putting back, so about a third are left out of each pile. And each question may choose only from a few random features: about the square root of the number of features is a common start.</li>
+<li>A forest can rank the features: each feature earns credit every time its question makes the piles less mixed. The ranking tells you which features were useful for predicting here. It does not prove that a feature causes anything.</li>
+<li>There are three settings: how many trees, how deep each tree may grow, and how many features each question may choose from. Try them on validation data and keep the test set locked until the end. The cost: no single readable tree, and more work, although the trees can grow at the same time. Still no scaling needed.</li>
+</ol>
 
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 11 · Practice pack</p>
-<h1>Random forests</h1>
-<p class="lead">Grow a Forest: draw the piles yourself, grow a small forest, and watch the vote beat a single tree.</p>
-<p class="btns"><a class="btn" href="1_Grow_a_Forest.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson11_practice_pack.zip" download>Download everything (.zip, 24 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
-<ol>
-<li><strong><a href="1_Grow_a_Forest.html">1_Grow_a_Forest.html</a></strong>: open it in any browser. Draw a pile by hand, putting each plant back, then grow forests on Mia's plant club, watch the vote beat a single tree, see which features the forest ranks first, and unlock the test set once. 15 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_forest_lab.py">3_forest_lab.py</a></strong> with <strong><a href="club.csv">club.csv</a></strong>: optional. A random forest from scratch in about 110 lines of Python, with five experiments. No packages needed.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Grow_a_Forest.html">1_Grow_a_Forest.html</a></td><td>Interactive page: opens in your browser</td><td class="num">49 KB</td></tr><tr><td><a href="3_forest_lab.py" download>3_forest_lab.py</a></td><td>Python script</td><td class="num">6 KB</td></tr><tr><td><a href="club.csv" download>club.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">18 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 11 worksheet: random forests</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 11. About 15 minutes. Cover the answers at the bottom. Every example here is made up.</p>
-<h2>A. Draw a pile, putting each card back</h2>
-<p>A teacher has eight quiz cards, numbered 1 to 8. To make a practice set, she draws a card, writes its number down, puts it back, and draws again, eight times. She gets:</p>
-<pre><code>3  7  3  1  8  3  5  7
-</code></pre>
-<ol>
-<li>Which cards came up more than once?</li>
-<li>Which cards were left out?</li>
-<li>How many cards are in the practice set? Why not fewer?</li>
-<li>She makes a second practice set the same way. Will it leave out the same cards?</li>
-</ol>
-<h2>B. Three crowds</h2>
-<p>A city wants to guess tomorrow's rain: yes or no. It can ask one of three crowds of fifty forecasters, and go with the majority.</p>
-<table>
-<thead>
-<tr>
-<th>Crowd</th>
-<th>Who is in it</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Fifty people who all copy the same weather app</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Fifty forecasters who each look at different clues, and who are each right more often than not</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Fifty people who flip a coin</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>Which crowd's vote is likely to beat one good forecaster?</li>
-<li>What goes wrong with each of the other two crowds?</li>
-</ol>
-<h2>C. How many features per question?</h2>
-<p>A common starting point for a forest that sorts things into categories: let each question choose from about the square root of the number of features. How many is that for:</p>
-<ol>
-<li>9 features</li>
-<li>25 features</li>
-<li>100 features</li>
-<li>6 features</li>
-</ol>
-<h2>D. Read the ranking</h2>
-<p>An ice-cream stand grew a forest to guess which days it sells out. The forest ranks the features like this:</p>
-<pre><code>temperature        ################  45%
-day of the week    ########          22%
-umbrellas sold     ######            17%
-school holiday     ####              11%
-colour of the sign #                  5%
-</code></pre>
-<ol>
-<li>The stand's sign is repainted every month. Is its colour likely to matter? What does the ranking say?</li>
-<li>Umbrellas sold ranks third. Should the stand sell umbrellas to sell out more often? What could be going on instead?</li>
-</ol>
-<h2>E. Choose the settings</h2>
-<p>Lena tries forests on her validation data. Right answers out of 200:</p>
-<table>
-<thead>
-<tr>
-<th>Trees</th>
-<th>Depth</th>
-<th>Right</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>10</td>
-<td>to the end</td>
-<td>158</td>
-</tr>
-<tr>
-<td>100</td>
-<td>to the end</td>
-<td>164</td>
-</tr>
-<tr>
-<td>500</td>
-<td>to the end</td>
-<td>165</td>
-</tr>
-<tr>
-<td>100</td>
-<td>3 questions</td>
-<td>151</td>
-</tr>
-<tr>
-<td>100</td>
-<td>6 questions</td>
-<td>167</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>Which settings should she keep?</li>
-<li>Going from 100 to 500 trees gained one right answer. Is it worth it?</li>
-<li>When does she look at her test data, and how often?</li>
-</ol>
-<h2>F. Spot the problem</h2>
-<p>Omar grows &quot;a forest&quot; of fifty trees to guess which emails are spam. Every tree learns from all the emails, in the same order, and every question may choose from every feature. His forest does exactly as well as one tree. Why? What two changes would fix it?</p>
+<h2>Words to know</h2>
+<ul>
+<li><strong>random forest</strong>: many different trees that vote, or average for a number.</li>
+<li><strong>draw with putting back</strong> (bootstrap): pick one, write it down, put it back, pick again.</li>
+<li><strong>left out</strong> (out of bag): the examples that never came up in one tree's draw.</li>
+<li><strong>max_features</strong>: how many features each question may choose from.</li>
+<li><strong>ranking</strong> (feature importance): each feature's share of the credit, adding up to one.</li>
+</ul>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> 1. Card 3 (three times) and card 7 (twice). 2. Cards 2, 4 and 6. 3. Eight, the same size as the deck: each tree in a forest learns from a pile as big as the original, but with some cards twice and some not at all. 4. Almost surely not. Each draw is random, so each set leaves out a different handful, about a third of the cards each time.</p>
-<p><strong>B.</strong> 1. Crowd 2. 2. Crowd 1 makes the same mistakes together: fifty copies of one opinion are one opinion. Crowd 3 is no better than a coin flip, and a vote of coin flips is still a coin flip. A vote helps when the members differ, so their mistakes differ, and when each one beats a coin flip.</p>
-<p><strong>C.</strong> 1. 3. 2. 5. 3. 10. 4. About 2 (the square root of 6 is about 2.4). It is a starting point: try a few values on the validation data.</p>
-<p><strong>D.</strong> 1. Probably not, and the ranking agrees: it is last. 2. No. The ranking shows what helped to predict, not what causes a sell-out. People buy umbrellas on rainy days, and rain probably keeps ice-cream buyers away, so umbrellas sold works as a clue about the weather. Selling more umbrellas would not change the weather.</p>
-<p><strong>E.</strong> 1. 100 trees, 6 questions deep: the most right on validation. 2. Rarely. More trees rarely hurt, but past a few hundred the score barely moves and every tree costs time. 3. Once, at the very end, after the settings are chosen.</p>
-<p><strong>F.</strong> All fifty trees come out the same, so the vote is one tree's answer, fifty times. Fix: give each tree its own random draw of the emails (same size, putting each back), and let each question choose from only a few random features.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. What are the two kinds of chance that make a forest's trees different from each other?</h3>
+<details><summary>Show answer</summary><div><p>Each tree learns from its own random draw of the examples, with putting back, and each question may choose only from a few random features. Without both, the trees come out alike.</p>
+</div></details>
+<h3>2. Three crowds of 100 trees vote. Whose vote beats one tree?</h3>
+<ul>
+<li>A) 100 copies of the same good tree</li>
+<li>B) 100 different trees, each right more often than a coin flip</li>
+<li>C) 100 trees that just guess</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) 100 different trees, each right more often than a coin flip. Copies make the same mistakes, so their vote is one tree's answer a hundred times. Guessers just guess. Different trees that each beat a coin flip make different mistakes, and the mistakes tend to cancel out.</p>
+</div></details>
+<h3>3. Your data has 16 features. As a starting point, how many should each question choose from?</h3>
+<ul>
+<li>A) 4</li>
+<li>B) 8</li>
+<li>C) All 16</li>
+</ul>
+<details><summary>Show answer</summary><div><p>A) 4. The common start for categories is about the square root of the number of features, and four times four is sixteen. Offering all 16 at every question would make the trees look alike.</p>
+</div></details>
+<h3>4. A forest guesses how tall a plant will grow. Its trees say 1.2 m, 1.0 m and 1.7 m. What does the forest answer?</h3>
+<details><summary>Show answer</summary><div><p>1.3 m, the average of the three answers. For a number the trees do not vote; the forest takes the average.</p>
+</div></details>
+<h3>5. Leo grows a forest of 200 trees to guess which films his friends will enjoy. Every tree learns from all the films, and every question may choose from every feature. Why is it no better than one tree?</h3>
+<details><summary>Show answer</summary><div><p>Same films, same choices, same questions: the 200 trees come out almost the same. The vote is one tree's answer, 200 times. Leo needs the random draw and the random handful of features.</p>
+</div></details>
+<h3>6. Sunlight tops the forest's ranking. Does that prove that more sun makes plants thrive?</h3>
+<ul>
+<li>A) Yes, the ranking measures what causes a plant to thrive</li>
+<li>B) No, it only shows which features were useful for predicting</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) No, it only shows which features were useful for predicting. If the owners of sunny plants also used more fertiliser, sunlight would get the credit for both.</p>
+</div></details>
+<h3>7. You go from 100 trees to 500. What usually happens?</h3>
+<ul>
+<li>A) The score jumps up a lot</li>
+<li>B) The score barely moves, and the forest takes longer to grow</li>
+<li>C) The score drops, because the forest memorises</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) The score barely moves, and the forest takes longer to grow. More trees give a steadier vote and rarely hurt, but past a few hundred you mostly pay in time. In the notebook, 100 trees get 79 new plants right and 500 get 78.</p>
+</div></details>
+<h3>8. Who chooses the number of trees, the depth and the features per question, and how?</h3>
+<details><summary>Show answer</summary><div><p>You do, the way you chose K in lesson four: try a few settings on the validation data and keep the best. The test set stays locked until the very end.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. You draw a pile for one tree from ten numbered plants, putting each one back: 3, 7, 3, 1, 8, 3, 5, 7, 10, 1. Which plants came up more than once, and which were left out?</h3>
+<details><summary>Show answer</summary><div><p>Plant 3 came up three times, and plants 1 and 7 twice each. Plants 2, 4, 6 and 9 never came up. That is four of ten left out, close to the &quot;about a third&quot; you expect.</p>
+</div></details>
+<h3>2. Five trees vote on a new plant: thrives, dies, thrives, thrives, dies. What does the forest say? Then four trees guess its height: 20 cm, 26 cm, 23 cm and 31 cm. What height does the forest answer?</h3>
+<details><summary>Show answer</summary><div><p>Thrives, three votes to two. For the height it takes the average: 20 + 26 + 23 + 31 = 100, and 100 / 4 = 25 cm.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook makes up a plant club like Mia's: 500 plants with the same six features, split into 300 to learn from, 100 for validation and 100 for the test. It grows the forest with scikit-learn, the library most people use for this, and repeats the lesson in code.</p>
+<ol>
+<li><strong>One tree against a forest.</strong> One deep tree and a forest of 100 trees, scored on new plants.</li>
+<li><strong>Draw with putting back.</strong> The video's pile of ten, the share left out, and the out-of-bag score.</li>
+<li><strong>A few features at each question.</strong> Two features per question against all six, and which feature each tree asks first.</li>
+<li><strong>Read the ranking, then keep the useful features.</strong> Keep the features above a threshold, grow the forest again, and unlock the test plants once.</li>
+<li><strong>Your turn, a forest for a number.</strong> Describe a plant and watch the forest average its trees' answers.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson11/lesson11_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson11_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson11_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>One tree can also predict a number: it answers with the average of the plants in its leaf. A leaf that holds plants of 1, 7, 6 and 5 cm answers 4.75 cm. The video did not show this.</li>
+<li>For a forest that predicts a number, scikit-learn's <code>score</code> is not a share of right answers. It is R squared: 1 means perfect, 0 means no better than always guessing the average. The video did not cover it.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

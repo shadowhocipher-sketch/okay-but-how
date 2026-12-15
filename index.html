@@ -1,33 +1,42 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice packs · Okay, But How?</title><meta name="description" content="Free practice packs for every lesson of Okay, But How?, the show where Sam and Mia learn AI one idea at a time.">
-<link rel="stylesheet" href="style.css"></head><body>
-
-<header class="hero"><img src="rooftop.png" alt="Sam and Mia on a rooftop at dusk, in pixel art" width="640" height="360">
-<div class="herotext"><p class="brand big">OKAY, BUT <b>HOW?</b></p><p class="slogan">Everyone needs a friend who gets AI. Now you've got two.</p></div></header>
-<main>
-<h1>Practice packs</h1>
-<p class="lead">One free pack for every lesson. Each has an interactive page that opens in your browser, a short worksheet with answers, and an optional Python script. For the lessons, no math and no code are needed; the three practice sessions use Python, and every line is explained.</p>
-<p class="kicker">Stage 1 · Machine learning</p>
-<div class="cards">
-<a class="card" href="lesson01/index.html"><span class="no">Lesson 1</span><span class="t">What AI really is</span><span class="p"><b>Beat the Spammer.</b> Write rules against a spammer, then train a filter, and see who wins.</span></a>
-<a class="card" href="lesson02/index.html"><span class="no">Lesson 2</span><span class="t">How a machine learns: the machine learning workflow</span><span class="p"><b>Price the Houses.</b> Clean the data, train a model, and only then unlock the test.</span></a>
-<a class="card" href="lesson03/index.html"><span class="no">Lesson 3</span><span class="t">The map of machine learning algorithms</span><span class="p"><b>Sort the Problems.</b> Sort everyday problems onto the algorithm map, and race the five-second test.</span></a>
-<a class="card" href="lesson04/index.html"><span class="no">Lesson 4</span><span class="t">KNN: just ask the neighbors</span><span class="p"><b>Ask the Neighbors.</b> Drop a new movie on the map, turn the K dial, and watch the vote change.</span></a>
-<a class="card" href="lesson05/index.html"><span class="no">Lesson 5</span><span class="t">Measuring distance &amp; feature scaling</span><span class="p"><b>Who Is Nearest.</b> Switch scaling on and off, and watch who Anna&#x27;s nearest neighbors are.</span></a>
-<a class="card" href="lesson06/index.html"><span class="no">Lesson 6</span><span class="t">Linear regression: the model and the cost</span><span class="p"><b>Draw the Best Line.</b> Drag a line through a cloud of dots and watch its cost go down.</span></a>
-<a class="card" href="lesson07/index.html"><span class="no">Lesson 7</span><span class="t">Training it: least squares &amp; gradient descent</span><span class="p"><b>Walk Down the Hill.</b> Walk down a hill yourself, choosing the size of each step, and watch it overshoot or crawl.</span></a>
-<a class="card" href="practice1/index.html"><span class="no">Practice 1</span><span class="t">Practice: predicting bike-sharing demand</span><span class="p"><b>Bike Sharing Lab.</b> The script from the video with a comment on every line, and three small experiments.</span></a>
-<a class="card" href="lesson08/index.html"><span class="no">Lesson 8</span><span class="t">Decision trees: asking good questions</span><span class="p"><b>Grow the Tree.</b> Grow the tree yourself: pick each question, watch the piles, and see where it starts memorising.</span></a>
-<a class="card" href="lesson09/index.html"><span class="no">Lesson 9</span><span class="t">Entropy, Gini &amp; pruning</span><span class="p"><b>Prune the Tree.</b> Grow a tree for twenty made-up cakes: score its piles, pick its questions, then prune it and test it on new cakes.</span></a>
-<a class="card" href="lesson10/index.html"><span class="no">Lesson 10</span><span class="t">K-means clustering</span><span class="p"><b>Place the Stations.</b> Drop the centers yourself, press assign and move, and watch the stations find their crowds.</span></a>
-<a class="card" href="practice2/index.html"><span class="no">Practice 2</span><span class="t">Practice: airline customer value with K-means</span><span class="p"><b>Airline Customer Groups.</b> The script from the video, the made-up member table, and four small experiments.</span></a>
-<a class="card" href="lesson11/index.html"><span class="no">Lesson 11</span><span class="t">Random forests</span><span class="p"><b>Grow a Forest.</b> Draw the piles yourself, grow a small forest, and watch the vote beat a single tree.</span></a>
-<a class="card" href="practice3/index.html"><span class="no">Practice 3</span><span class="t">Practice: predicting player rankings with a random forest</span><span class="p"><b>Player Ranking Lab.</b> The made-up matches, the script with a comment on every line, and four small experiments.</span></a>
-<a class="card" href="lesson12/index.html"><span class="no">Lesson 12</span><span class="t">Bagging &amp; boosting</span><span class="p"><b>Build the Team.</b> Build both teams yourself: draw the bags, then run the boosting rounds and watch the plants grow.</span></a>
-<a class="card" href="lesson13/index.html"><span class="no">Lesson 13</span><span class="t">Boosting, step by step</span><span class="p"><b>Run the Rounds.</b> Run the rounds yourself: choose each question, watch the slices grow and shrink, and add up the vote.</span></a>
-</div>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<h1>Okay, But How? &middot; Practice</h1>
+<p class="meta">Stage 1: machine learning. One page for every lesson.</p>
+<p>Watch a lesson, then open its page. Each one has the key points, a quick check with answers, and a short notebook that runs in your browser with nothing to install. Plan on 20 to 30 minutes a lesson.</p>
+<table><tr><th></th><th>Practice</th><th>Time</th></tr>
+<tr><td>Lesson 1</td><td><a href="lesson01/index.html">What AI really is</a></td><td>25 minutes</td></tr>
+<tr><td>Lesson 2</td><td><a href="lesson02/index.html">Price the houses</a></td><td>25 minutes</td></tr>
+<tr><td>Lesson 3</td><td><a href="lesson03/index.html">The map of machine learning</a></td><td>30 minutes</td></tr>
+<tr><td>Lesson 4</td><td><a href="lesson04/index.html">KNN, just ask the neighbors</a></td><td>25 minutes</td></tr>
+<tr><td>Lesson 5</td><td><a href="lesson05/index.html">Who is nearest? Distance and feature scaling</a></td><td>25 minutes</td></tr>
+<tr><td>Lesson 6</td><td><a href="lesson06/index.html">Linear regression, the model and the cost</a></td><td>30 minutes</td></tr>
+<tr><td>Lesson 7</td><td><a href="lesson07/index.html">Training it, least squares and gradient descent</a></td><td>30 minutes</td></tr>
+<tr><td>Practice 1</td><td><a href="practice1/index.html">Predicting bike-sharing demand</a></td><td>30 minutes</td></tr>
+<tr><td>Lesson 8</td><td><a href="lesson08/index.html">Decision trees</a></td><td>25 minutes</td></tr>
+<tr><td>Lesson 9</td><td><a href="lesson09/index.html">Entropy, Gini and pruning</a></td><td>30 minutes</td></tr>
+<tr><td>Lesson 10</td><td><a href="lesson10/index.html">K-means clustering</a></td><td>25 minutes</td></tr>
+<tr><td>Practice 2</td><td><a href="practice2/index.html">Airline customer value with K-means</a></td><td>30 minutes</td></tr>
+<tr><td>Lesson 11</td><td><a href="lesson11/index.html">Random forests</a></td><td>30 minutes</td></tr>
+<tr><td>Practice 3</td><td><a href="practice3/index.html">Predicting player rankings with a random forest</a></td><td>35 minutes</td></tr>
+<tr><td>Lesson 12</td><td><a href="lesson12/index.html">Bagging and boosting</a></td><td>30 minutes</td></tr>
+<tr><td>Lesson 13</td><td><a href="lesson13/index.html">Boosting, step by step</a></td><td>30 minutes</td></tr>
+</table>
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Free for your own learning.</div>
+</body></html>

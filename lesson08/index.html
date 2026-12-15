@@ -1,143 +1,126 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 8 · Decision trees: asking good questions · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: grow the tree yourself: pick each question, watch the piles, and see where it starts memorising.">
-<link rel="stylesheet" href="../style.css"></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 8 practice: Decision trees · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 8 practice: Decision trees</h1>
+<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>A decision tree predicts with a chain of yes-or-no questions, and it learns them by always asking the question that leaves the least mixed piles.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
+<ol>
+<li>A tree predicts by starting at the root, following the answers down a branch, and stopping at a leaf. The leaf answers with the majority of the plants in it.</li>
+<li>The computer grows the tree itself. It tries every question and keeps the one that leaves the two piles least mixed: for Mia's plants the sunny window, not watering, and never the pot colour. Then it does the same inside each pile.</li>
+<li>It stops asking when a pile is pure, when it runs out of questions, or when we tell it to stop.</li>
+<li>You can read a tree, it needs no scaling because each question looks at one feature, and number features work too: &quot;more than six hours of sun?&quot; A tree can even predict a number, with the average of each leaf.</li>
+<li>The catch: let it keep asking and it memorises. Asking about the pot gets all sixteen plants right, but only because it remembers a cactus and a fern one by one. That is overfitting.</li>
+</ol>
 
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 8 · Practice pack</p>
-<h1>Decision trees: asking good questions</h1>
-<p class="lead">Grow the Tree: grow the tree yourself: pick each question, watch the piles, and see where it starts memorising.</p>
-<p class="btns"><a class="btn" href="1_Grow_the_Tree.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson08_practice_pack.zip" download>Download everything (.zip, 18 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
-<ol>
-<li><strong><a href="1_Grow_the_Tree.html">1_Grow_the_Tree.html</a></strong>: open it in any browser. Grow a tree from Mia's sixteen plants one question at a time, test it on eight new plants, see where it starts memorising, and find the best cut for hours of sun. 15 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_tree_lab.py">3_tree_lab.py</a></strong> with <strong><a href="plants.csv">plants.csv</a></strong> and <strong><a href="new_plants.csv">new_plants.csv</a></strong>: optional. The same idea in about 80 lines of Python, with three experiments. No packages needed.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Grow_the_Tree.html">1_Grow_the_Tree.html</a></td><td>Interactive page: opens in your browser</td><td class="num">44 KB</td></tr><tr><td><a href="3_tree_lab.py" download>3_tree_lab.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="new_plants.csv" download>new_plants.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr><tr><td><a href="plants.csv" download>plants.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 8 worksheet: decision trees</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 8. About 15 minutes. Cover the answers at the bottom. Every example here is made up.</p>
-<h2>A. Follow the tree</h2>
-<p>This is the tree from the video, grown from Mia's sixteen plants:</p>
-<pre><code>Sunny window?
-  yes: Watered every week?
-         yes: leaf with 6 thrived, 0 died
-         no:  leaf with 1 thrived, 1 died
-  no:  Watered every week?
-         yes: leaf with 1 thrived, 3 died
-         no:  leaf with 0 thrived, 4 died
-</code></pre>
-<p>What does the tree say about each plant? Write down the path, then the answer.</p>
-<ol>
-<li>A fig on a sunny windowsill, watered every week, in a blue pot.</li>
-<li>A cactus in a dark corner that nobody waters.</li>
-<li>A sunny plant in a red pot that is never watered. What is odd about this leaf?</li>
-</ol>
-<h2>B. Which question goes first?</h2>
-<p>A town wants to guess when the school bus will be late. Here are twelve mornings: six late and six on time. Three questions could split them:</p>
-<table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Answer &quot;yes&quot;</th>
-<th>Answer &quot;no&quot;</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Is it raining?</td>
-<td>6 mornings: 5 late, 1 on time</td>
-<td>6 mornings: 1 late, 5 on time</td>
-</tr>
-<tr>
-<td>Roadworks on the route?</td>
-<td>4 mornings: 3 late, 1 on time</td>
-<td>8 mornings: 3 late, 5 on time</td>
-</tr>
-<tr>
-<td>Is the driver wearing a hat?</td>
-<td>6 mornings: 3 late, 3 on time</td>
-<td>6 mornings: 3 late, 3 on time</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>For each question, count the odd mornings out in both piles, and add them up.</li>
-<li>Which question goes at the top of the tree?</li>
-<li>Which question is this town's &quot;pot colour&quot;?</li>
-</ol>
-<h2>C. Turn a number into a question</h2>
-<p>Eight pizza deliveries, with how many minutes each one took, and whether it arrived warm:</p>
-<table>
-<thead>
-<tr>
-<th>Minutes</th>
-<th>8</th>
-<th>12</th>
-<th>15</th>
-<th>18</th>
-<th>21</th>
-<th>25</th>
-<th>30</th>
-<th>34</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Warm?</td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
-<td>no</td>
-<td>yes</td>
-<td>no</td>
-<td>no</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-<p>The computer tries these questions: &quot;More than 10 minutes?&quot;, &quot;More than 16 minutes?&quot;, &quot;More than 20 minutes?&quot;, &quot;More than 28 minutes?&quot;</p>
-<ol>
-<li>For each one, count the odd deliveries out in both piles.</li>
-<li>Which cut does it keep?</li>
-</ol>
-<h2>D. Spot the memorising</h2>
-<p>A tree learned which films Leo enjoys, from twenty films he has rated:</p>
-<pre><code>Is it a comedy?
-  yes: leaf: 9 of 10 enjoyed            -&gt; enjoys
-  no:  Longer than two hours?
-         yes: leaf: 0 of 6 enjoyed      -&gt; doesn't enjoy
-         no:  Is the poster green?
-                yes: leaf: 1 of 1 enjoyed   -&gt; enjoys
-                no:  leaf: 0 of 3 enjoyed   -&gt; doesn't enjoy
-</code></pre>
-<ol>
-<li>Which question looks like memorising, and why?</li>
-<li>A new short drama with a green poster comes out. What does this tree say? Would you trust it?</li>
-</ol>
-<h2>E. No scaling</h2>
-<p>One feature is &quot;hours of sun a day&quot; (0 to 12). Another is &quot;millilitres of water a week&quot; (0 to 2,000). In lesson 5, K nearest neighbors needed both rescaled. Why doesn't a decision tree care?</p>
-<h2>F. When the answer is a number</h2>
-<p>A tree predicts how tall a plant will grow. One leaf holds four plants that grew 30, 34, 38 and 42 centimetres. What does that leaf answer for a new plant that lands there?</p>
+<h2>Words to know</h2>
+<ul>
+<li><strong>root</strong>: the first question, drawn at the top of the tree.</li>
+<li><strong>branch</strong>: one answer to a question, leading down to the next one.</li>
+<li><strong>leaf</strong>: where the questions stop; it answers with its majority.</li>
+<li><strong>pure pile</strong>: a pile where every plant had the same result.</li>
+<li><strong>cut point</strong>: the number in a question like &quot;more than six hours?&quot;.</li>
+<li><strong>overfitting</strong>: learning the examples by heart instead of the rule.</li>
+</ul>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> 1. Sunny window? yes. Watered every week? yes. That leaf is 6 thrived, 0 died, so it says <em>thrives</em>. 2. Sunny window? no. Watered every week? no. That leaf is all died, so it says <em>dies</em>. (A real cactus might be fine, but the tree only knows Mia's sixteen plants.) 3. Sunny window? yes. Watered every week? no. That leaf holds one plant that thrived and one that died: a tie. The tree can't decide from the leaf alone. In the practice page, the pile one step up decides (seven of eight sunny plants thrived), so it says <em>thrives</em>. That leaf is also where the trouble starts in the video.</p>
-<p><strong>B.</strong> 1. Raining: 1 + 1 = 2. Roadworks: 1 + 3 = 4. Driver's hat: 3 + 3 = 6. 2. &quot;Is it raining?&quot;: it leaves the least mixed piles. 3. The driver's hat. Both piles are half and half, so it tells you nothing.</p>
-<p><strong>C.</strong> 1. More than 10: 0 + 3 = 3. More than 16: 0 + 1 = 1. More than 20: 1 + 1 = 2. More than 28: 2 + 0 = 2. 2. &quot;More than 16 minutes?&quot; The one odd delivery out is the warm one at 21 minutes.</p>
-<p><strong>D.</strong> 1. &quot;Is the poster green?&quot; It makes a leaf for a single film. Poster colour is very unlikely to be a real reason Leo enjoys a film; the tree is remembering one film, not learning a rule. That's memorising, or overfitting (lesson 2). 2. Not a comedy, not longer than two hours, green poster: <em>enjoys</em>. Don't trust it: that answer rests on one film. Without the poster question, that pile is 1 of 4 enjoyed, and the tree would say <em>doesn't enjoy</em>.</p>
-<p><strong>E.</strong> Each question looks at one feature on its own, like &quot;more than six hours of sun?&quot; or &quot;more than 500 millilitres?&quot;. The tree never measures distance or adds features together, so a feature with big numbers can't drown out the others.</p>
-<p><strong>F.</strong> The average: (30 + 34 + 38 + 42) ÷ 4 = 36 centimetres.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. Where does a tree start, and how does a leaf answer?</h3>
+<ul>
+<li>A) It starts at the leaves and works up to the root</li>
+<li>B) It starts at the root; a leaf answers with the majority of its plants</li>
+<li>C) It starts at the root; a leaf answers with the first plant that landed there</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) It starts at the root; a leaf answers with the majority of its plants. The root is the first question, drawn at the top. A leaf holding six plants that thrived and none that died says &quot;thrives&quot;.</p>
+</div></details>
+<h3>2. Mia's hallway plant gets no sun, but she waters it every week. What does the two-question tree say?</h3>
+<ul>
+<li>A) It thrives, because it is watered</li>
+<li>B) It dies</li>
+<li>C) It is a tie</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) It dies. Start at the root: sunny window? No. Then: watered every week? Yes. That leaf holds one plant that thrived and three that died, so the majority says it dies. Answer A skips the root.</p>
+</div></details>
+<h3>3. Sunny window splits the plants 7 thrived to 1, and 1 to 7. Watering splits them 7 to 3, and 1 to 5. Pot colour splits them 4 to 4, and 4 to 4. Which question becomes the root?</h3>
+<ul>
+<li>A) Sunny window</li>
+<li>B) Watering</li>
+<li>C) Pot colour</li>
+</ul>
+<details><summary>Show answer</summary><div><p>A) Sunny window. It leaves only one odd plant out in each pile. Watering leaves four odd plants out in total, and pot colour leaves both piles half and half, which tells you nothing.</p>
+</div></details>
+<h3>4. When does a tree stop asking questions?</h3>
+<details><summary>Show answer</summary><div><p>When a pile is pure (all thrived or all died), when it runs out of questions, or when we tell it to stop, for example after two questions.</p>
+</div></details>
+<h3>5. Why does a tree need no scaling, when KNN does?</h3>
+<ul>
+<li>A) Because trees only work with yes-or-no features</li>
+<li>B) Because each question looks at one feature on its own, and a tree never measures distance</li>
+<li>C) Because the computer scales the features secretly</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Each question looks at one feature on its own, and a tree never measures distance. So hours of sun and litres of water can sit side by side, just as they are. Answer A is wrong: number features work too.</p>
+</div></details>
+<h3>6. A tree asks &quot;more than six hours of sun?&quot;. Who picked the six, and how?</h3>
+<details><summary>Show answer</summary><div><p>The computer. It tries the possible cut points, for example more than two, four or six hours, and keeps the one that leaves the least mixed piles.</p>
+</div></details>
+<h3>7. A tree predicts how tall a plant will grow, in centimeters. What does a leaf answer?</h3>
+<ul>
+<li>A) The majority of its plants</li>
+<li>B) The average height of its plants</li>
+<li>C) The tallest plant in it</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) The average height of its plants. A majority vote works for labels like thrived or died. For a number, the leaf takes the average.</p>
+</div></details>
+<h3>8. After asking about the pot, the tree gets all sixteen plants right. Is it a better tree?</h3>
+<details><summary>Show answer</summary><div><p>No. Its rules say a red pot saves a plant on one branch and a blue pot on another. That is not a rule about plants: it remembers the cactus and the fern one by one. It is memorising, overfitting, and it will be wrong on new plants.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. A café wants to guess which customers order cake. Weekend: 9 of 10 customers ordered cake. Weekdays: 2 of 10 did. Paying by card: 6 of 10 ordered. Paying cash: 5 of 10 did. Count the odd customers out for each question. Which question goes at the top?</h3>
+<details><summary>Show answer</summary><div><p>Weekend question: the weekend pile has 1 odd customer out (the one who did not order), the weekday pile has 2 (the two who did). That is 3 in total. Card question: the card pile has 4 odd customers out, the cash pile 5. That is 9 in total. The weekend question leaves fewer odd ones out, so it goes at the top. Card or cash is the café's pot colour.</p>
+</div></details>
+<h3>2. Five plants got 2, 3, 5, 8 and 9 hours of sun. The first three died, the last two thrived. Which cut points does the computer try, and which one wins?</h3>
+<details><summary>Show answer</summary><div><p>The values are already in order. The cuts sit halfway between neighbours: 2.5, 4, 6.5 and 8.5. At &quot;more than 6.5 hours&quot; the left pile holds the three that died and the right pile the two that thrived. No odd plant out, so 6.5 wins.</p>
+</div></details>
+<h3>3. A tree predicts plant height. One leaf holds four plants that grew 10, 12, 14 and 16 cm. What does it predict for a new plant that lands there?</h3>
+<details><summary>Show answer</summary><div><p>The average: 10 + 12 + 14 + 16 = 52, and 52 / 4 = 13 cm.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook puts Mia's sixteen plants into scikit-learn and lets the library grow the tree from the video. Then it tries a number feature, and a classic real dataset: 150 iris flowers.</p>
+<ol>
+<li><strong>Mia's sixteen plants.</strong> Count the piles each question makes.</li>
+<li><strong>Grow the tree and ask it.</strong> Grow two questions deep, then ask about the basil and the hallway plant.</li>
+<li><strong>Let it keep asking.</strong> Watch the full tree memorise, then stop it with a rule.</li>
+<li><strong>A number feature.</strong> Find the cut point for hours of sun.</li>
+<li><strong>Your turn, a real dataset.</strong> Grow a tree on iris flowers and choose its depth.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson08/lesson08_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson08_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson08_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>scikit-learn does not count odd ones out. It scores how mixed a pile is with Gini, or with entropy if you set <code>criterion=&quot;entropy&quot;</code>. That is the next lesson.</li>
+<li>The video said a tree can predict a number. The notebook does not practise it, but you can: <code>DecisionTreeRegressor(max_depth=1)</code> from <code>sklearn.tree</code> works like the classifier, and each leaf predicts the average of its examples.</li>
+<li>The same examples can grow different trees. Remove one plant from the table in Task 1 and grow the tree again: small changes in the data can change the questions. The video did not cover this.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

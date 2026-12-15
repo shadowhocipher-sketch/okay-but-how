@@ -1,144 +1,115 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 4 · KNN: just ask the neighbors · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: drop a new movie on the map, turn the K dial, and watch the vote change.">
-<link rel="stylesheet" href="../style.css"></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 4 practice: KNN, just ask the neighbors · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 4 practice: KNN, just ask the neighbors</h1>
+<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>To label something new, find the K most similar examples you know, and go with the majority.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
+<ol>
+<li>KNN predicts in five steps: measure the distance from the new example to every example you know, sort them closest first, keep the top K, count the labels, and the most votes wins.</li>
+<li>K is how many neighbors get a vote. The same movie can get a different answer with a different K: for Rush Hour, one neighbor says action and five say comedy.</li>
+<li>Too few neighbors and one odd example decides everything (overfitting). Too many and the biggest group always wins (underfitting).</li>
+<li>You choose K before training. Try a few values, score each one on examples set aside for the tryout, and keep the test set locked until the very end.</li>
+<li>Training does almost nothing: KNN just stores the examples, which is why it is called a lazy learner. All the work happens when a new example arrives, so it suits smaller data with a few good features.</li>
+</ol>
 
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 4 · Practice pack</p>
-<h1>KNN: just ask the neighbors</h1>
-<p class="lead">Ask the Neighbors: drop a new movie on the map, turn the K dial, and watch the vote change.</p>
-<p class="btns"><a class="btn" href="1_Ask_the_Neighbors.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson04_practice_pack.zip" download>Download everything (.zip, 16 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
-<ol>
-<li><strong><a href="1_Ask_the_Neighbors.html">1_Ask_the_Neighbors.html</a></strong>: open it in any browser. Drop a new movie on the map from the video, turn the K dial, watch the vote change, and run a tryout to choose K. 10 to 15 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_neighbors_lab.py">3_neighbors_lab.py</a></strong> and <strong><a href="movies.csv">movies.csv</a></strong>: optional. The same idea in about 70 lines of Python, with three experiments. No packages needed.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Ask_the_Neighbors.html">1_Ask_the_Neighbors.html</a></td><td>Interactive page: opens in your browser</td><td class="num">37 KB</td></tr><tr><td><a href="3_neighbors_lab.py" download>3_neighbors_lab.py</a></td><td>Python script</td><td class="num">3 KB</td></tr><tr><td><a href="movies.csv" download>movies.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 4 worksheet: K nearest neighbors</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 4. About 15 minutes. Cover the answers at the bottom.</p>
-<h2>A. Read the vote</h2>
-<p>A new movie, <em>Space Hamster</em>, lands on a movie map. Here are its seven closest movies, closest first (all made up):</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Movie</th>
-<th>Genre</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Moon Patrol</td>
-<td>action</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Silly Sundays</td>
-<td>comedy</td>
-</tr>
-<tr>
-<td>3</td>
-<td>The Prank Club</td>
-<td>comedy</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Red Signal</td>
-<td>action</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Steel Rain</td>
-<td>action</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Autumn Letters</td>
-<td>romance</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Pie in the Sky</td>
-<td>comedy</td>
-</tr>
-</tbody>
-</table>
-<p>What does the vote say with K = 1? With K = 3? With K = 5? With K = 7? (For a tie, use the tie-breaker from the video: the closest movie decides.)</p>
-<h2>B. Can it tie?</h2>
-<p>For each case, can the vote end in a tie? If yes, give an example split.</p>
-<ol>
-<li>Spam or not spam, K = 5.</li>
-<li>Three genres, K = 3.</li>
-<li>Yes or no, K = 4.</li>
-<li>Four kinds of fruit, K = 5.</li>
-</ol>
-<h2>C. Pick K</h2>
-<p>A team tries several values of K on examples they set aside for the tryout:</p>
-<table>
-<thead>
-<tr>
-<th>K</th>
-<th>1</th>
-<th>3</th>
-<th>5</th>
-<th>9</th>
-<th>25</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Share right</td>
-<td>62%</td>
-<td>74%</td>
-<td>78%</td>
-<td>71%</td>
-<td>52%</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>Which K do they pick?</li>
-<li>Why does K = 1 do worse?</li>
-<li>Why does K = 25 do worse?</li>
-<li>A teammate wants to also check every K on the test set &quot;to be sure&quot;. What do you say?</li>
-</ol>
-<h2>D. True or false?</h2>
-<ol>
-<li>During training, K nearest neighbors works out a formula.</li>
-<li>To make a prediction, it needs all the examples it stored.</li>
-<li>Adding one new labelled movie means training everything again.</li>
-<li>With ten times more stored movies, each guess takes longer.</li>
-<li>You can explain a single guess by pointing at the neighbors.</li>
-</ol>
-<h2>E. Numbers, not genres</h2>
-<p>A flat in Lisbon is for sale. Its three most similar flats sold for €300,000, €330,000 and €360,000.</p>
-<ol>
-<li>With K = 3, what price does K nearest neighbors predict?</li>
-<li>Is this classification or regression?</li>
-</ol>
-<h2>F. A crowded map</h2>
-<p>A shop's map of past customers has 95 &quot;stayed&quot; and only 5 &quot;left&quot;. With K = 15, what tends to happen to every new customer, and why is that a problem?</p>
+<h2>Words to know</h2>
+<ul>
+<li><strong>K</strong>: how many neighbors get a vote.</li>
+<li><strong>neighbor</strong>: a known example that sits close to the new one.</li>
+<li><strong>label</strong>: the answer attached to an example, here the genre.</li>
+<li><strong>feature</strong>: a number that describes an example, here funny scenes and fights.</li>
+<li><strong>tie-breaker</strong>: the rule that decides when the vote is even.</li>
+</ul>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> K = 1: action (Moon Patrol). K = 3: comedy (two comedies, one action). K = 5: action (three action, two comedies). K = 7: a tie, three action against three comedies (and one romance). The closest of the tied movies is Moon Patrol, so action.</p>
-<p><strong>B.</strong> 1. No. With two answers and an odd K, one side always has more. 2. Yes: one, one, one. 3. Yes: two against two. 4. Yes: two, two, one. An odd K only rules out ties when there are exactly two possible answers.</p>
-<p><strong>C.</strong> 1. K = 5, the best share right. 2. One neighbor decides everything, so a single odd or mislabelled example leads it astray (overfitting). 3. So many neighbors vote that the biggest group wins almost everywhere, and the details are lost (underfitting). 4. No: choose K with the set-aside examples. The test set stays locked until the very end and is used once. If you choose using the test set, its score no longer tells you how the model does on new data.</p>
-<p><strong>D.</strong> 1. False: it just stores the examples. 2. True. 3. False: you just add it to the map. 4. True: it measures the distance to every stored movie. 5. True: &quot;it's a comedy because these five similar movies are comedies&quot;.</p>
-<p><strong>E.</strong> 1. The average: €330,000. 2. Regression: the label is a number, so the neighbors' numbers are averaged instead of voting.</p>
-<p><strong>F.</strong> With so many &quot;stayed&quot; customers, they fill almost every neighborhood, so nearly everyone is predicted to stay, including the few who will leave. Those are often exactly the customers you wanted to find.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. In K nearest neighbors, what is K?</h3>
+<ul>
+<li>A) The number of features, such as funny scenes and fights</li>
+<li>B) The number of neighbors that get a vote</li>
+<li>C) The number of genres</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) The number of neighbors that get a vote. The features describe each movie and the genres are the possible answers; K only says how many of the closest movies you ask.</p>
+</div></details>
+<h3>2. Put the five steps in order: count the labels, sort closest first, the most votes wins, measure the distance to every known example, keep the top K.</h3>
+<details><summary>Show answer</summary><div><p>Measure the distance to every known example, sort closest first, keep the top K, count the labels, the most votes wins.</p>
+</div></details>
+<h3>3. With one neighbor Rush Hour is an action movie. With five neighbors it is a comedy. How can the same movie get two answers?</h3>
+<details><summary>Show answer</summary><div><p>The single closest movie is Bad Boys, an action movie. Widen the circle to five and it holds three comedies and two action movies, so comedy wins three to two. Nothing about the movie changed, only how many neighbors were asked.</p>
+</div></details>
+<h3>4. The map has five comedies, four action movies and three romances. What happens if all twelve vote?</h3>
+<ul>
+<li>A) Every new movie is called a comedy</li>
+<li>B) The answer gets more accurate, because more opinions are better</li>
+<li>C) The vote always ties</li>
+</ul>
+<details><summary>Show answer</summary><div><p>A) Every new movie is called a comedy. The biggest group wins wherever the new movie sits, even right next to John Wick. That is underfitting: the model is too simple to notice anything.</p>
+</div></details>
+<h3>5. Who chooses K, and how?</h3>
+<details><summary>Show answer</summary><div><p>You do, before training. Try a few values, score each one on examples set aside just for the tryout, and keep the best. The test set stays locked until the very end.</p>
+</div></details>
+<h3>6. A music app guesses &quot;like&quot; or &quot;not like&quot; from the songs most similar to a new one. Should it ask four neighbors or five?</h3>
+<ul>
+<li>A) Four</li>
+<li>B) Five</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Five. With two possible answers, four neighbors can split two against two. An odd number cannot tie. With three or more possible answers even an odd K can tie, so keep a tie-breaker ready.</p>
+</div></details>
+<h3>7. What does KNN do when you train it?</h3>
+<ul>
+<li>A) It works out the best line through the examples</li>
+<li>B) It stores the examples and does nothing else</li>
+<li>C) It removes the odd examples</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) It stores the examples and does nothing else. That is why it is called a lazy learner. The work comes later: for every new example it measures the distance to everything it stored, which gets slow with millions of examples.</p>
+</div></details>
+<h3>8. The label is a number, such as how much money a movie made. What do the neighbors do instead of voting?</h3>
+<details><summary>Show answer</summary><div><p>You take the average of the neighbors' numbers. That is regression, from lesson three.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. These are the six movies closest to Rush Hour, closest first: Bad Boys (action), Ghostbusters (comedy), Paddington (comedy), Home Alone (comedy), Speed (action), Die Hard (action). What does the vote say for K = 1, K = 3, K = 5 and K = 6?</h3>
+<details><summary>Show answer</summary><div><p>K = 1: action (Bad Boys alone). K = 3: comedy, two to one. K = 5: comedy, three to two. K = 6: three comedies against three action movies, a tie, so you need a tie-breaker. A common one is to let the single nearest neighbor decide, which gives action.</p>
+</div></details>
+<h3>2. A new song has these five nearest rated songs, closest first: like, not like, not like, like, like. What does the app answer with K = 3, and with K = 5?</h3>
+<details><summary>Show answer</summary><div><p>K = 3: like, not like, not like, so &quot;not like&quot; wins two to one. K = 5: three likes against two, so &quot;like&quot;. Same song, different K, different answer.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook puts the twelve movies from the video into scikit-learn, the library most people use for this, and repeats the lesson with real code. Then it runs the same few lines on a classic real dataset: 150 iris flowers.</p>
+<ol>
+<li><strong>The movie map.</strong> Ask one neighbor about Rush Hour, then five.</li>
+<li><strong>Ask everybody.</strong> Let all twelve movies vote on a pure action movie.</li>
+<li><strong>Choose K with a tryout.</strong> Score every K on twenty movies set aside.</li>
+<li><strong>Real data: iris flowers.</strong> Train, predict, and score on a locked test set.</li>
+<li><strong>Your turn.</strong> Put your own movie on the map.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson04/lesson04_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson04_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson04_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>Mia asked whether a closer neighbor should count for more. In scikit-learn that is one setting, <code>weights=&quot;distance&quot;</code>. The notebook's last task lets you try it.</li>
+<li>&quot;Nearest&quot; depends on how you measure. One feature counted in big numbers can drown out the others. That is the next lesson: distance and feature scaling.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

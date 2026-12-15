@@ -1,83 +1,118 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 3 · The map of machine learning algorithms · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: sort everyday problems onto the algorithm map, and race the five-second test.">
-<link rel="stylesheet" href="../style.css"></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 3 practice: The map of machine learning · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 3 practice: The map of machine learning</h1>
+<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>Before you pick an algorithm, look at the answers: are there any, and is each one a category or a number?</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
+<ol>
+<li>Machine learning has four families. Supervised: every example comes with its answer. Unsupervised: no answers, it finds the structure itself. Semi-supervised: a few answers and lots without. Reinforcement: no answers, just rewards.</li>
+<li>The five-second test: if the answer is a category from a fixed list, it is classification. If it is a number, it is regression. If there are no answers and you just want the groups, it is clustering.</li>
+<li>Classification sorts things into groups we already know, learned from examples with answers. Clustering discovers groups nobody defined, and there is no single right grouping: useful is what counts.</li>
+<li>Each job has its usual tools: K nearest neighbors for classification, linear regression for numbers, decision trees and teams of trees for both, K-means for clustering. And a trap: logistic regression is used for classification, despite its name.</li>
+<li>To choose between a few tools, compare them on validation data held back from the training data. The test set stays locked and is used once, on the model you picked. Validation data to choose, the test set to check.</li>
+</ol>
 
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 3 · Practice pack</p>
-<h1>The map of machine learning algorithms</h1>
-<p class="lead">Sort the Problems: sort everyday problems onto the algorithm map, and race the five-second test.</p>
-<p class="btns"><a class="btn" href="1_Sort_the_Problems.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson03_practice_pack.zip" download>Download everything (.zip, 17 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
-<ol>
-<li><strong><a href="1_Sort_the_Problems.html">1_Sort_the_Problems.html</a></strong>: open it in any browser. You put twelve everyday problems on the algorithm map with the two questions from the lesson, then race the five-second test. 10 to 15 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_map_lab.py">3_map_lab.py</a></strong> and <strong><a href="listeners.csv">listeners.csv</a></strong>: optional. One table of made-up listeners, three questions: classification, regression and clustering in plain Python, with three experiments.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Sort_the_Problems.html">1_Sort_the_Problems.html</a></td><td>Interactive page: opens in your browser</td><td class="num">37 KB</td></tr><tr><td><a href="3_map_lab.py" download>3_map_lab.py</a></td><td>Python script</td><td class="num">5 KB</td></tr><tr><td><a href="listeners.csv" download>listeners.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">2 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 3 worksheet: The map of machine learning algorithms</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 3. About 15 minutes. Cover the answers at the bottom. Every situation here is made up.</p>
-<p>The two questions from the lesson: <strong>Do the examples come with answers?</strong> And if they do, <strong>is each answer a category or a number?</strong></p>
-<h2>A. Answers or not?</h2>
-<p>For each situation, pick the family: <strong>supervised</strong>, <strong>unsupervised</strong>, <strong>semi-supervised</strong> or <strong>reinforcement</strong>.</p>
-<ol>
-<li>A music service has ten million songs. Its staff have tagged five thousand of them with a genre.</li>
-<li>A drone learns to fly through a course of gates. It gets points for every gate it passes and loses points when it crashes.</li>
-<li>A supermarket has a year of receipts and wants to find groups of shoppers who buy in similar ways. Nobody has defined any groups.</li>
-<li>A bike-sharing company has two years of daily records, each with the number of bikes rented that day. It wants to predict tomorrow's rentals.</li>
-<li>A language school has the essays of eight hundred past students. A teacher has marked each one with a level, from beginner to advanced.</li>
-<li>A news site wants to sort this morning's three thousand articles into piles by topic. No topics are given.</li>
-</ol>
-<h2>B. Category or number?</h2>
-<p>Each of these is a supervised problem. Is the answer a <strong>category</strong> (classification) or a <strong>number</strong> (regression)?</p>
-<ol>
-<li>Tomorrow's highest temperature in Cairo.</li>
-<li>Whether the plant in a photo is healthy or sick.</li>
-<li>The price a used car will sell for.</li>
-<li>Which of five delivery vans a parcel should go on.</li>
-<li>How many people will come to a concert.</li>
-<li>The style of a song: pop, rock, jazz or classical.</li>
-</ol>
-<h2>C. One table, three questions</h2>
-<p>A café's loyalty app knows, for each customer: visits per month, average spend, favourite drink, and whether they used last month's coupon.</p>
-<p>Write three questions about this same table:</p>
-<ol>
-<li>one that needs <strong>classification</strong>,</li>
-<li>one that needs <strong>regression</strong>,</li>
-<li>one that needs <strong>clustering</strong>.</li>
-</ol>
-<h2>D. The sneaky ones</h2>
-<p>Answer in a sentence or two.</p>
-<ol>
-<li>Is <strong>logistic regression</strong> used for classification or regression?</li>
-<li>A bank checks each new payment against past payments marked fraud or not fraud. Another team looks for small, strange bunches of payments that nobody has labeled. Which team does classification, and which does clustering?</li>
-<li>An app predicts how many stars, from one to five, you will give a film. Is the answer a category or a number?</li>
-<li>&quot;My problem is about groups, so it must be clustering.&quot; When is that wrong?</li>
-</ol>
-<h2>E. Choosing fairly</h2>
-<p>Mia trains three models that predict how many minutes a delivery will take. She checks all three on her test set, keeps the one with the smallest miss, and tells her boss: &quot;On new orders it will miss by about four minutes.&quot;</p>
-<p>What went wrong? What should she have done instead?</p>
-<h2>F. Your turn</h2>
-<p>Pick an app you use every week. Find one thing it could predict about you. Ask the two questions. Where does your problem sit on the algorithm map?</p>
+<h2>Words to know</h2>
+<ul>
+<li><strong>algorithm</strong>: the recipe the computer follows to turn data into a model. The model is the dish.</li>
+<li><strong>supervised learning</strong>: learning from examples that come with answers, like studying with an answer key.</li>
+<li><strong>classification</strong>: predicting a category, such as &quot;will cancel&quot; or &quot;won't cancel&quot;.</li>
+<li><strong>regression</strong>: predicting a number, such as hours of listening next week.</li>
+<li><strong>clustering</strong>: putting similar examples into groups when there are no answers.</li>
+<li><strong>validation data</strong>: examples held back from training, used only to choose between models.</li>
+</ul>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> 1. Semi-supervised: a few answers (the tagged songs), lots without. 2. Reinforcement: no answers for each move, just points as rewards. 3. Unsupervised: no answers at all, so think clustering. 4. Supervised: every past day comes with its answer. 5. Supervised: every essay comes with its level. 6. Unsupervised: no topics are given, so finding the piles is clustering.</p>
-<p><strong>B.</strong> 1. Number: regression. 2. Category: classification. 3. Number: regression. 4. Category: classification (one van from a list of five). 5. Number: regression. 6. Category: classification.</p>
-<p><strong>C.</strong> Many answers work. Classification: &quot;Will this customer use next month's coupon, yes or no?&quot; or &quot;What will this customer's favourite drink be?&quot; Regression: &quot;How much will this customer spend next month?&quot; or &quot;How many visits next month?&quot; Clustering: &quot;Which customers behave alike?&quot; (for example, quick morning coffee buyers, long weekend visitors, cake lovers), with no groups given in advance.</p>
-<p><strong>D.</strong> 1. Classification, despite its name. It is used for yes-or-no questions such as &quot;will this customer cancel?&quot;. 2. The first team does classification: the groups (fraud, not fraud) are already known and labeled. The second team does clustering: it is looking for new groups nobody has defined. 3. It depends on how you treat it. Five stars can be five categories (classification), or a point on a scale where 3.6 makes sense (regression). Both are used in practice. Decide what kind of answer you want first. 4. When the groups are already known and every example is labeled with its group. Then it is classification. Clustering is for groups nobody has defined yet.</p>
-<p><strong>E.</strong> She used the test set to choose, so it is no longer a fair surprise: the winner was picked partly because it happened to do well on those particular orders, and &quot;about four minutes&quot; is likely too kind. She should hold back validation data from her training data, compare the three models on that, pick one, and only then use the test set once, at the very end, to get an honest number.</p>
-<p><strong>F.</strong> No single answer. A check: if the app has past examples with answers (what you clicked, bought, finished or rated), it is supervised; then the kind of answer decides classification or regression. If it is grouping people or things with no answers given, it is clustering.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. A music app's table says, for every past listener, whether they cancelled. Which family of learning is this?</h3>
+<ul>
+<li>A) Supervised</li>
+<li>B) Unsupervised</li>
+<li>C) Reinforcement</li>
+</ul>
+<details><summary>Show answer</summary><div><p>A) Supervised. Every example comes with its answer, and the answers do the supervising.</p>
+</div></details>
+<h3>2. The same app has millions of listeners and no answer column. Can a machine still learn something useful?</h3>
+<details><summary>Show answer</summary><div><p>Yes. It can find groups of listeners who are alike, such as a late-night jazz crowd or a workout crowd. That is unsupervised learning, and the job is clustering. It can't tell you who will cancel, but it can tell you who's alike.</p>
+</div></details>
+<h3>3. Millions of songs, and people have tagged only a few thousand with a mood. The model learns from those, tags more songs, keeps the tags it is surest about, and learns again. Which family is this?</h3>
+<details><summary>Show answer</summary><div><p>Semi-supervised learning. A few answers and lots without. It marks its own homework.</p>
+</div></details>
+<h3>4. AlphaGo got better partly by playing millions of games against itself, finding out only at the end who won. Which family is this?</h3>
+<ul>
+<li>A) Supervised</li>
+<li>B) Clustering</li>
+<li>C) Reinforcement</li>
+</ul>
+<details><summary>Show answer</summary><div><p>C) Reinforcement. There is no answer for each move, just a reward, and it may come much later.</p>
+</div></details>
+<h3>5. Use the five-second test. How many minutes late will a train be?</h3>
+<ul>
+<li>A) Classification</li>
+<li>B) Regression</li>
+<li>C) Clustering</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Regression. The answer is a number. Classification would need a fixed list of categories, and clustering needs no answer at all.</p>
+</div></details>
+<h3>6. A bank wants to spot card fraud, using past payments that are marked fraud or not. Classification or clustering?</h3>
+<details><summary>Show answer</summary><div><p>Classification. The groups are already known and every past payment has its label. It looks like finding odd groups, but the answers are there. Clustering would be for a small bunch of payments unlike anything seen before, maybe a new scam nobody has labeled yet.</p>
+</div></details>
+<h3>7. What is logistic regression used for?</h3>
+<ul>
+<li>A) Predicting numbers, like any regression</li>
+<li>B) Classification, despite its name</li>
+<li>C) Grouping examples without answers</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Classification, despite its name. It answers questions with a category, such as yes or no.</p>
+</div></details>
+<h3>8. A language app knows, for thousands of past learners, whether each one finished today's lesson or quit halfway. Which family, and which job?</h3>
+<details><summary>Show answer</summary><div><p>Supervised, and classification. Every learner comes with an answer, and the answer is a category: finished or quit.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. Use the five-second test on the music app's three questions: will you cancel next month, how many hours will you listen next week, and who has the same taste as you?</h3>
+<details><summary>Show answer</summary><div><p>Cancel or not is a category, so classification. Hours next week is a number, so regression. Same taste, with no answer column, is clustering.</p>
+</div></details>
+<h3>2. You trained three models and scored all three on the test set, then kept the best. Your friend says the test score no longer means much. Why, and what should you have done?</h3>
+<details><summary>Show answer</summary><div><p>The test set helped you choose, so it was no longer a fair surprise. You should have compared the three on validation data held back from the training data, picked one, and used the test set once, on that model only.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook asks different questions of one table, 150 iris flowers that come with scikit-learn, just as the music app asked three questions about its listeners. Then it uses small pictures of handwritten digits to try semi-supervised learning and to choose between models fairly.</p>
+<ol>
+<li><strong>Answers that are categories.</strong> Name each flower's species with K nearest neighbors.</li>
+<li><strong>Same table, a number.</strong> Predict petal width with linear regression.</li>
+<li><strong>Take the answers away.</strong> Let K-means find groups, then peek at the species.</li>
+<li><strong>A few answers, lots without.</strong> Hide 9 labels in 10 and let the model mark its own homework.</li>
+<li><strong>Your turn.</strong> Choose between models on validation data, then check the winner once on the test set.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson03/lesson03_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson03_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson03_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>The video only touched on reinforcement learning. It has four parts: the agent (the player), the environment it observes, the actions it can take, and the reward, which can be negative and often arrives late. Unlike in supervised learning, every move changes what comes next.</li>
+<li>Clustering is not the only unsupervised job. Dimensionality reduction shrinks many columns into a few that keep most of the information, which helps with plotting and with speed.</li>
+<li>Semi-supervised learning has a risk the video did not mention: if the first labels the model writes are wrong, it learns from its own mistakes and they spread. Task 4's &quot;Change it&quot; shows this when too few labels are left.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

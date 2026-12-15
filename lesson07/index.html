@@ -1,89 +1,116 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 7 · Training it: least squares &amp; gradient descent · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: walk down a hill yourself, choosing the size of each step, and watch it overshoot or crawl.">
-<link rel="stylesheet" href="../style.css"></head><body>
-
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 7 · Practice pack</p>
-<h1>Training it: least squares &amp; gradient descent</h1>
-<p class="lead">Walk Down the Hill: walk down a hill yourself, choosing the size of each step, and watch it overshoot or crawl.</p>
-<p class="btns"><a class="btn" href="1_Walk_Down_the_Hill.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson07_practice_pack.zip" download>Download everything (.zip, 17 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 7 practice: Training it, least squares and gradient descent · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 7 practice: Training it, least squares and gradient descent</h1>
+<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>A computer finds the best line by feeling which way is downhill and taking a step, again and again, with steps not too big and not too small.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
 <ol>
-<li><strong><a href="1_Walk_Down_the_Hill.html">1_Walk_Down_the_Hill.html</a></strong>: open it in any browser. You walk down a hill in thick fog to find the best line, then let the computer walk and choose the size of each step. You'll watch it overshoot, and watch it crawl. 10 to 15 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_hill_lab.py">3_hill_lab.py</a></strong> and <strong><a href="lemonade.csv">lemonade.csv</a></strong>: optional, for the curious. The same walk in Python (needs numpy and scikit-learn), with three experiments.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Walk_Down_the_Hill.html">1_Walk_Down_the_Hill.html</a></td><td>Interactive page: opens in your browser</td><td class="num">42 KB</td></tr><tr><td><a href="3_hill_lab.py" download>3_hill_lab.py</a></td><td>Python script</td><td class="num">3 KB</td></tr><tr><td><a href="lemonade.csv" download>lemonade.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 7 worksheet: How the computer finds the best line</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 7. About 15 minutes. No math needed. Cover the answers at the bottom.</p>
-<h2>A. Which way is down?</h2>
-<p>You are on a hill in thick fog, looking for the lowest point. Which way do you step?</p>
-<ol>
-<li>The ground under your feet rises to the right.</li>
-<li>The ground under your feet rises to the left.</li>
-<li>The ground under your feet is flat in every direction.</li>
-</ol>
-<h2>B. Read the cost</h2>
-<p>Each list is the cost after each step of a walk downhill. For each one, say: <strong>steps too big</strong>, <strong>about right</strong>, or <strong>steps too small</strong>.</p>
-<ol>
-<li>500, 320, 210, 150, 120, 105, 101, 100</li>
-<li>500, 497, 494, 491, 488, 485</li>
-<li>500, 650, 900, 1400, 2300</li>
-<li>500, 140, 60, 40, 36, 35, 35</li>
-</ol>
-<h2>C. Turn the dial</h2>
-<ol>
-<li>Priya's walk: after 2,000 steps the cost is still going down, a tiny bit each step. What would you change, and why?</li>
-<li>Tomás's walk: the cost doubles after every step. What would you change, and why?</li>
-<li>Mei says: &quot;The learning rate is something the computer learns during training.&quot; Is she right?</li>
-</ol>
-<h2>D. Formula or walk?</h2>
-<p>Least squares jumps straight to the best line with one formula. Gradient descent walks downhill, step by step. Which would you pick for each problem, and why?</p>
-<ol>
-<li>A café in Nairobi predicts tomorrow's coffee sales from the temperature, using two years of daily sales.</li>
-<li>A model that predicts house prices in Toronto from 60,000 different features, such as every word in the listing.</li>
-<li>A bakery in Lima predicts bread sales from 4 features, using 900 days of records.</li>
-</ol>
-<h2>E. Town, stranger or neighbours?</h2>
-<p>Match each one to how many examples it looks at before every step: <strong>all of them</strong>, <strong>one random example</strong>, or <strong>a small random batch</strong>.</p>
-<ol>
-<li>Batch gradient descent</li>
-<li>Stochastic gradient descent</li>
-<li>Mini-batch gradient descent</li>
-</ol>
-<p>Then answer:</p>
-<ol start="4">
-<li>Which one has the noisiest walk?</li>
-<li>Which one takes the longest to make each single step on ten million rows?</li>
-<li>Which one do most large AI models use today?</li>
-</ol>
-<h2>F. True or false?</h2>
-<ol>
-<li>Gradient descent always needs about a hundred steps.</li>
-<li>For a straight line, least squares and a long enough walk downhill can land on the same line.</li>
-<li>If the cost goes up after a step, the walk is going well.</li>
-<li>Shrinking the step size over time can help a one-random-day walk settle down.</li>
+<li>Training is a hunt for the slope and the intercept with the smallest cost, the average of the squared gaps.</li>
+<li>Least squares is a formula that jumps straight to the best line: for the Washington bikes, about 141 more rides for every degree. It is fine for small problems and slow with very many features: every time you double the features, its hardest part grows five to eight times.</li>
+<li>Gradient descent walks down instead. The hill is the cost, and its lowest point is the best line. Feel which way the ground slopes, take a step against the slope, and repeat until the ground is flat.</li>
+<li>The size of each step is the learning rate, and you set it before the walk. Too big overshoots, too small takes forever. Start small and watch the cost: if it ever goes up, make the step smaller.</li>
+<li>Batch, stochastic or mini-batch is how many examples each step looks at: all of them, one random example, or a small random batch, such as 32. Most large AI models are trained in small batches.</li>
 </ol>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> 1. Left: step against the slope, away from where the ground rises. 2. Right. 3. Stay where you are: flat ground means you are at the bottom (or at least on a flat spot).</p>
-<p><strong>B.</strong> 1. About right: it falls fast, then levels off. 2. Steps too small: it goes down, but only a little each time. 3. Steps too big: the cost climbs, because each step overshoots the valley. 4. About right, and quick: big drops at first, then it settles.</p>
-<p><strong>C.</strong> 1. Make the step size (the learning rate) bigger. Her walk is safe, but it crawls. 2. Make the step size smaller. A cost that keeps growing means every step jumps over the valley and lands higher. 3. No. You choose the learning rate before the walk starts. The computer only uses it.</p>
-<p><strong>D.</strong> 1. The formula: one feature and a few hundred rows, so it finishes in a blink. 2. Walk downhill: with tens of thousands of features, the formula's work grows enormous, and walking pays off. 3. The formula: a small table, so it is fast and exact.</p>
-<p><strong>E.</strong> 1. All of them (the whole town). 2. One random example (one stranger on the street). 3. A small random batch (a handful of neighbours). 4. Stochastic: one example at a time is a noisy guide. 5. Batch: every single step reads all ten million rows. 6. Mini-batch.</p>
-<p><strong>F.</strong> 1. False. A hundred steps was true for one well-chosen step size. Too small a step can need ten times as many, and too big a step may never get there. 2. True. In the lesson, both found about 141 more rentals per degree. 3. False. A cost that goes up means the step is too big. 4. True: big steps early, small steps later.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Words to know</h2>
+<ul>
+<li><strong>least squares</strong>: a formula that finds the line with the smallest squared gaps in one go.</li>
+<li><strong>gradient</strong>: the slope under your feet, which way and how steeply the cost rises.</li>
+<li><strong>gradient descent</strong>: finding the bottom by stepping downhill again and again.</li>
+<li><strong>learning rate</strong>: the size of each step; you choose it, the computer does not learn it.</li>
+<li><strong>stochastic</strong>: random; here, one random example per step.</li>
+</ul>
+
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. What does training mean for a straight line?</h3>
+<ul>
+<li>A) Drawing all the dots on a chart</li>
+<li>B) Finding the slope and intercept with the smallest cost</li>
+<li>C) Collecting more days of data</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Finding the slope and intercept with the smallest cost. The cost is the average of the squared gaps. Drawing the dots and collecting data come before training; training is the hunt for the two numbers.</p>
+</div></details>
+<h3>2. Which would you pick, the formula or the walk? (a) One feature and 731 days. (b) A model with 100,000 features.</h3>
+<details><summary>Show answer</summary><div><p>(a) The formula, least squares: with one feature it finishes in a blink and lands exactly on the best line. (b) The walk, gradient descent: with that many features the formula's work grows enormous and crawls.</p>
+</div></details>
+<h3>3. A problem goes from 10 features to 20. Roughly how much more work is the hardest part of the least squares formula?</h3>
+<ul>
+<li>A) The same</li>
+<li>B) Twice as much</li>
+<li>C) Five to eight times as much</li>
+</ul>
+<details><summary>Show answer</summary><div><p>C) Five to eight times as much. Doubling the features does not just double the work. That is why the formula, brilliant for a small table, becomes a traffic jam for a huge one.</p>
+</div></details>
+<h3>4. You stand on the cost hill in fog. The ground rises to the left. Which way do you step?</h3>
+<details><summary>Show answer</summary><div><p>To the right. The slope shows where the cost rises, so you always step the other way, against the slope, downhill.</p>
+</div></details>
+<h3>5. Here is the cost after each step of two walks. (a) 500, 497, 494, 491. (b) 500, 650, 900, 1,400. What would you change in each?</h3>
+<details><summary>Show answer</summary><div><p>(a) Make the learning rate bigger: the cost goes down, but only a tiny bit each step, so it crawls. (b) Make the learning rate smaller: the cost climbs, because each step jumps over the valley and lands higher.</p>
+</div></details>
+<h3>6. Who decides the learning rate?</h3>
+<ul>
+<li>A) The computer learns it from the data during training</li>
+<li>B) You set it before the walk starts</li>
+<li>C) It is always 0.01</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) You set it before the walk starts. The computer only uses it. A value that works on one problem can be far too big or too small on another, so you watch the cost.</p>
+</div></details>
+<h3>7. Which kind of gradient descent looks at one random example before every step?</h3>
+<ul>
+<li>A) Batch</li>
+<li>B) Stochastic</li>
+<li>C) Mini-batch</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Stochastic, which just means random. Batch looks at every example before each step, and mini-batch at a small random batch, such as 32. One example at a time is fast but a noisy guide.</p>
+</div></details>
+<h3>8. A walker that looks at one random day per step gets near the bottom quickly but never settles. What helps?</h3>
+<details><summary>Show answer</summary><div><p>Shrink the step over time: big steps early, small steps later. Then the noisy one-day walk settles down near the bottom.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. A tiny hill: the cost is position times position, and the slope under your feet is 2 times the position. The rule is: new position = old position minus learning rate times slope. You start at 100 with a learning rate of 0.4. Take two steps. Where are you, and what is the cost each time?</h3>
+<details><summary>Show answer</summary><div><p>Start: position 100, cost 10,000. Step 1: the slope is 2 × 100 = 200. 0.4 × 200 = 80, so the new position is 100 − 80 = 20, cost 400. Step 2: the slope is 2 × 20 = 40. 0.4 × 40 = 16, so the new position is 20 − 16 = 4, cost 16. The cost falls fast toward the bottom at 0.</p>
+</div></details>
+<h3>2. Same hill, same start at 100, but a learning rate of 1.1. Take two steps. What goes wrong?</h3>
+<details><summary>Show answer</summary><div><p>Step 1: the slope is 200, and 1.1 × 200 = 220, so the new position is 100 − 220 = −120. The cost is 14,400, higher than the 10,000 you started with. Step 2: the slope is 2 × (−120) = −240, and 1.1 × (−240) = −264, so the new position is −120 + 264 = 144, cost 20,736. Every step jumps over the valley and lands higher: the step is too big.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook first lets the least squares formula find the bike line, then walks downhill: a tiny hill where you can follow every number, then the real bike data with scikit-learn's gradient-descent tool. The data is the Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
+<ol>
+<li><strong>The formula.</strong> Least squares and <code>LinearRegression</code> find the same bike line.</li>
+<li><strong>A tiny hill by hand.</strong> Walk down step by step and turn the learning-rate dial.</li>
+<li><strong>Walk down the bike hill.</strong> Let <code>SGDRegressor</code> walk one day at a time, with a good, a tiny and a giant step.</li>
+<li><strong>Your turn.</strong> Find the biggest step that still reaches the bottom.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson07/lesson07_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson07_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson07_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib. Data used: <a href="bike_day.csv">bike_day.csv</a>.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>The video raced batch, one-day and mini-batch walkers. scikit-learn's <code>SGDRegressor</code> always takes one example per step, so to see the race you would write a short loop like the one in Task 2 that averages the slope over all days, one day, or 32 days before each step. The notebook leaves it out to stay short.</li>
+<li><code>SGDRegressor</code> can shrink its own steps over time: set <code>learning_rate=&quot;invscaling&quot;</code> (its default) instead of <code>&quot;constant&quot;</code> in Task 3. That is the video's trick for making a one-day walk settle.</li>
+<li>Why does the walk stop at the bottom? Each step is the learning rate times the slope, and at the bottom the slope is zero, so the steps shrink to nothing. The video did not show the rule as a formula; By hand question 1 uses it.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>

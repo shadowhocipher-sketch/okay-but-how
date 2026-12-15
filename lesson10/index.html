@@ -1,141 +1,128 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 10 · K-means clustering · Practice pack · Okay, But How?</title><meta name="description" content="Free practice pack: drop the centers yourself, press assign and move, and watch the stations find their crowds.">
-<link rel="stylesheet" href="../style.css"></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 10 practice: K-means clustering · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
+h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
+h3{font-size:1em;margin:22px 0 4px}
+a{color:#0b57d0}
+.top{font-size:.9em;color:#555;display:flex;justify-content:space-between;gap:12px}
+.meta{color:#555;margin:.2em 0 1em}
+.btn{display:inline-block;border:1px solid #0b57d0;border-radius:6px;padding:7px 14px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.main{background:#0b57d0;color:#fff}
+details{margin:6px 0 16px}
+summary{cursor:pointer;color:#0b57d0}
+details>div{background:#f4f6f9;padding:8px 14px;border-radius:6px;margin-top:6px}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:#f2f2f2;border-radius:3px}
+code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
+.how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
+.foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
+<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+<h1>Lesson 10 practice: K-means clustering</h1>
+<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p><strong>K-means finds groups by repeating two moves: every dot joins its nearest center, and every center moves to the middle of its dots.</strong></p>
+<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
+<h2>Key points</h2>
+<ol>
+<li>K-means finds groups when no answers are given. You choose K, the number of groups. This K is not the K of lesson four: there it was how many neighbors vote, here it is how many groups you ask for.</li>
+<li>Drop K centers, for example on random dots. Then repeat two moves: assign (every dot joins its nearest center) and move (every center goes to the average of its dots). When an assign changes nothing, you are done. It always settles, usually within a few rounds.</li>
+<li>The spread is every dot's squared distance to its center, added up. It always shrinks as K grows, down to zero with one group per dot, so look for the elbow where one more group stops helping much, and think about the use.</li>
+<li>The start matters. An unlucky start can get stuck in a poor grouping with a much bigger spread, so K-means is usually run from several starts, often ten, and the result with the smallest spread is kept.</li>
+<li>Watch out for groups that are not round blobs of similar size, for extreme dots that drag a center, and for features in different units: scale them first.</li>
+</ol>
 
-<header class="top noprint"><a class="home" href="../index.html">← All practice packs</a><span class="brand">OKAY, BUT <b>HOW?</b></span></header>
-<main>
-<section class="noprint">
-<p class="kicker">Lesson 10 · Practice pack</p>
-<h1>K-means clustering</h1>
-<p class="lead">Place the Stations: drop the centers yourself, press assign and move, and watch the stations find their crowds.</p>
-<p class="btns"><a class="btn" href="1_Place_the_Stations.html">Open the interactive page</a><a class="btn alt" href="#worksheet">Worksheet</a><a class="btn alt" href="lesson10_practice_pack.zip" download>Download everything (.zip, 17 KB)</a></p>
-<div class="readme"><p>From &quot;Okay, But How?&quot; with Sam &amp; Mia. Everything here was written for this lesson, and all data is invented.</p>
-<ol>
-<li><strong><a href="1_Place_the_Stations.html">1_Place_the_Stations.html</a></strong>: open it in any browser. Drop the centers on the city map from the video, press assign and move yourself, watch the stations find their crowds, then run ten starts for each K and find the elbow. 10 to 15 minutes.</li>
-<li><strong><a href="#worksheet">2_Worksheet.md</a></strong> (on this page, below): six short exercises, with answers. 15 minutes.</li>
-<li><strong><a href="3_stations_lab.py">3_stations_lab.py</a></strong> and <strong><a href="breakdowns.csv">breakdowns.csv</a></strong>: optional. The same idea in about 90 lines of Python, with four experiments. No packages needed.</li>
-</ol>
-<p>No math and no code needed for 1 and 2.</p>
-</div>
-<h2>Files</h2>
-<table class="files"><tr><th>File</th><th>What it is</th><th class="num">Size</th></tr><tr><td><a href="1_Place_the_Stations.html">1_Place_the_Stations.html</a></td><td>Interactive page: opens in your browser</td><td class="num">40 KB</td></tr><tr><td><a href="3_stations_lab.py" download>3_stations_lab.py</a></td><td>Python script</td><td class="num">4 KB</td></tr><tr><td><a href="breakdowns.csv" download>breakdowns.csv</a></td><td>Data table (opens in any spreadsheet)</td><td class="num">1 KB</td></tr></table>
-</section>
-<section id="worksheet" class="worksheet">
-<p class="noprint printbar"><button onclick="window.print()">Print the worksheet</button></p>
-<h2 class="wtitle">Lesson 10 worksheet: K-means clustering</h2>
-<p>Practice for &quot;Okay, But How?&quot;, lesson 10. About 15 minutes. No math needed. Cover the answers at the bottom.</p>
-<h2>A. Assign or move?</h2>
-<p>K-means repeats two moves. For each sentence, say whether it happens in the <strong>assign</strong> move, the <strong>move</strong> move, or whether it means K-means is <strong>done</strong>.</p>
-<ol>
-<li>Every dot looks for the closest center.</li>
-<li>A center goes to the middle of its group.</li>
-<li>A dot changes color because another center came closer.</li>
-<li>A center ends up on an empty street corner where nothing broke.</li>
-<li>An assign where not a single dot changes color.</li>
-</ol>
-<h2>B. Which K?</h2>
-<p>Same letter, different job. For each sentence, is it the K of <strong>K-means</strong> or the K of <strong>K nearest neighbors</strong> (lesson 4)?</p>
-<ol>
-<li>&quot;K = 5: the five closest songs vote on the new song's genre.&quot;</li>
-<li>&quot;K = 4: split the delivery stops into four routes.&quot;</li>
-<li>&quot;This K only works if the examples already have answers.&quot;</li>
-<li>&quot;A bigger K always makes the spread smaller.&quot;</li>
-</ol>
-<h2>C. Read the elbow</h2>
-<p>A park team uses K-means on the spots where people reported litter, to decide where to put bins. Here is the smallest spread they found for each K (made up):</p>
-<table>
-<thead>
-<tr>
-<th>K (bins)</th>
-<th>1</th>
-<th>2</th>
-<th>3</th>
-<th>4</th>
-<th>5</th>
-<th>6</th>
-<th>7</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Spread</td>
-<td>900</td>
-<td>520</td>
-<td>300</td>
-<td>240</td>
-<td>205</td>
-<td>180</td>
-<td>162</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>Where would you put the elbow?</li>
-<li>A colleague says four. Is she wrong?</li>
-<li>K = 7 has the smallest spread. Why not take it?</li>
-</ol>
-<h2>D. Ten starts</h2>
-<p>The team runs K-means with K = 4 from ten different random starts. The spreads at the end:</p>
-<table>
-<thead>
-<tr>
-<th>Run</th>
-<th>1</th>
-<th>2</th>
-<th>3</th>
-<th>4</th>
-<th>5</th>
-<th>6</th>
-<th>7</th>
-<th>8</th>
-<th>9</th>
-<th>10</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Spread</td>
-<td>212</td>
-<td>198</td>
-<td>198</td>
-<td>305</td>
-<td>198</td>
-<td>240</td>
-<td>198</td>
-<td>212</td>
-<td>198</td>
-<td>305</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li>Which result do they keep?</li>
-<li>The data was the same every time. Why did the runs end differently?</li>
-<li>Mia suggests averaging the ten results. What's the problem?</li>
-</ol>
-<h2>E. Name the catch</h2>
-<p>Each story shows one of the catches from the video. Name it.</p>
-<ol>
-<li>Delivery stops lie along one long coastal road, next to a round town center. K-means cuts the road into strange pieces.</li>
-<li>A weather team groups forty weather stations by temperature and rainfall. One station sits on a mountain top, and it pulls the center of its group far away from all the other stations in it.</li>
-<li>A zoo groups its animals by weight in grams and lifespan in years. The groups are cut almost only by weight.</li>
-<li>Two runs on the same data give different groups.</li>
-<li>A team has no idea how many groups to ask for.</li>
-</ol>
-<h2>F. Is it done?</h2>
-<p>Mia pressed assign, move, then assign again, and nothing changed. She wants to press move &quot;one more time, to be safe&quot;. What will happen, and why?</p>
+<h2>Words to know</h2>
+<ul>
+<li><strong>cluster</strong>: a group of dots that K-means puts together.</li>
+<li><strong>center</strong>: the middle of a group, the average of its dots.</li>
+<li><strong>K</strong>: how many groups you ask for.</li>
+<li><strong>spread</strong>: squared distances to the centers, added up (inertia, SSE).</li>
+<li><strong>elbow</strong>: the K where the spread stops dropping much.</li>
+</ul>
 
-<details class="answers"><summary>Show the answers</summary>
-<p><strong>A.</strong> 1 assign. 2 move. 3 assign. 4 move (the average doesn't have to be a dot). 5 done: nothing changed, so the centers can't move either.</p>
-<p><strong>B.</strong> 1 K nearest neighbors. 2 K-means. 3 K nearest neighbors (K-means needs no answers at all). 4 K-means: more groups always means a smaller spread.</p>
-<p><strong>C.</strong> 1 At three: the drops are 380, then 220, then only 60, 35, 25, 18. 2 Not really: this elbow is soft, and people can point at different spots. Then the use decides, for example how many bins the team can empty every day. 3 The spread always shrinks with more groups. With one bin per litter spot it would be zero, and tell you nothing.</p>
-<p><strong>D.</strong> 1 A run with spread 198, the smallest. 2 Each run started from different centers, and some got stuck in a poor grouping: K-means stops as soon as nothing changes, even if the grouping is poor. 3 The runs found different groups, so their centers don't belong together. You keep the single run with the smallest spread.</p>
-<p><strong>E.</strong> 1 It likes round groups of similar size. 2 One extreme dot drags a center. 3 Distance needs scaling (lesson 5): grams are huge numbers next to years. 4 The start matters: run it from several starts and keep the smallest spread. 5 You have to choose K yourself: try a few, look for the elbow, and think about the use.</p>
-<p><strong>F.</strong> Nothing moves. Every center is already at the average of its dots, and no dot changed group, so the averages are the same. That's why K-means stops there.</p>
-</details>
-</section>
-</main>
-<footer class="noprint"><p><strong>Okay, But How?</strong> Everyone needs a friend who gets AI. Now you've got two.</p>
-<p>Sam and Mia are drawn characters with computer-generated voices. The lessons, examples and practice packs are written for this show. Unless a pack says otherwise, the data in it is made up.</p>
-<p>Free for your own learning.</p></footer></body></html>
+<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
+<h3>1. What are the two moves K-means repeats?</h3>
+<ul>
+<li>A) Every dot votes, then the majority wins</li>
+<li>B) Every dot joins its nearest center, then every center moves to the average of its dots</li>
+<li>C) Every center moves to the nearest dot, then the dots move to the centers</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) Every dot joins its nearest center (assign), then every center moves to the average of its dots (move). Answer A is KNN from lesson four.</p>
+</div></details>
+<h3>2. &quot;K = 4: split the delivery stops into four routes.&quot; Is that the K of K-means or the K of lesson four's nearest neighbors?</h3>
+<details><summary>Show answer</summary><div><p>K-means. Here K is the number of groups you ask for. In lesson four, K was how many neighbors get a vote, and that needs examples with answers.</p>
+</div></details>
+<h3>3. A center moves to the average of its dots. Must it land on a dot?</h3>
+<ul>
+<li>A) Yes, a center is always one of the dots</li>
+<li>B) No, the average is just a spot on the map</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) No. The average east and average north can be an empty street corner where nothing broke at all.</p>
+</div></details>
+<h3>4. When is K-means done?</h3>
+<details><summary>Show answer</summary><div><p>When an assign changes nothing: not a single dot switches group. Then no center can move either, so nothing will ever change again.</p>
+</div></details>
+<h3>5. More stations always give a smaller spread. Why not simply take the K with the smallest spread?</h3>
+<details><summary>Show answer</summary><div><p>Because the smallest spread is always the biggest K. With thirty stations for thirty breakdowns the spread is zero, but thirty groups of one dot tell you nothing. Look for the elbow instead, and think about the use.</p>
+</div></details>
+<h3>6. The spread for one to six stations is 400, 198, 35, 24, 20 and 17. Where is the elbow?</h3>
+<ul>
+<li>A) At 2</li>
+<li>B) At 3</li>
+<li>C) At 6</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) At 3. The first two steps are huge drops. After three stations, each extra one barely helps. At 6 the spread is smallest, but that is not the point.</p>
+</div></details>
+<h3>7. A festival places four first-aid tents with K-means. One run puts two tents side by side at the main stage, and one in an empty car park between two other stages. What went wrong, and what is the fix?</h3>
+<details><summary>Show answer</summary><div><p>An unlucky start: it got stuck in a poor grouping and stopped, because nothing changed any more. The fix is to run K-means from several different starts and keep the result with the smallest spread.</p>
+</div></details>
+<h3>8. One breakdown is far out at the airport. It joins the harbor group and pulls that station away from everyone else. Which weakness is this?</h3>
+<ul>
+<li>A) K-means needs scaled features</li>
+<li>B) One extreme dot drags a center</li>
+<li>C) K-means always needs ten starts</li>
+</ul>
+<details><summary>Show answer</summary><div><p>B) One extreme dot drags a center. A center is an average, and an average is pulled by extreme values. Look for extreme dots before you cluster.</p>
+</div></details>
+<h2>By hand <span class="meta">(pencil and paper)</span></h2>
+<h3>1. Two centers: A at (0, 0) and B at (8, 6). Six dots: P1 (0, 3), P2 (4, 0), P3 (2, 3), P4 (5, 6), P5 (8, 2), P6 (8, 7). Assign every dot to its nearest center.</h3>
+<details><summary>Show answer</summary><div><p>Distance is the square root of (east gap² + north gap²).
+P1: to A 3, to B √73 = about 8.5. Joins A.
+P2: to A 4, to B √52 = about 7.2. Joins A.
+P3: to A √13 = about 3.6, to B √45 = about 6.7. Joins A.
+P4: to A √61 = about 7.8, to B 3. Joins B.
+P5: to A √68 = about 8.2, to B 4. Joins B.
+P6: to A √113 = about 10.6, to B 1. Joins B.</p>
+</div></details>
+<h3>2. Now move each center to the average of its dots.</h3>
+<details><summary>Show answer</summary><div><p>A has P1, P2 and P3. East: (0 + 4 + 2) / 3 = 2. North: (3 + 0 + 3) / 3 = 2. A moves to (2, 2).
+B has P4, P5 and P6. East: (5 + 8 + 8) / 3 = 7. North: (6 + 2 + 7) / 3 = 5. B moves to (7, 5).
+Neither new center sits on a dot.</p>
+</div></details>
+<h3>3. Assign again with the new centers. Does any dot switch? What is the spread now?</h3>
+<details><summary>Show answer</summary><div><p>The closest call is P4 (5, 6): to A √(9 + 16) = 5, to B √(4 + 1) = about 2.2, so it stays with B. Every other dot stays too, so K-means is done.
+Spread: squared distances to A at (2, 2): P1 4 + 1 = 5, P2 4 + 4 = 8, P3 0 + 1 = 1. To B at (7, 5): P4 4 + 1 = 5, P5 1 + 9 = 10, P6 1 + 4 = 5. Total: 5 + 8 + 1 + 5 + 10 + 5 = 34.</p>
+</div></details>
+<h2>Play with it <span class="meta">(no code)</span></h2>
+<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
+<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
+<p>The notebook makes up a city like the one in the video, thirty bike breakdowns around the old town, the university and the harbor, and lets scikit-learn place the repair stations. You also do one round by hand, try an unlucky start, find the elbow, and see what meters do to the map.</p>
+<ol>
+<li><strong>The city map.</strong> Place three stations with <code>KMeans</code>.</li>
+<li><strong>One round by hand.</strong> Assign and move yourself, then check with scikit-learn.</li>
+<li><strong>Lucky and unlucky starts.</strong> See a start get stuck, and fix it with ten starts.</li>
+<li><strong>How many stations?</strong> Find the elbow in the spread.</li>
+<li><strong>Your turn, kilometers and meters.</strong> Mix units, then scale.</li>
+</ol>
+
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson10/lesson10_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson10_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson10_practice.py" download>Plain Python file</a></p>
+<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
+<h2>Go further <span class="meta">(optional)</span></h2>
+<ul>
+<li>The video mentioned the silhouette score: for every dot, is it much closer to its own group than to the next one? In the notebook, add <code>from sklearn.metrics import silhouette_score</code> and print <code>silhouette_score(breakdowns, groups)</code>. Closer to 1 is better; for this city it is highest at K = 3, about 0.74.</li>
+<li>The video named DBSCAN, which groups dots by how crowded an area is and can leave a lone dot out. <code>DBSCAN(eps=1.5, min_samples=4)</code> from <code>sklearn.cluster</code> gives the airport dot the label -1, which means &quot;left out&quot;. The video did not cover how it works.</li>
+<li>The video did not cover faster versions. For millions of dots, <code>MiniBatchKMeans</code> from <code>sklearn.cluster</code> moves the centers using a small random batch of dots at a time.</li>
+</ul>
+
+<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+</body></html>
