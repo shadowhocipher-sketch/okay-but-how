@@ -17,223 +17,230 @@ from sklearn.metrics import mean_absolute_error
 
 # %% [markdown]
 # ## The matches
-# **You do not need to read this cell.** It makes up 120 matches of a battle-royale game, with a fixed seed so everyone gets the same table. Hidden skill and luck decide the finishing order, and the other numbers follow from how long each player lasted. Like real game data, it also has a few impossible rows and one missing answer, planted on purpose. Just run it.
+# **You do not need to read this cell.** It makes up 120 matches of a battle-royale game, 100 players each, with a fixed seed so everyone gets the same table. Hidden skill and luck decide the finishing order, and the other numbers follow from how long each player lasted. Like real game data, it also has some impossible rows, planted on purpose. Just run it.
 
 # %%
 rng = np.random.default_rng(3)
 tables = []
 for match in range(1, 121):
-    n = 100 if rng.random() < 0.85 else int(rng.integers(55, 96))       # most matches are full
+    n = 100
+    pace = rng.uniform(0.5, 1.6)                                         # some maps make everybody walk more
     skill = rng.normal(0, 1, n)
     place = (-(skill + rng.normal(0, 1, n))).argsort().argsort() + 1     # 1 = the winner
     finish = (n - place) / (n - 1)                                       # 0 = first out, 1 = winner
-    duration = rng.uniform(25, 35)
-    knockouts = rng.poisson(np.exp(0.6 * skill) * (0.2 + finish) * 0.7 * n / 100)
-    tables.append(pd.DataFrame({"match": match, "walked_km": (finish * rng.gamma(4, 0.8, n)).round(2),
-        "driven_km": np.where(rng.random(n) < 0.1 + 0.3 * finish, finish * rng.exponential(4, n), 0).round(2),
-        "swam_km": np.where(rng.random(n) < 0.07, rng.exponential(0.1, n), 0).round(2),
+    minutes = 1 + finish * rng.uniform(24, 34)
+    knockouts = rng.poisson(np.exp(0.6 * skill) * (0.2 + finish) * 0.7)
+    tables.append(pd.DataFrame({"match": match, "walked_km": (pace * finish * rng.gamma(12, 0.2, n)).round(2),
+        "driven_km": np.where(rng.random(n) < 0.1 + 0.3 * finish, pace * finish * rng.exponential(3, n), 0).round(2),
         "items_found": rng.poisson(3 + 6 * finish), "healing_used": rng.poisson(4 * finish ** 1.5),
-        "boosts_used": rng.poisson(3 * finish ** 1.5), "knockouts": knockouts, "headshots": rng.binomial(knockouts, 0.2),
-        "minutes_survived": (1 + finish * (duration - 1)).round(1), "finish": finish.round(4)}))
+        "knockouts": knockouts, "headshots": rng.binomial(knockouts, 0.2),
+        "minutes_survived": minutes.round(1), "finish": finish.round(4)}))
 players = pd.concat(tables, ignore_index=True)
 still = (players["walked_km"] + players["driven_km"]) == 0
 players.loc[still, ["knockouts", "headshots"]] = 0                       # out the moment they landed
-odd, many, far, missing = np.split(rng.choice(np.flatnonzero(~still), 29, replace=False), [18, 23, 28])
+late = np.flatnonzero(~still & (players["minutes_survived"] > 5))
+odd, wrong, fast = np.split(rng.choice(late, 40, replace=False), [18, 30])
 players.loc[odd, ["walked_km", "driven_km", "headshots"]] = 0            # planted: knockouts without moving
 players.loc[odd, "knockouts"] = rng.integers(2, 7, 18)
-players.loc[many, "knockouts"] = rng.integers(31, 45, 5)                 # planted: far too many knockouts
-players.loc[far, "walked_km"] = rng.uniform(12, 16, 5).round(2)          # planted: far too far
-players.loc[missing, "finish"] = np.nan                                  # planted: one missing answer
+players.loc[wrong, "headshots"] = players.loc[wrong, "knockouts"] + rng.integers(1, 4, 12)   # planted: cannot be
+players.loc[fast, "walked_km"] = (players.loc[fast, "minutes_survived"] * rng.uniform(0.9, 1.6, 10)).round(2)  # planted: too fast
 
 # %% [markdown]
 # ## Task 1: Load and look
-# First look at the table: its size, the first rows, and the columns. `finish` is the answer we want: 0 means first out, 1 means the winner, and 0.5 means you outlasted half the players. `knockouts` is how many opponents a player put out of the game. `healing_used` is how often they healed, and `boosts_used` how often they used a boost, such as an energy drink.
+# First look at the table: its size, the columns, and a summary. `finish` is the answer we want: 0 means first out, 1 means the winner, and 0.5 means you outlasted half the players. `knockouts` is how many opponents a player put out of the game, and `headshots` is how many of those knockouts were hits to the head. `healing_used` is how often they healed.
 #
-# Not every match has 100 players. `groupby("match")["match"].transform("count")` counts the rows of each player's match and writes the count on every row: a new column, `players_in_match`.
+# Then add the video's new column, `moved`: kilometres walked plus kilometres driven. The chart cuts the finishing order into ten equal slices and shows how far each slice moved on average.
 #
-# **Predict:** how many of the 120 matches will be full, with 100 players?
+# **Predict:** who moves further on average, the first players out or the last ones in? How many times further?
 
 # %%
-print("Rows and columns:", players.shape)
-print("Matches:", players["match"].nunique())
-players["players_in_match"] = players.groupby("match")["match"].transform("count")
-per_match = players.groupby("match")["players_in_match"].first()       # one number per match
-print("Full matches (100 players):", (per_match == 100).sum(), "| smallest match:", per_match.min(), "players")
+print("Rows and columns:", players.shape, "| matches:", players["match"].nunique())
 print(players.describe().round(2).T[["mean", "min", "max"]])
 
-plt.bar(per_match.index, per_match)
-plt.xlabel("match")
-plt.ylabel("players in the match")
+players["moved"] = players["walked_km"] + players["driven_km"]
+slices = (players["finish"] * 10).astype(int).clip(0, 9)         # 0 = the first tenth out, 9 = the last tenth in
+moved_by_slice = players.groupby(slices)["moved"].median()       # median: the middle player of the slice
+print(moved_by_slice.round(2).to_dict())
+
+plt.bar(moved_by_slice.index, moved_by_slice)
+plt.xticks(range(10), ["first\nout"] + [""] * 8 + ["last\nin"])
+plt.xlabel("finishing order, in ten slices")
+plt.ylabel("km moved by the middle player")
+plt.title("Who lasts longer moves further")
 plt.show()
-players.head()
 
 # %% [markdown]
-# **Change it:** just before `players.head()`, add this line and run the cell again. It counts the knockouts of the players who never moved:
-# `print(players[players["walked_km"] + players["driven_km"] == 0]["knockouts"].value_counts())`
+# **Change it:** replace `["moved"].median()` with `["healing_used"].mean()`, and run the cell again. (The label on the left of the chart will then be wrong. That is fine for a quick look.)
 #
 # <details><summary>What you should see</summary>
 #
-# The table has 11,426 rows, one per player, and 11 columns. 95 of the 120 matches are full; the smallest has 56 players. In the summary, look at the maximums: 43 knockouts and 14.88 km walked, while the averages are 0.68 knockouts and 1.61 km. Something is off there.
+# 12,000 rows, one per player, from 120 matches. In the first slice out, the middle player moved 0.1 km; in the last slice in, 2.68 km: more than twenty times as far. So `moved` is a promising clue. But look at the maximum of `walked_km`: 38.24 km, on foot, in at most 35 minutes. Something is off there.
 #
-# 138 players never moved. 120 of them have no knockouts: they were out the moment they landed. But 18 have between 2 and 6 knockouts without moving at all. In a fair game, you can't do that.
+# Healing climbs in the same way, from 0.05 times in the first slice to 3.76 in the last.
 #
 # </details>
 
 # %% [markdown]
-# ## Task 2: Clean it
-# Four cleaning rules, one at a time:
+# ## Task 2: Clean it with logic
+# The video removed rows that cannot be true: knockouts without moving at all. Here are two more checks of the same kind. Each one compares two columns that must fit together.
 #
-# 1. Drop the row whose answer, `finish`, is missing. A row without an answer cannot teach anything.
-# 2. Add `moved`: kilometres walked plus kilometres driven. Remove every row with at least one knockout and no movement at all. In real game data such rows usually mean cheating software, or a glitch. (`&` means "and", `~` means "not".)
-# 3. Look at the largest numbers before you choose a cut. Here the cell removes players with more than 30 knockouts.
-# 4. The same for walking: it removes players who walked 10 km or more.
+# 1. **Knockouts, but no movement.** The video's check.
+# 2. **More headshots than knockouts.** Every headshot here is a knockout, so there can never be more of them.
+# 3. **Walking too fast.** Kilometres walked, divided by the hours survived, is a speed. Nobody runs at 30 km an hour for a whole match.
 #
-# **Predict:** how many odd rows, knockouts without moving, will the cell find?
+# (`&` means "and", `|` means "or", `~` means "not".)
+#
+# **Predict:** which check will find the most rows?
 
 # %%
-print("Rows with no finish:", players["finish"].isnull().sum())
-clean = players.dropna(subset=["finish"]).copy()                    # a cleaned copy, so this cell can run again
+no_movement = (players["knockouts"] > 0) & (players["moved"] == 0)
+impossible_headshots = players["headshots"] > players["knockouts"]
+walking_speed = players["walked_km"] / (players["minutes_survived"] / 60)      # km per hour
+too_fast = walking_speed > 30
 
-clean["moved"] = clean["walked_km"] + clean["driven_km"]
-odd_rows = (clean["knockouts"] > 0) & (clean["moved"] == 0)         # knockouts, but no movement at all
-print("Odd rows:", odd_rows.sum())
-clean = clean[~odd_rows]
+print("Knockouts without moving:", no_movement.sum())
+print("More headshots than knockouts:", impossible_headshots.sum())
+print("Faster than 30 km an hour on foot:", too_fast.sum())
+print("The 13 highest walking speeds:", walking_speed.sort_values().tail(13).round().astype(int).tolist())
 
-print("The 8 highest knockouts:", list(clean["knockouts"].sort_values().tail(8)))
-print("The 8 longest walks, km:", list(clean["walked_km"].sort_values().tail(8)))
-too_many = clean["knockouts"] > 30
-too_far = clean["walked_km"] >= 10
-print("More than 30 knockouts:", too_many.sum(), "| walked 10 km or more:", too_far.sum())
-clean = clean[~too_many & ~too_far].copy()
-print("Rows left:", len(clean))
+clean = players[~(no_movement | impossible_headshots | too_fast)].copy()
+print("Rows before:", len(players), "| rows left:", len(clean))
 
 # %% [markdown]
-# **Change it:** set the knockout cut lower: change `clean["knockouts"] > 30` to `clean["knockouts"] > 8` and run the cell. Then set it back to 30 and run it again.
+# **Change it:** lower the speed limit from `30` to `12` and run the cell. Then set it back to 30 and run it again.
 #
 # <details><summary>What you should see</summary>
 #
-# One row has no finish, and 18 rows have knockouts without moving. The largest knockouts jump from 10 straight to 35 and above, and the longest walks from under 10 km to over 12 km, so the cuts at 30 knockouts and 10 km catch 5 rows each. 11,397 rows are left.
+# 18 rows without movement, 12 with impossible headshots and 10 that are too fast: 40 rows go, 11,960 are left. Look at the speeds: they climb slowly to 16 km an hour, then jump to 59. A limit anywhere in that gap catches the same 10 rows.
 #
-# With a cut at 8 knockouts, 7 rows go: the 5 impossible ones and 2 good players with 9 and 10 knockouts. There is no standard cut, but every cut changes your data, so look at the numbers first.
+# With a limit of 12 km an hour, 41 rows are called too fast. Most of them are ordinary players who ran a lot. That cut throws away good data, so look for the gap before you choose a limit.
 #
 # </details>
 
 # %% [markdown]
-# ## Task 3: Build features and split
-# Two new clues, built from the columns:
+# ## Task 3: Build a clue and split
+# On some maps everybody walks a lot, on others hardly at all. So two kilometres can be far in one match and nothing in the next. The finish is a place **within one match**, so a good clue should compare a player with the others in the same match.
 #
-# - `healing_and_boosts`: healing used plus boosts used, two kinds of the same help in one number.
-# - `knockouts_norm`: knockouts adjusted for the number of players. Ten knockouts in a 70-player match are harder than they look, so they are multiplied by (100 - 70) / 100 + 1 = 1.3, and count as 13.
+# `groupby("match")["moved"].rank(pct=True)` does that: in each match it sorts the players by `moved` and writes each one's position as a share. 1.0 moved the furthest of all, 0.5 is the middle. We call the new clue `moved_rank`.
 #
-# Then pick the features, the clues, and leave out anything that gives the answer away. Then split as in practice one: 80% of the players to learn from, 20% locked away, with `random_state=42`.
+# Then split as in practice one: 80% of the players to learn from, 20% locked away.
 #
-# **Predict:** two columns are not on the clues list on purpose. Which ones, and why?
+# **Predict:** `minutes_survived` is not on the clues list, on purpose. Why not?
 
 # %%
-clean["healing_and_boosts"] = clean["healing_used"] + clean["boosts_used"]
-clean["knockouts_norm"] = clean["knockouts"] * ((100 - clean["players_in_match"]) / 100 + 1)
+clean["moved_rank"] = clean.groupby("match")["moved"].rank(pct=True)
+per_match = clean.groupby("match")["moved"].mean()
+print("Average km moved, calmest match:", round(per_match.min(), 2), "| busiest match:", round(per_match.max(), 2))
 
-clues = ["walked_km", "driven_km", "swam_km", "moved", "items_found", "healing_used", "boosts_used",
-         "healing_and_boosts", "knockouts", "headshots", "knockouts_norm", "players_in_match"]
+clues = ["moved", "items_found", "healing_used", "knockouts", "moved_rank"]    # the video's four, plus ours
 X = clean[clues]
 y = clean["finish"]
 X_learn, X_test, y_learn, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-print("Clues:", len(clues), "| players to learn from:", len(X_learn), "| test players, locked away:", len(X_test))
+print("Players to learn from:", len(X_learn), "| test players, locked away:", len(X_test))
 
 # %% [markdown]
 # **Change it:** add `"minutes_survived"` to the end of the `clues` list. Run this cell and Task 4. Then take it out again and run both once more.
 #
 # <details><summary>What you should see</summary>
 #
-# `match` is just a number for the match, not something about the player. `minutes_survived` is a leak: sort one match's players by minutes survived, and you have the finishing order. Nobody knows it while the match is still running. With it, the forest's average miss in Task 4 drops from about 0.09 to about 0.04. Too good to be true: look for the leak.
+# The average player moves about 0.7 km in the calmest match and about 2.8 km in the busiest, so the same distance means very different things. 9,568 players to learn from, 2,392 locked away.
 #
-# `moved` also grows the longer you are in, but it is not the order: two players out in the same minute can have moved very different distances. A leak contains the answer. A good clue only hints at it.
+# `minutes_survived` is a leak: sort one match's players by it, and you have the finishing order. With it, the forest's average miss in Task 4 drops from about 0.09 to about 0.04. Too good to be true: look for the leak.
 #
 # </details>
 
 # %% [markdown]
 # ## Task 4: Train and score
-# `RandomForestRegressor` is the forest for numbers: each tree learns from its own random draw of the players, each question picks from a few random clues, and the forest takes the average of its trees' answers. The settings are a common starting point: 40 trees, at least 3 players in every leaf, and the square root of the number of clues at each question.
+# `RandomForestRegressor` is the forest for numbers: it takes the average of its trees' answers. The settings are the video's: 100 trees, and at each question a choice from two random clues (`max_features="sqrt"`: the square root of five, rounded down).
 #
-# Then we score it with the average miss (mean absolute error), next to two simpler things: a lazy guess of 0.5 for everyone, and one deep tree. In a 100-player match one place is about 0.01, so a miss of 0.08 is about eight places.
+# We score it with the average miss (mean absolute error), next to a lazy guess of 0.5 for everyone, one deep tree, and a forest with only the video's four clues. In a 100-player match one place is about 0.01, so a miss of 0.08 is about eight places.
 #
-# **Predict:** how many places off will the forest be, on average? Two, nine or twenty-five?
+# **Predict:** how many places will the new clue, `moved_rank`, win us?
 
 # %%
-forest = RandomForestRegressor(n_estimators=40, min_samples_leaf=3, max_features="sqrt", n_jobs=-1, random_state=0)
-forest.fit(X_learn, y_learn)
-forest_miss = mean_absolute_error(y_test, forest.predict(X_test))
+def grow_and_score(columns, trees=100):
+    """Grow a forest on these clues and return it with its average miss on the test players."""
+    model = RandomForestRegressor(n_estimators=trees, max_features="sqrt", n_jobs=-1, random_state=0)
+    model.fit(X_learn[columns], y_learn)
+    return model, mean_absolute_error(y_test, model.predict(X_test[columns]))
 
-lazy_miss = mean_absolute_error(y_test, np.full(len(y_test), 0.5))      # guess the middle for everyone
+lazy_miss = (y_test - 0.5).abs().mean()                                   # guess the middle for everyone
 tree = DecisionTreeRegressor(random_state=0).fit(X_learn, y_learn)        # one tree, grown to the end
 tree_miss = mean_absolute_error(y_test, tree.predict(X_test))
+_, video_miss = grow_and_score(["moved", "items_found", "healing_used", "knockouts"])
+forest, forest_miss = grow_and_score(clues)
 
-for name, miss in [("Lazy guess, always 0.5", lazy_miss), ("One deep tree", tree_miss), ("Forest of 40 trees", forest_miss)]:
+for name, miss in [("Lazy guess, always 0.5", lazy_miss), ("One deep tree", tree_miss),
+                   ("Forest, the video's four clues", video_miss), ("Forest, with moved_rank", forest_miss)]:
     print(name, "| average miss:", round(miss, 3), "| about", round(miss * 100), "places off")
-print("The forest's R squared:", round(forest.score(X_test, y_test), 2))
 
 # %% [markdown]
-# **Change it:** change `n_estimators=40` to `n_estimators=10`, then to `n_estimators=200`, and run the cell each time.
+# **Change it:** in the line that makes `forest`, use `grow_and_score(clues, trees=10)`, then `trees=500`. Put it back to `grow_and_score(clues)` before you go on.
 #
 # <details><summary>What you should see</summary>
 #
-# The lazy guess misses by about 0.25, about 25 places. One deep tree misses by about 0.12, and the forest by about 0.09: about nine places. The forest beats one tree by about three places on every player, because its trees make different mistakes, and in the average many of them cancel out. `score` gives the forest's R squared (0.84): 1 would be perfect, and 0 no better than always guessing the average.
+# The lazy guess is about 25 places off, one deep tree about 12, the forest with the video's clues about 10, and the forest with `moved_rank` about 9. One well-built clue takes the miss from 0.105 to 0.088. (The video's own table is a different one, so its scores differ a little.)
 #
-# With 10 trees the miss is 0.092, a little bigger. With 200 trees it is 0.09, no better than with 40, and you wait longer. More trees make the average steadier, but past a point you mostly pay in time.
+# With 10 trees the miss is about 0.093, with 500 about 0.088. Fifty times the trees win about half a place. The clue won three times as much.
 #
 # </details>
 
 # %% [markdown]
-# ## Task 5: Read the ranking, keep the useful clues
-# The forest's ranking: for each clue, its share of the credit for making the piles less mixed. The shares add up to one. Then a common next step: keep only the clues above a small threshold, grow the same forest again on those, and compare the average miss.
+# ## Task 5: Read the ranking, then test it
+# The ranking gives every clue its share of the credit. But is a clue with a lot of credit also one you cannot do without? Test it: take one clue away, grow the forest again, and see how much worse it gets.
 #
-# **Predict:** which clue will come first? And will the forest get worse without the weakest clues?
+# **Predict:** `moved` will have the second-largest share. How much worse will the forest be without it?
 
 # %%
-ranking = pd.DataFrame({"clue": clues, "importance": forest.feature_importances_})
-ranking = ranking.sort_values("importance", ascending=False)
-print(ranking.round(3).to_string(index=False))
-plt.bar(range(len(ranking)), ranking["importance"])
-plt.xlabel("clue, from the most useful to the least")
-plt.ylabel("share of the credit")
+results = []
+for clue, share in zip(clues, forest.feature_importances_):
+    others = [c for c in clues if c != clue]
+    _, miss_without = grow_and_score(others)
+    results.append({"clue": clue, "share": share, "worse_by": (miss_without - forest_miss) * 100})
+ranking = pd.DataFrame(results).sort_values("share")
+print(ranking.round(2).to_string(index=False))
+
+fig, (left, right) = plt.subplots(1, 2, figsize=(9, 3), sharey=True)
+left.barh(ranking["clue"], ranking["share"])
+left.set_xlabel("share of the credit")
+right.barh(ranking["clue"], ranking["worse_by"], color="tab:orange")
+right.set_xlabel("places worse without it")
+plt.tight_layout()
 plt.show()
 
-threshold = 0.01                                    # keep the clues above this share
-keep = list(ranking[ranking["importance"] > threshold]["clue"])
-smaller_forest = RandomForestRegressor(n_estimators=40, min_samples_leaf=3, max_features="sqrt", n_jobs=-1, random_state=0)
-smaller_forest.fit(X_learn[keep], y_learn)
-smaller_miss = mean_absolute_error(y_test, smaller_forest.predict(X_test[keep]))
-print("Kept", len(keep), "of", len(clues), "clues")
-print("Average miss with all clues:", round(forest_miss, 3), "| with the kept clues:", round(smaller_miss, 3))
-
 # %% [markdown]
-# **Change it:** set `threshold = 0.1` and run the cell again.
+# **Change it:** take both movement clues away at once. Add this line at the end:
+# `print(round(grow_and_score(["items_found", "healing_used", "knockouts"])[1], 3))`
 #
 # <details><summary>What you should see</summary>
 #
-# The built clue `healing_and_boosts` comes first (0.27), just ahead of the walking distance (0.24) and `moved` (0.19). The number of players, headshots and swimming come last, with almost no credit. Keeping the 9 clues above 0.01 gives about the same miss, 0.091 against 0.09, with three columns fewer.
+# `moved_rank` comes first (0.45), then `moved` (0.27) and `healing_used` (0.17). But without `moved` the forest gets only about 0.4 places worse, the smallest loss of all, because `moved_rank` tells it nearly the same story. `healing_used` has less credit, and losing it costs more: about one place.
 #
-# With a threshold of 0.1 only four clues are kept and the miss grows to about 0.1. And remember: the ranking shows what was useful for predicting, not what causes a win. Players who last longer simply have more time to move and to heal.
+# Without both movement clues the miss jumps to about 0.135. So a large share means "the forest used it here", not "the forest needs it". And neither chart says what causes a win: players who last longer simply have more time to move and to heal.
 #
 # </details>
 
 # %% [markdown]
-# ## Task 6: Your turn, compare your own clues
-# Choose your own clues and compare the average miss. The list below holds the video's four. Try at least three different lists and write down what each one scores.
+# ## Task 6: Your turn, build your own clue
+# Change the line marked "your turn". It already holds one idea: each player's items, compared with the others in the same match. Can you beat 0.088?
 
 # %%
-my_clues = ["moved", "items_found", "healing_used", "knockouts"]   # <-- your turn: any clues from the list in Task 3
+mine = clean.copy()
+mine["my_clue"] = mine.groupby("match")["items_found"].rank(pct=True)     # <-- your turn
 
-my_forest = RandomForestRegressor(n_estimators=40, min_samples_leaf=3, max_features="sqrt", n_jobs=-1, random_state=0)
-my_forest.fit(X_learn[my_clues], y_learn)
-my_miss = mean_absolute_error(y_test, my_forest.predict(X_test[my_clues]))
-print("Clues:", my_clues)
-print("Average miss:", round(my_miss, 3), "| about", round(my_miss * 100), "places off")
+my_clues = clues + ["my_clue"]
+learn_rows, test_rows = X_learn.index, X_test.index                       # the same split as before
+my_forest = RandomForestRegressor(n_estimators=100, max_features="sqrt", n_jobs=-1, random_state=0)
+my_forest.fit(mine.loc[learn_rows, my_clues], y_learn)
+my_miss = mean_absolute_error(y_test, my_forest.predict(mine.loc[test_rows, my_clues]))
+print("Average miss with your clue:", round(my_miss, 3), "| before:", round(forest_miss, 3))
 
 # %% [markdown]
 # <details><summary>One solution</summary>
 #
-# The video's four clues, as they stand, miss by about 0.11, eleven places. Add the built clue, `my_clues = ["moved", "items_found", "healing_used", "knockouts", "healing_and_boosts"]`, and the miss drops to about 0.096. Keep walking and driving apart and use both built clues, `my_clues = ["walked_km", "driven_km", "items_found", "healing_and_boosts", "knockouts_norm"]`, and it is about 0.091, as good as all twelve clues. Knockouts alone, `my_clues = ["knockouts"]`, miss by about 0.21. Building good clues helps more than adding trees.
+# The items clue scores 0.087, hardly a change. Be strict with yourself here: a column of pure random numbers, `np.random.default_rng(0).random(len(mine))`, also gets 0.087. A change that small proves nothing.
+#
+# Better: did this player drive at all? `(mine["driven_km"] > 0).astype(int)` gets about 0.082. Better still: compare the walking alone with the others, `mine.groupby("match")["walked_km"].rank(pct=True)`, about 0.077, one more place won. Building good clues helps more than adding trees.
 #
 # </details>
 #

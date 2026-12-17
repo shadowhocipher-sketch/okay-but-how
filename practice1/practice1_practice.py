@@ -4,14 +4,14 @@
 #
 # Run the cells from top to bottom (click a cell, then press Shift+Enter). Each task asks you to **predict** first, then run, then **change** one thing. Nothing here can break: if you get lost, run everything again from the top.
 #
-# The five steps are the ones on the video's card: load, pick, split, train, score.
+# Tasks 1 to 4 are the five steps on the video's card: load, pick, split, train, score. Tasks 5 and 6 go further: where does the model miss, and can it predict a year it has never seen?
 
 # %%
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.metrics import mean_absolute_error
 
 # %% [markdown]
 # ## Task 1: Load and look
@@ -107,89 +107,113 @@ print("Guess for the made-up day:", round(model.predict(made_up_day)[0]), "bikes
 # </details>
 
 # %% [markdown]
-# ## Task 4: Guess the test days
-# Now, and only now, we unlock the test days. `predict` makes one guess for each of them. We put the real counts and the guesses side by side, back in calendar order, and draw them as two lines (a line chart).
-#
-# **Predict:** will any guess be exactly right?
-
-# %%
-guesses = model.predict(test_features)        # one guess per locked-away day
-print("Number of guesses:", len(guesses))
-
-results = pd.DataFrame({"date": bikes.loc[test_answers.index, "dteday"],
-                        "real": test_answers, "guess": guesses.round().astype(int)}).sort_index()
-print(results.head(3))
-
-plt.plot(results["real"].values, label="real count")
-plt.plot(results["guess"].values, label="model's guess")
-plt.xlabel("test days, in calendar order")
-plt.ylabel("bikes rented")
-plt.legend()
-plt.show()
-
-results["gap"] = (results["real"] - results["guess"]).abs()   # too high or too low does not matter
-print("The biggest miss:")
-print(results.loc[results["gap"].idxmax()])
-
-# %% [markdown]
-# **Change it:** in the last line, change `idxmax()` to `idxmin()` to see the day it got closest.
-#
-# <details><summary>What you should see</summary>
-#
-# 147 guesses, and none exactly right. The guess line follows the real line up into summer and down into winter, and 2012 sits higher than 2011, but it misses the sudden drops. The biggest miss is 29 October 2012: 22 bikes went out and the model guessed about 4,271. Hurricane Sandy hit that day, and none of the eleven clues says "hurricane". The closest day is 28 May 2012: 6,043 real, 6,048 guessed, only 5 bikes off.
-#
-# </details>
-
-# %% [markdown]
-# ## Task 5: Score it
-# The average miss (mean absolute error, MAE) takes every gap between a guess and the real count, ignores whether it was too high or too low, and averages them. We also print the cost, the average of the squared gaps (mean squared error, MSE), to see why nobody reports it in bikes.
+# ## Task 4: Guess the test days and score
+# Now, and only now, we unlock the test days. `predict` makes one guess for each of them. The average miss (mean absolute error, MAE) takes every gap between a guess and the real count, ignores whether it was too high or too low, and averages them.
 #
 # Is the score good? Compare it with a lazy guess: the training days' average, guessed for every test day.
 #
 # **Predict:** Mia guessed fifty bikes off. What do you expect now?
 
 # %%
-average_miss = mean_absolute_error(test_answers, guesses)
-cost = mean_squared_error(test_answers, guesses)
-print("Average miss on the test days:", round(average_miss), "bikes")
-print("Average squared gap (the cost):", round(cost), "bikes squared")
+guesses = model.predict(test_features)               # one guess per locked-away day
+print("Average miss on the", len(guesses), "test days:", round(mean_absolute_error(test_answers, guesses)), "bikes")
 
 average = train_answers.mean()                       # the lazy guess: one number for every day
 lazy_guesses = [average] * len(test_answers)
-print("Lazy guess:", round(average), "bikes every day")
-print("Lazy guess, average miss:", round(mean_absolute_error(test_answers, lazy_guesses)), "bikes")
+print("Lazy guess:", round(average), "bikes every day | average miss:",
+      round(mean_absolute_error(test_answers, lazy_guesses)), "bikes")
 
 # %% [markdown]
-# **Change it:** another common split locks a third of the days away. Go back to Task 2, change `test_size=0.2` to `test_size=0.33`, and run Tasks 2 to 5 again.
+# **Change it:** make the lazy guess less lazy: the average of the training days **in the same month**. Add these two lines at the end:
+#
+# `month_average = train_answers.groupby(train_features["mnth"]).mean()`
+#
+# `print(round(mean_absolute_error(test_answers, test_features["mnth"].map(month_average))))`
 #
 # <details><summary>What you should see</summary>
 #
-# An average miss of about 617 bikes, and a lazy guess of about 4,561 bikes every day that misses by about 1,712. The model cuts the lazy guess's miss by almost two thirds. The cost is about 691,000 bikes squared, a number nobody can picture, which is why we score with the average miss.
+# The model misses by about 617 bikes, as in the video. The lazy guess says about 4,561 bikes every day and misses by about 1,712, so the model cuts that by almost two thirds.
 #
-# With `test_size=0.33` you get 489 days to learn from and 242 locked away (731 times 0.33 is 241.23, rounded up). The average miss becomes about 643 bikes and the cost about 777,000. Different test days, a slightly different score: compare two models only on the same split.
+# The month average misses by about 1,353. Better than one number for the whole year, but still more than twice the model's miss. The stronger the simple guess you compare with, the more a good score means.
 #
 # </details>
 
 # %% [markdown]
-# ## Task 6: Your turn
+# ## Task 5: Where does it miss?
+# 617 is an average over very different days. So look inside: put the guesses next to the real counts, and work out the average miss for each kind of weather. Weather type 1 is clear, 2 is mist, 3 is light rain or snow.
+#
+# **Predict:** for which weather will the model miss most?
+
+# %%
+results = pd.DataFrame({"date": bikes.loc[test_answers.index, "dteday"], "weather": test_features["weathersit"],
+                        "real": test_answers, "guess": guesses.round().astype(int)})
+results["gap"] = (results["real"] - results["guess"]).abs()       # too high or too low does not matter
+
+by_weather = results.groupby("weather")["gap"].agg(["mean", "size"])
+print(by_weather.round())
+print("The three biggest misses:")
+print(results.sort_values("gap").tail(3).to_string(index=False))
+
+plt.bar(["clear", "mist", "light rain or snow"], by_weather["mean"])
+plt.ylabel("average miss, in bikes")
+plt.title("One average hides three stories")
+plt.show()
+
+# %% [markdown]
+# **Change it:** replace `.tail(3)` with `.head(3)` to see the three days it got closest.
+#
+# <details><summary>What you should see</summary>
+#
+# Clear days: about 561 bikes off. Mist: about 626. Light rain or snow: about 2,269, but look at `size`: only 3 of the 147 test days are like that, and one of them is the day of Hurricane Sandy, 29 October 2012, with 22 real rentals and a guess of about 4,271. Three days are far too few to judge the model on bad weather. Always print how many days stand behind an average.
+#
+# The closest day is 28 May 2012: 6,043 real, 6,048 guessed, only 5 bikes off.
+#
+# </details>
+
+# %% [markdown]
+# ## Task 6: A harder test, predict next year
+# The shuffle in Task 2 mixed the two years: for almost every test day, the model had studied days from the same month. In real life you stand at the end of 2011 and want 2012. So split by time: learn from all of 2011, then guess every day of 2012.
+#
+# **Predict:** will the average miss be smaller than 617, about the same, or much bigger?
+
+# %%
+is_2011 = bikes["yr"] == 0
+year_model = LinearRegression().fit(features[is_2011], answers[is_2011])
+guesses_2012 = year_model.predict(features[~is_2011])
+real_2012 = answers[~is_2011]
+
+print("Days to learn from:", is_2011.sum(), "| days to guess:", len(real_2012))
+print("Average miss in 2012:", round(mean_absolute_error(real_2012, guesses_2012)), "bikes")
+print("Share of days guessed too low:", round((guesses_2012 < real_2012).mean(), 2))
+print("Average day in 2011:", round(answers[is_2011].mean()), "| in 2012:", round(real_2012.mean()))
+
+# %% [markdown]
+# **Change it:** print the weight this model gives to `yr`. Add this line at the end: `print(round(year_model.coef_[list(features.columns).index("yr")]))`
+#
+# <details><summary>What you should see</summary>
+#
+# About 2,126 bikes off, more than three times the 617, and 95% of the days are guessed too low. The system grew from about 3,406 rentals on an average day to about 5,600. In a table that holds only 2011, `yr` is always 0, so its weight is 0: the model has never seen a year make a difference, and cannot know about the growth.
+#
+# Both scores are honest, but they answer different questions. 617 says how well the model fills gaps inside two years it knows. 2,126 says how well it looks ahead. If you want to predict the future, test on the future.
+#
+# </details>
+
+# %% [markdown]
+# ## Task 7: Your turn
 # Pick your own clues and watch the score. The cell uses the video's split again (20%, `random_state=42`), so every result compares with 617.
 
 # %%
 my_clues = ["temp"]        # <-- your turn: choose from the eleven clues in Task 2, for example ["temp", "yr"]
 
-train_f, test_f, train_a, test_a = train_test_split(
-    bikes[my_clues], bikes["cnt"], test_size=0.2, random_state=42)
-my_model = LinearRegression().fit(train_f, train_a)
-my_miss = mean_absolute_error(test_a, my_model.predict(test_f))
+my_model = LinearRegression().fit(train_features[my_clues], train_answers)
+my_miss = mean_absolute_error(test_answers, my_model.predict(test_features[my_clues]))
 print("Clues:", my_clues)
 print("Average miss on the test days:", round(my_miss), "bikes")
 
 # %% [markdown]
 # <details><summary>One solution</summary>
 #
-# Temperature alone: about 1,292 bikes off, not much better than the lazy guess. Add the year, `my_clues = ["temp", "yr"]`: about 837. All eleven clues, `my_clues = list(features.columns)`: 617, as in the video.
-#
-# Now try the leak: `my_clues = list(features.columns) + ["casual", "registered"]`. The average miss is 0 bikes. The model has just learned to add the two columns up, and tonight nobody knows them for tomorrow, so it is useless.
+# Temperature alone: about 1,292 bikes off, only a little better than the month average in Task 4. Add the year, `my_clues = ["temp", "yr"]`: about 837. All eleven clues, `my_clues = list(features.columns)`: 617, as in the video.
 #
 # </details>
 #

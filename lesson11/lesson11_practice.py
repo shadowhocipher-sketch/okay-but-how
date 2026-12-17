@@ -143,8 +143,8 @@ for choice in ["sqrt", None]:
 ranking = pd.DataFrame({"feature": features, "importance": forest.feature_importances_})
 ranking = ranking.sort_values("importance", ascending=False)
 print(ranking.round(2).to_string(index=False))
-plt.bar([name.split("_")[0] for name in ranking["feature"]], ranking["importance"])
-plt.ylabel("share of the credit")
+plt.barh(ranking["feature"][::-1], ranking["importance"][::-1])     # [::-1] puts the largest at the top
+plt.xlabel("share of the credit")
 plt.title("The forest's ranking")
 plt.show()
 
@@ -170,32 +170,32 @@ print("Test plants, unlocked once at the very end:", round(smaller_forest.score(
 
 # %% [markdown]
 # ## Task 5: Your turn, a forest for a number
-# For a number, the forest takes the average of its trees' answers. The club also measured how tall each plant grew, in centimetres. `RandomForestRegressor` is the forest for numbers. The settings here are a common starting point: 40 trees, at least 3 plants in every leaf (`min_samples_leaf=3`), and the square root of the features at each question.
+# For a number, the forest takes the average of its trees' answers. The club also measured how tall each plant grew, in centimetres. `RandomForestRegressor` is the forest for numbers. The settings are the same as in Task 1: 100 trees, and the square root of the features at each question.
 #
-# Describe a plant, and compare what the first five trees say, the average of all 40, and the forest's own answer.
+# Describe a plant, and compare what the first five trees say, the average of all 100, and the forest's own answer.
 
 # %%
 my_plant = [8, 6, 1, 0, 1, 1]   # <-- your turn: sun hours, waterings a month, drainage, heater, blue pot, has a name (1 = yes, 0 = no)
 
-height_forest = RandomForestRegressor(n_estimators=40, min_samples_leaf=3, max_features="sqrt", n_jobs=-1, random_state=0)
+height_forest = RandomForestRegressor(n_estimators=100, max_features="sqrt", n_jobs=-1, random_state=0)
 height_forest.fit(X_learn, learn["height_cm"])
 height_tree = DecisionTreeRegressor(random_state=0).fit(X_learn, learn["height_cm"])
 print("Average miss on the 100 validation plants, in cm (mean absolute error):")
 print("  one deep tree:", round(mean_absolute_error(validation["height_cm"], height_tree.predict(X_validation)), 1))
-print("  forest of 40: ", round(mean_absolute_error(validation["height_cm"], height_forest.predict(X_validation)), 1))
+print("  forest of 100:", round(mean_absolute_error(validation["height_cm"], height_forest.predict(X_validation)), 1))
 
 plant = pd.DataFrame([my_plant], columns=features)
 answers = [t.predict(plant.values)[0] for t in height_forest.estimators_]   # each tree's own answer
 print("The first five trees say:", [round(float(a), 1) for a in answers[:5]])
-print("Average of all 40 trees:", round(np.mean(answers), 1), "cm")
-print("The forest says:", round(height_forest.predict(plant)[0], 1), "cm")
+print("Average of all 100 trees:", round(np.mean(answers), 2), "cm")
+print("The forest says:", round(height_forest.predict(plant)[0], 2), "cm")
 
 # %% [markdown]
 # <details><summary>One solution</summary>
 #
-# As it stands, the forest misses the new plants by about 4.4 cm on average, and one deep tree by about 5.2 cm. For the sunny plant above, the first five trees say between about 25 and 33 cm, and the average of all 40 trees is 27.8 cm: exactly the forest's answer.
+# As it stands, the forest misses the new plants by about 4.0 cm on average, and one deep tree by about 5.2 cm. For the sunny plant above, the first five trees say between about 18 and 36 cm, and the average of all 100 trees is 28.85 cm: exactly the forest's answer.
 #
-# Now try a shady, overwatered plant without drainage: `my_plant = [2, 12, 0, 0, 0, 0]`. The forest says about 5.5 cm, again the average of its trees. Then give the sunny plant a heater, `my_plant = [8, 6, 1, 1, 1, 1]`, and it drops to about 24 cm.
+# Now try a shady, overwatered plant without drainage: `my_plant = [2, 12, 0, 0, 0, 0]`. The forest says about 4.9 cm, again the average of its trees. Then give the sunny plant a heater, `my_plant = [8, 6, 1, 1, 1, 1]`, and it drops to about 25 cm.
 #
 # </details>
 #

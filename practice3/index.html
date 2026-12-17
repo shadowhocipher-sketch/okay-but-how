@@ -69,7 +69,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;
 <h3>6. Why also score a lazy guess that says 0.5 for every player?</h3>
 <details><summary>Show answer</summary><div><p>It shows what a model with no clues at all would score: in the notebook about 0.25, some 25 places off. A score means little on its own; next to the lazy guess and one tree, you can see what the forest really adds.</p>
 </div></details>
-<h3>7. Moved tops the forest's ranking. Should players just keep walking?</h3>
+<h3>7. In the video, moved tops the forest's ranking. Should players just keep walking?</h3>
 <ul>
 <li>A) Yes, the ranking shows what makes you win</li>
 <li>B) No, the ranking shows what was useful for predicting, not what causes a win</li>
@@ -83,23 +83,23 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;
 <h3>1. Three test players finished at 0.9, 0.5 and 0.2. The forest guessed 0.8, 0.6 and 0.2. What is the average miss, and about how many places is that?</h3>
 <details><summary>Show answer</summary><div><p>The misses are 0.1, 0.1 and 0. Their average is 0.2 / 3, about 0.067. That is about seven places in a 100-player match.</p>
 </div></details>
-<h3>2. Knockouts are adjusted for the number of players: multiply by (100 - players) / 100 + 1. What do 10 knockouts count as in a 70-player match? In a full 100-player match? And 4 knockouts in an 80-player match?</h3>
-<details><summary>Show answer</summary><div><p>70 players: (100 - 70) / 100 + 1 = 1.3, so 10 knockouts count as 13. 100 players: 0 + 1 = 1, so they stay 10. 80 players: 1.2, so 4 knockouts count as 4.8.</p>
+<h3>2. One player survived 20 minutes and walked 18 km. Another survived 30 minutes and walked 2 km. What are their walking speeds in km per hour, and is either row impossible?</h3>
+<details><summary>Show answer</summary><div><p>20 minutes is a third of an hour: 18 / (1/3) = 54 km an hour, impossible on foot, so the row goes. 30 minutes is half an hour: 2 / 0.5 = 4 km an hour, a normal walk.</p>
 </div></details>
-<h3>3. A tiny table has five rows with these match numbers: 1, 1, 1, 2, 2. What does <code>groupby(&quot;match&quot;)[&quot;match&quot;].transform(&quot;count&quot;)</code> write on each row?</h3>
-<details><summary>Show answer</summary><div><p>3, 3, 3, 2, 2. It counts the rows of each match, then writes that count on every row of the match, so each player carries the size of their own match.</p>
+<h3>3. In match 1, four players moved 1, 4, 2 and 3 km. In match 2, two players moved 4 and 5 km. Give each player their rank within the match, as a share. What does the 4 km player get in each match?</h3>
+<details><summary>Show answer</summary><div><p>Match 1: 0.25, 1.0, 0.5 and 0.75. Match 2: 0.5 and 1.0. So 4 km scores 1.0 in match 1, the furthest of all, and only 0.5 in match 2. The same distance, a different meaning.</p>
 </div></details>
 <h2>Play with it <span class="meta">(no code)</span></h2>
 <p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
 <h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook makes up 120 matches of a battle-royale game, about 11,400 players, with a few impossible rows planted on purpose. It follows the same steps as the video with pandas and scikit-learn, and adds two built clues and a ranking-based clean-up.</p>
+<p>The notebook makes up its own 120 matches of a battle-royale game, 12,000 players, with 40 impossible rows planted on purpose. The steps are the video's: load, clean, pick, split, train, score, read. The table is larger than the video's, so the scores differ a little, and you go one step further: you build a new clue and test the ranking.</p>
 <ol>
-<li><strong>Load and look.</strong> Size, columns, players per match, and the largest numbers.</li>
-<li><strong>Clean it.</strong> The missing answer, knockouts without moving, and two cuts after looking at the numbers.</li>
-<li><strong>Build features and split.</strong> Healing plus boosts, adjusted knockouts, the clues list, and an 80/20 split.</li>
-<li><strong>Train and score.</strong> A forest next to a lazy guess and one deep tree.</li>
-<li><strong>Read the ranking, keep the useful clues.</strong> Keep the clues above a threshold and train again.</li>
-<li><strong>Your turn, compare your own clues.</strong> Try at least three lists of clues and compare.</li>
+<li><strong>Load and look.</strong> A summary, and a chart of who moves how far.</li>
+<li><strong>Clean it with logic.</strong> Three checks for rows that cannot be true.</li>
+<li><strong>Build a clue and split.</strong> Compare each player with the others in the same match.</li>
+<li><strong>Train and score.</strong> A lazy guess, one tree, the video's clues, and the new clue.</li>
+<li><strong>Read the ranking, then test it.</strong> Take clues away one at a time and see what the forest really needs.</li>
+<li><strong>Your turn, build your own clue.</strong> Can you beat the forest?</li>
 </ol>
 
 <p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/practice3/practice3_practice.ipynb">Open in Google Colab</a><a class="btn" href="practice3_practice.ipynb" download>Download the notebook</a><a class="btn" href="practice3_practice.py" download>Plain Python file</a></p>

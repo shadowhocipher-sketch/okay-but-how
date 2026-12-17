@@ -19,7 +19,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;
 @media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
 <div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
 <h1>Practice 1: Predicting bike-sharing demand</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
+<p class="meta">About 35 minutes &middot; Watch the video first &middot; Nothing to install</p>
 <p><strong>Give the model only clues you'd know in advance, and score it only on days it has never seen.</strong></p>
 <div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
 <h2>Key points</h2>
@@ -84,8 +84,8 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;
 <details><summary>Show answer</summary><div><p>Hurricane Sandy hit the East Coast that day. The model only knows what is in its columns, and none of the eleven says &quot;hurricane&quot;.</p>
 </div></details>
 <h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. The table has 731 days. With <code>test_size=0.2</code>, how many days are locked away, and how many are left to learn from? Then do the same for <code>test_size=0.33</code>.</h3>
-<details><summary>Show answer</summary><div><p>731 x 0.2 = 146.2, and scikit-learn rounds the test set up: 147 test days, 731 - 147 = 584 to learn from. 731 x 0.33 = 241.23, rounded up: 242 test days, 489 to learn from.</p>
+<h3>1. The table has 731 days. With <code>test_size=0.2</code>, how many days are locked away, and how many are left to learn from? Then do the same for <code>test_size=0.25</code>.</h3>
+<details><summary>Show answer</summary><div><p>731 x 0.2 = 146.2, and scikit-learn rounds the test set up: 147 test days, 731 - 147 = 584 to learn from. 731 x 0.25 = 182.75, rounded up: 183 test days, 548 to learn from.</p>
 </div></details>
 <h3>2. Three test days had real counts of 4,000, 5,000 and 6,000. The model guessed 4,200, 4,900 and 6,300. Work out the average miss and the average squared gap.</h3>
 <details><summary>Show answer</summary><div><p>The gaps are 200, 100 and 300 (too high or too low does not matter). Average miss: (200 + 100 + 300) / 3 = 200 bikes. Squared gaps: 40,000, 10,000 and 90,000. Their average: 140,000 / 3 = about 46,667 bikes squared.</p>
@@ -96,13 +96,14 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;
 <h2>Play with it <span class="meta">(no code)</span></h2>
 <p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
 <h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook runs the video's five steps on the same table, with pandas and scikit-learn, and adds a chart of real against guessed counts and a second score, the cost. With the video's split it prints the video's numbers: 584 and 147 days, an average miss of 617 bikes, 1,712 for the lazy guess. The data is the Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
+<p>The notebook runs the video's five steps on the same table, with pandas and scikit-learn, and prints the video's numbers: 584 and 147 days, an average miss of 617 bikes, 1,712 for the lazy guess. Then it goes two steps further: where the model misses, and whether it can predict a whole new year. The data is the Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
 <ol>
 <li><strong>Load and look.</strong> Read the 731 days and print the first one.</li>
 <li><strong>Pick the clues and split.</strong> Keep eleven clues and lock 147 days away.</li>
 <li><strong>Train.</strong> Fit the model, read its weights, and ask it about a made-up day.</li>
-<li><strong>Guess the test days.</strong> Predict, draw real against guessed, and find the worst day.</li>
-<li><strong>Score it.</strong> The average miss, the cost, and the lazy guess.</li>
+<li><strong>Guess the test days and score.</strong> The average miss, next to two simple guesses.</li>
+<li><strong>Where does it miss?</strong> The average miss for clear, misty and rainy days.</li>
+<li><strong>A harder test, predict next year.</strong> Learn from 2011, guess 2012.</li>
 <li><strong>Your turn.</strong> Choose your own clues and watch the score.</li>
 </ol>
 

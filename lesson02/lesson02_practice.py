@@ -110,8 +110,8 @@ print("Starting amount:", round(line.intercept_))
 new_house = pd.DataFrame({"size": [1800]})               # the Austin house: 1,800 sq ft
 print("Price for", new_house["size"][0], "sq ft:", int(round(line.predict(new_house)[0], -3)))
 
-plt.scatter(X_train["size"], y_train)
-plt.plot(X_train["size"], line.predict(X_train[["size"]]))
+plt.scatter(X_train["size"], y_train, s=10)
+plt.plot(X_train["size"], line.predict(X_train[["size"]]), color="red")
 plt.xlabel("size (sq ft)")
 plt.ylabel("price ($)")
 plt.title("The line the machine found")

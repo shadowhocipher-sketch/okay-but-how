@@ -117,6 +117,7 @@ per_degree = walker.coef_[0] / scaler.scale_[0]      # back to rides per degree
 print("So much for every degree:", round(per_degree, 1), "| the formula said:", round(line.coef_[0], 1))
 
 plt.plot(range(1, 21), trip_costs, marker="o")
+plt.xticks(range(2, 21, 2))
 plt.xlabel("trip through all the days")
 plt.ylabel("cost")
 plt.title("The cost after each trip")
