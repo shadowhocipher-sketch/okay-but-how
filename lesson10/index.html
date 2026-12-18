@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 10 practice: K-means clustering · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 10 practice: K-means clustering</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,113 +16,142 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 10 practice: K-means clustering</h1>
-<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>K-means finds groups by repeating two moves: every dot joins its nearest center, and every center moves to the middle of its dots.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 14 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(4 minutes)</span></h2>
+<p>The city from the video: thirty bike breakdowns, in kilometers east and north, and money for three repair stations. Pick a start, then press Assign and Move in turn. Or drop your own centers by tapping the map.</p>
+<p class="ctl">Start: <button id="vid">The video's start</button> <button id="bad">Unlucky start</button> <button id="own">Drop your own</button></p>
+<p class="ctl"><button id="asg">Assign</button> <button id="mov">Move</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="city" class="tap" viewBox="0 0 640 550" role="img" aria-label="City map of thirty breakdowns around the old town, the university and the harbor, with the centers. The counts are in the text above."></svg>
+<p class="key"><span style="color:#b45309">&#9679; orange</span> &nbsp; <span style="color:#6d28d9">&#9650; violet</span> &nbsp; <span style="color:#0f766e">&#9670; teal</span> &nbsp; big marks with a black edge: the centers. Grey: not assigned yet.</p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>K-means finds groups when no answers are given. You choose K, the number of groups. This K is not the K of lesson four: there it was how many neighbors vote, here it is how many groups you ask for.</li>
-<li>Drop K centers, for example on random dots. Then repeat two moves: assign (every dot joins its nearest center) and move (every center goes to the average of its dots). When an assign changes nothing, you are done. It always settles, usually within a few rounds.</li>
-<li>The spread is every dot's squared distance to its center, added up. It always shrinks as K grows, down to zero with one group per dot, so look for the elbow where one more group stops helping much, and think about the use.</li>
-<li>The start matters. An unlucky start can get stuck in a poor grouping with a much bigger spread, so K-means is usually run from several starts, often ten, and the result with the smallest spread is kept.</li>
-<li>Watch out for groups that are not round blobs of similar size, for extreme dots that drag a center, and for features in different units: scale them first.</li>
+<li>The video's start: press Assign. Which center grabs the harbor? Then press Move. How far does it travel?<details><summary>What you should see</summary><div><p>Violet grabs the whole harbor and three old-town dots. Then it travels 3.9 km, almost four, down to the harbor, and lands on an empty spot, not on a dot.</p></div></details></li>
+<li>Keep pressing Assign and Move until it stops.<details><summary>What you should see</summary><div><p>Round 2: three dots switch to orange, and the centers move about a kilometer or less. Round 3: no dot changes group, so it is done. Spread 44.1.</p></div></details></li>
+<li>Now the unlucky start. Run it until it stops.<details><summary>What you should see</summary><div><p>Two centers end up in the harbor, and one between the old town and the university. It stops because nothing changes, not because it is good: spread 270.5, about six times 44.1.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>cluster</strong>: a group of dots that K-means puts together.</li>
-<li><strong>center</strong>: the middle of a group, the average of its dots.</li>
-<li><strong>K</strong>: how many groups you ask for.</li>
-<li><strong>spread</strong>: squared distances to the centers, added up (inertia, SSE).</li>
-<li><strong>elbow</strong>: the K where the spread stops dropping much.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. In lesson four, K was how many neighbors vote. What is K here?</h3><details><summary>Show the answer</summary><div><p>How many groups you ask for: three stations, so K is three. Nobody votes here. There are no answers to vote with.</p></div></details>
+<h3>2. The spread for one to six stations is 437, 210, 44, 36, 27 and 19. How many stations would you pick?</h3><details><summary>Show the answer</summary><div><p>Three, at the elbow: two huge drops, then each extra station barely helps. Six has the smallest spread, but more stations always shrink it, down to zero with one per breakdown.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. What are the two moves K-means repeats?</h3>
-<ul>
-<li>A) Every dot votes, then the majority wins</li>
-<li>B) Every dot joins its nearest center, then every center moves to the average of its dots</li>
-<li>C) Every center moves to the nearest dot, then the dots move to the centers</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Every dot joins its nearest center (assign), then every center moves to the average of its dots (move). Answer A is KNN from lesson four.</p>
-</div></details>
-<h3>2. &quot;K = 4: split the delivery stops into four routes.&quot; Is that the K of K-means or the K of lesson four's nearest neighbors?</h3>
-<details><summary>Show answer</summary><div><p>K-means. Here K is the number of groups you ask for. In lesson four, K was how many neighbors get a vote, and that needs examples with answers.</p>
-</div></details>
-<h3>3. A center moves to the average of its dots. Must it land on a dot?</h3>
-<ul>
-<li>A) Yes, a center is always one of the dots</li>
-<li>B) No, the average is just a spot on the map</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) No. The average east and average north can be an empty street corner where nothing broke at all.</p>
-</div></details>
-<h3>4. When is K-means done?</h3>
-<details><summary>Show answer</summary><div><p>When an assign changes nothing: not a single dot switches group. Then no center can move either, so nothing will ever change again.</p>
-</div></details>
-<h3>5. More stations always give a smaller spread. Why not simply take the K with the smallest spread?</h3>
-<details><summary>Show answer</summary><div><p>Because the smallest spread is always the biggest K. With thirty stations for thirty breakdowns the spread is zero, but thirty groups of one dot tell you nothing. Look for the elbow instead, and think about the use.</p>
-</div></details>
-<h3>6. The spread for one to six stations is 400, 198, 35, 24, 20 and 17. Where is the elbow?</h3>
-<ul>
-<li>A) At 2</li>
-<li>B) At 3</li>
-<li>C) At 6</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) At 3. The first two steps are huge drops. After three stations, each extra one barely helps. At 6 the spread is smallest, but that is not the point.</p>
-</div></details>
-<h3>7. A festival places four first-aid tents with K-means. One run puts two tents side by side at the main stage, and one in an empty car park between two other stages. What went wrong, and what is the fix?</h3>
-<details><summary>Show answer</summary><div><p>An unlucky start: it got stuck in a poor grouping and stopped, because nothing changed any more. The fix is to run K-means from several different starts and keep the result with the smallest spread.</p>
-</div></details>
-<h3>8. One breakdown is far out at the airport. It joins the harbor group and pulls that station away from everyone else. Which weakness is this?</h3>
-<ul>
-<li>A) K-means needs scaled features</li>
-<li>B) One extreme dot drags a center</li>
-<li>C) K-means always needs ten starts</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) One extreme dot drags a center. A center is an average, and an average is pulled by extreme values. Look for extreme dots before you cluster.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. Two centers: A at (0, 0) and B at (8, 6). Six dots: P1 (0, 3), P2 (4, 0), P3 (2, 3), P4 (5, 6), P5 (8, 2), P6 (8, 7). Assign every dot to its nearest center.</h3>
-<details><summary>Show answer</summary><div><p>Distance is the square root of (east gap² + north gap²).
-P1: to A 3, to B √73 = about 8.5. Joins A.
-P2: to A 4, to B √52 = about 7.2. Joins A.
-P3: to A √13 = about 3.6, to B √45 = about 6.7. Joins A.
-P4: to A √61 = about 7.8, to B 3. Joins B.
-P5: to A √68 = about 8.2, to B 4. Joins B.
-P6: to A √113 = about 10.6, to B 1. Joins B.</p>
-</div></details>
-<h3>2. Now move each center to the average of its dots.</h3>
-<details><summary>Show answer</summary><div><p>A has P1, P2 and P3. East: (0 + 4 + 2) / 3 = 2. North: (3 + 0 + 3) / 3 = 2. A moves to (2, 2).
-B has P4, P5 and P6. East: (5 + 8 + 8) / 3 = 7. North: (6 + 2 + 7) / 3 = 5. B moves to (7, 5).
-Neither new center sits on a dot.</p>
-</div></details>
-<h3>3. Assign again with the new centers. Does any dot switch? What is the spread now?</h3>
-<details><summary>Show answer</summary><div><p>The closest call is P4 (5, 6): to A √(9 + 16) = 5, to B √(4 + 1) = about 2.2, so it stays with B. Every other dot stays too, so K-means is done.
-Spread: squared distances to A at (2, 2): P1 4 + 1 = 5, P2 4 + 4 = 8, P3 0 + 1 = 1. To B at (7, 5): P4 4 + 1 = 5, P5 1 + 9 = 10, P6 1 + 4 = 5. Total: 5 + 8 + 1 + 5 + 10 + 5 = 34.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook makes up a city like the one in the video, thirty bike breakdowns around the old town, the university and the harbor, and lets scikit-learn place the repair stations. You also do one round by hand, try an unlucky start, find the elbow, and see what meters do to the map.</p>
-<ol>
-<li><strong>The city map.</strong> Place three stations with <code>KMeans</code>.</li>
-<li><strong>One round by hand.</strong> Assign and move yourself, then check with scikit-learn.</li>
-<li><strong>Lucky and unlucky starts.</strong> See a start get stuck, and fix it with ten starts.</li>
-<li><strong>How many stations?</strong> Find the elbow in the spread.</li>
-<li><strong>Your turn, kilometers and meters.</strong> Mix units, then scale.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(10 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>You run two coffee carts. The map shows where your eight regular customers work, in blocks east and north. Where should the carts stand? (The numbers are made up.)</p>
+<svg id="carts" viewBox="0 0 640 322" role="img" aria-label="Map of eight customers, numbered 1 to 8, with cart A on customer 2 and cart B on customer 4. The same numbers are in the table below."></svg>
+<details><summary>The same numbers as a table</summary><div><table><tr><th>Customer</th><th class="n">East</th><th class="n">North</th></tr><tr><td>1</td><td class="n">1</td><td class="n">2</td></tr><tr><td>2</td><td class="n">2</td><td class="n">2</td></tr><tr><td>3</td><td class="n">1</td><td class="n">0</td></tr><tr><td>4</td><td class="n">0</td><td class="n">0</td></tr><tr><td>5</td><td class="n">9</td><td class="n">2</td></tr><tr><td>6</td><td class="n">10</td><td class="n">1</td></tr><tr><td>7</td><td class="n">9</td><td class="n">1</td></tr><tr><td>8</td><td class="n">8</td><td class="n">4</td></tr></table></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson10/lesson10_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson10_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson10_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>The video mentioned the silhouette score: for every dot, is it much closer to its own group than to the next one? In the notebook, add <code>from sklearn.metrics import silhouette_score</code> and print <code>silhouette_score(breakdowns, groups)</code>. Closer to 1 is better; for this city it is highest at K = 3, about 0.74.</li>
-<li>The video named DBSCAN, which groups dots by how crowded an area is and can leave a lone dot out. <code>DBSCAN(eps=1.5, min_samples=4)</code> from <code>sklearn.cluster</code> gives the airport dot the label -1, which means &quot;left out&quot;. The video did not cover how it works.</li>
-<li>The video did not cover faster versions. For millions of dots, <code>MiniBatchKMeans</code> from <code>sklearn.cluster</code> moves the centers using a small random batch of dots at a time.</li>
-</ul>
+<h3>1. One round by hand.</h3>
+<p>Cart A starts on customer 2, cart B on customer 4. Assign every customer to the nearer cart, then move each cart to the average of its customers. Where does cart A go?</p>
+<p>To compare two distances, you can skip the square root: add east gap² and north gap². The smaller sum is the nearer cart.</p>
+<p class="ctl"><label>Cart A, east: <input id="ae" type="number" step="any" inputmode="decimal"></label> blocks <button id="ae-check">Check</button></p>
+<p id="ae-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Cart A at (2, 2) gets customers 1, 2, 5, 6, 7 and 8. Cart B at (0, 0) gets only 3 and 4. Cart A moves to east (1 + 2 + 9 + 10 + 9 + 8) / 6 = 6.5, north 2: an empty street between the two crowds. Cart B moves to (0.5, 0).</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>2. Keep going until nobody switches.</h3>
+<p>Assign again, move again, and repeat until no customer switches. Then work out the spread: each customer's squared distance to its cart, added up.</p>
+<p class="ctl"><label>Spread when it stops: <input id="sp" type="number" step="any" inputmode="decimal"></label>  <button id="sp-check">Check</button></p>
+<p id="sp-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Round 2: customers 1 and 2 are now nearer to cart B, so they switch. Cart B moves to (1, 1), cart A to (9, 2). Round 3: nobody switches, so it stops. Squared distances: 1, 2, 1, 2 in the west, 0, 2, 1, 5 in the east. Spread: 14.</p></div></details>
+
+<h3>3. Another day, both carts start at the station.</h3>
+<p>Cart A starts on customer 5, cart B on customer 7. This is where K-means stops.</p>
+<svg id="stuck" viewBox="0 0 640 322" role="img" aria-label="The same map. Lines show which cart each customer walks to: cart A serves customers 1, 2, 5 and 8, cart B serves 3, 4, 6 and 7."></svg>
+<p class="key"><span style="color:#b45309">&#9679; walks to cart A</span> &nbsp; <span style="color:#0b57d0">&#9632; walks to cart B (dashed lines)</span></p>
+<p id="stuck-say"></p>
+<p>Is this a good place for the carts? Why does it stop here?</p>
+<details><summary>Show the answer</summary><div><p>No. Each cart serves two customers in the west and two at the station, from an empty street in between. The spread is 136, almost ten times 14. It stops because nobody switches: customer 1, for example, is 16.25 from cart A and 18.25 from cart B. Stopping does not mean the answer is good.</p></div></details>
+
+<h3>4. With ten features you cannot look at a map. How would you avoid a start like that?</h3>
+<details><summary>Show the answer</summary><div><p>Run it from several different starts, often ten, and keep the result with the smallest spread. Here, any start with one cart in the west and one at the station ends at 14, so the stuck result loses.</p></div></details>
+
+<p class="how"><b>You just placed carts with K-means on a new problem.</b> K-means finds groups by repeating two moves: every dot joins its nearest center, and every center moves to the middle of its dots.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: a library places the stations in a city like the video's. You check one round by hand, fix an unlucky start with ten starts, find the elbow, and see what meters do to the map. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson10/lesson10_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson10_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+// the thirty breakdowns from the video, [km east, km north]: old town 0-9, university 10-18, harbor 19-29
+const D=[[2.9,7.3],[2.7,6.2],[3.0,8.2],[1.7,6.6],[1.2,5.8],[1.2,6.8],[1.8,7.2],[3.0,6.8],[0.6,6.5],[3.9,6.3],[9.0,8.2],[8.5,7.3],[9.1,7.5],[7.9,7.5],[10.2,6.0],[9.8,7.5],[8.4,9.2],[9.7,6.3],[10.3,6.8],[6.1,2.2],[6.0,1.5],[5.4,2.4],[6.7,3.6],[4.7,1.9],[6.5,0.8],[5.7,4.0],[5.9,3.2],[4.7,2.9],[4.4,0.8],[5.6,1.8]];
+const NAME=["orange","violet","teal"],CC=["#b45309","#6d28d9","#0f766e"],KIND=[1,2,3];
+const AX=axes({x:[0,12,2],y:[0,10,2],xl:"km east",yl:"km north",h:550});
+let C=[],a=null,round=0,next="a",done=false,trail=[];
+const d2=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+const near=p=>C.reduce((b,c,i)=>d2(p,c)<d2(p,C[b])?i:b,0);
+const spread=()=>a?D.reduce((s,p,i)=>s+d2(p,C[a[i]]),0).toFixed(1):"";
+function draw(){
+ let s=AX.s+[["old town",2,9.1],["university",10.4,9.1],["harbor",3,1]].map(([t,x,y])=>`<text x="${AX.X(x)}" y="${AX.Y(y)}" text-anchor="middle" fill="#777" font-style="italic">${t}</text>`).join("");
+ trail.forEach((t,g)=>{if(d2(t,C[g])>1e-6)s+=`<path d="M${AX.X(t[0])} ${AX.Y(t[1])}L${AX.X(C[g][0])} ${AX.Y(C[g][1])}" stroke="${CC[g]}" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${AX.X(t[0])}" cy="${AX.Y(t[1])}" r="9" fill="none" stroke="${CC[g]}" stroke-width="2"/>`});
+ D.forEach((p,i)=>s+=a?mark(KIND[a[i]],AX.X(p[0]),AX.Y(p[1]),7,CC[a[i]]):`<circle cx="${AX.X(p[0])}" cy="${AX.Y(p[1])}" r="6" fill="#888"/>`);
+ C.forEach((c,g)=>s+=`<g stroke="#111" stroke-width="3">${mark(KIND[g],AX.X(c[0]),AX.Y(c[1]),15,CC[g])}</g>`);
+ $("city").innerHTML=s;
+ $("asg").disabled=!C.length||next!="a"||done;$("mov").disabled=next!="m";
+}
+function start(idx,say){C=idx.map(i=>[...D[i]]);a=null;round=0;next="a";done=false;trail=[];$("out").innerHTML=say;draw()}
+function assign(){
+ const b=D.map(near),sw=a?b.filter((g,i)=>g!=a[i]).length:null;round++;
+ if(a&&!sw){done=true;$("out").innerHTML=`Round ${round}, assign: no dot changes group. So no center can move any more: <b>done</b>. Spread ${spread()}.`}
+ else{a=b;next="m";$("out").innerHTML=`Round ${round}, assign: ${C.map((c,g)=>`${NAME[g]} has ${a.filter(x=>x==g).length} dots`).join(", ")}.${sw==null?"":` ${sw} dot${sw==1?"":"s"} switched.`} Spread ${spread()}.`}
+ draw()}
+function move(){
+ trail=C.map(c=>[...c]);C=C.map((c,g)=>{const m=D.filter((p,i)=>a[i]==g);return m.length?[m.reduce((s,p)=>s+p[0],0)/m.length,m.reduce((s,p)=>s+p[1],0)/m.length]:c});
+ next="a";$("out").innerHTML=`Round ${round}, move: ${C.map((c,g)=>`${NAME[g]} moves ${Math.sqrt(d2(c,trail[g])).toFixed(1)} km`).join(", ")}. Spread ${spread()}.`;draw()}
+$("vid").onclick=()=>start([6,1,10],"The start from the video: orange and violet on two dots in the old town, teal on a dot at the university. Press Assign.");
+$("bad").onclick=()=>start([9,20,24],"An unlucky start: orange on a dot in the old town, violet and teal on two dots in the harbor. Press Assign.");
+$("own").onclick=()=>start([],"Tap the map to drop up to three centers. Then press Assign.");
+$("asg").onclick=assign;$("mov").onclick=move;
+$("city").onclick=e=>{if(a||C.length>=3){$("out").innerHTML=a?'To drop your own centers, press "Drop your own" first.':'Three centers are down. Press Assign.';return}
+ C.push(AX.inv(e,$("city")));$("out").innerHTML=`${C.length} of 3 centers dropped.${C.length<3?" Tap again, or":""} Press Assign.`;draw()};
+$("vid").click();
+// step 2: the coffee carts, [blocks east, blocks north] for customers 1 to 8
+const CU=[[1,2],[2,2],[1,0],[0,0],[9,2],[10,1],[9,1],[8,4]],BX=v=>64+v*52,BY=v=>232-v*48;
+function grid(){let s="";for(let v=0;v<=10;v++)s+=`<path d="M${BX(v)} ${BY(0)}V${BY(4)}" stroke="#eee"/>`+(v%2?"":`<text x="${BX(v)}" y="${BY(0)+56}" text-anchor="middle">${v}</text>`);
+ for(let v=0;v<=4;v++)s+=`<path d="M${BX(0)} ${BY(v)}H${BX(10)}" stroke="#eee"/><text x="${BX(0)-26}" y="${BY(v)+5}" text-anchor="end">${v}</text>`;
+ return s+`<text x="${BX(5)}" y="314" text-anchor="middle">blocks east</text><text x="${BX(0)}" y="18">blocks north</text>`}
+const cart=(c,t,dx,dy)=>plus(BX(c[0]),BY(c[1]))+`<text x="${BX(c[0])+dx}" y="${BY(c[1])+dy}" font-weight="700"${dx<0?' text-anchor="end"':""}>${t}</text>`;
+const num8=(p,i)=>`<text x="${BX(p[0])+10}" y="${BY(p[1])-10}">${i+1}</text>`;
+let s=grid();CU.forEach((p,i)=>s+=`<circle cx="${BX(p[0])}" cy="${BY(p[1])}" r="7" fill="#555"/>`+num8(p,i));
+$("carts").innerHTML=s+cart(CU[1],"cart A",14,28)+cart(CU[3],"cart B",14,28);
+// the unlucky start: run K-means from customers 5 and 7 until nothing changes
+let K=[CU[4],CU[6]],g=null;for(;;){const h=CU.map(p=>d2(p,K[0])<=d2(p,K[1])?0:1);if(g&&h.every((x,i)=>x==g[i]))break;g=h;K=[0,1].map(k=>{const m=CU.filter((p,i)=>g[i]==k);return[m.reduce((s,p)=>s+p[0],0)/m.length,m.reduce((s,p)=>s+p[1],0)/m.length]})}
+s=grid();CU.forEach((p,i)=>s+=`<path d="M${BX(p[0])} ${BY(p[1])}L${BX(K[g[i]][0])} ${BY(K[g[i]][1])}" stroke="${COL[g[i]?0:1]}" stroke-width="2"${g[i]?' stroke-dasharray="6 5"':""}/>`+mark(g[i]?0:1,BX(p[0]),BY(p[1]),7)+num8(p,i));
+$("stuck").innerHTML=s+cart(K[0],"cart A",-16,-14)+cart(K[1],"cart B",16,26);
+$("stuck-say").textContent=`It stops with cart A at (${K[0].join(", ")}) and cart B at (${K[1].join(", ")}). Spread ${CU.reduce((t,p,i)=>t+d2(p,K[g[i]]),0)}.`;
+num("ae",[[6.5,0.05,"Yes, 6.5. Cart A gets customers 1, 2, 5, 6, 7 and 8, and their average east is 39 / 6 = 6.5."],[9,0.05,"That is the average of the four customers in the east only. Customers 1 and 2 are nearer to A than to B too."],[5.71,0.02,"Close. But customer 3 is nearer to B: its squared distance is 1 to B, and 5 to A."]],"Not yet. Which customers are nearer to A at (2, 2) than to B at (0, 0)? Add their east numbers and divide by how many there are.");
+num("sp",[[14,0.05,"Yes, 14. The carts end at (9, 2) and (1, 1), and the squared distances are 1, 2, 1, 2 in the west and 0, 2, 1, 5 in the east."],[9.5,0.1,"That adds the plain distances. Square them first, or skip the root: east gap² plus north gap²."],[84,0.5,"That is the spread after round 1. Keep going until nobody switches."]],"Not yet. Find where each cart stops. Then, for each customer, add east gap² and north gap² to its own cart, and add up all eight.");
+</script>
 </body></html>

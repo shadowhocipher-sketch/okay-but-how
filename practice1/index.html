@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice 1: Predicting bike-sharing demand · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice 1: Predicting bike-sharing demand</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,105 +16,111 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Practice 1: Predicting bike-sharing demand</h1>
-<p class="meta">About 35 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>Give the model only clues you'd know in advance, and score it only on days it has never seen.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Step 1 needs no code. Step 2 is the script from the video. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(4 minutes)</span></h2>
+<p>These are the 731 days from the video. Tick the clues the model may use. It learns from the same 584 days as in the video, and it is scored on the same 147 days that stay locked away. The scores were worked out beforehand with the same script as in the notebook, so the page needs no Python.</p>
+<p class="ctl"><b>Calendar</b><br>
+<label><input type="checkbox" data-i="0" checked> season, 1 to 4</label><br>
+<label><input type="checkbox" data-i="1" checked> year, 0 for 2011 and 1 for 2012</label><br>
+<label><input type="checkbox" data-i="2" checked> month</label><br>
+<label><input type="checkbox" data-i="3" checked> holiday or not</label><br>
+<label><input type="checkbox" data-i="4" checked> day of the week</label><br>
+<label><input type="checkbox" data-i="5" checked> working day or not</label></p>
+<p class="ctl"><b>Weather</b><br>
+<label><input type="checkbox" data-i="6" checked> weather type, 1 clear to 4 heavy rain or snow</label><br>
+<label><input type="checkbox" data-i="7" checked> temperature</label><br>
+<label><input type="checkbox" data-i="8" checked> feels-like temperature</label><br>
+<label><input type="checkbox" data-i="9" checked> humidity</label><br>
+<label><input type="checkbox" data-i="10" checked> wind speed</label></p>
+<p class="ctl"><b>Riders</b><br>
+<label><input type="checkbox" id="leak"> casual and registered riders, the two parts of the count</label></p>
+<p class="ctl"><button id="all">All eleven clues</button> <button id="none">No clues</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="bars" viewBox="0 0 640 330" role="img" aria-label="Bars of the average miss in bikes: the lazy guess, all eleven clues as in the video, and your clues"></svg>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Load: read the file, one row per day. The table holds 731 days from 2011 and 2012, and almost everything in it is a number, because a model can only work with numbers.</li>
-<li>Pick the features: clues in, and nothing that leaks the answer. The count is the label. Casual and registered add up to it, so they go, together with the row number and the date: eleven clues are left.</li>
-<li>Split: 80% of the days to learn from, 20% locked away. <code>train_test_split</code> hands back the training features, the test features, the training answers and the test answers, in that order, and <code>random_state</code> fixes the shuffle.</li>
-<li>Train: linear regression gives each feature its own weight, plus one intercept. <code>fit</code> finds the weights with the lowest cost, the smallest average of the squared gaps.</li>
-<li>Score: only now unlock the test days. The model's average miss is 617 bikes, against 1,712 for a lazy guess that says the training average every day.</li>
+<li>All eleven clues, as in the video. How far off is the model, next to the lazy guess?<details><summary>What you should see</summary><div><p>617 bikes off, against 1,712 for the lazy guess, which says the training average every day. The model cuts that miss by almost two thirds.</p></div></details></li>
+<li>Now tick casual and registered too.<details><summary>What you should see</summary><div><p>0 bikes off. The model learns to add the two columns up. But tonight nobody knows how many people will ride tomorrow, and that is the very number you want. A clue that already contains the answer is a leak. A score this good is a reason to look for one.</p></div></details></li>
+<li>Untick casual and registered, then press No clues.<details><summary>What you should see</summary><div><p>1,712, the lazy guess exactly. With nothing to go on, the best the model can do is one number for every day: the average of the training days, 4,561 bikes. Every clue it gets is a chance to do better than that.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>label</strong>: the answer we want, here <code>cnt</code>, the day's total rentals.</li>
-<li><strong>clue (feature)</strong>: a column the model may use to make its guess.</li>
-<li><strong>leak</strong>: a clue that already contains the answer, or that you only learn afterwards.</li>
-<li><strong>test set</strong>: the days locked away until the end, used only for scoring.</li>
-<li><strong>weight</strong>: how much the guess changes when that feature goes up by one.</li>
-<li><strong>intercept</strong>: the starting amount, before any weight is added.</li>
-<li><strong>average miss (mean absolute error, MAE)</strong>: the average gap between guess and real count, ignoring the sign.</li>
-<li><strong>lazy guess (baseline)</strong>: the same average guessed every day, with no clues at all.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. In the bike table, which column is the label?</h3><p>A) temp, the temperature<br>B) cnt, the day's total rentals<br>C) registered, the rentals by members</p><details><summary>Show the answer</summary><div><p>B) cnt. It is the answer the model should guess, so it cannot also be a clue. Registered is one part of the count, which makes it a leak, not the label.</p></div></details>
+<h3>2. train_test_split hands back four things. In what order?</h3><details><summary>Show the answer</summary><div><p>The training features, the test features, the training answers, the test answers. Features before answers, and training before test, both times. Mix them up and Python may stop you, or the model may quietly learn from the wrong days.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. In the bike table, which column is the label?</h3>
-<ul>
-<li>A) <code>temp</code>, the temperature</li>
-<li>B) <code>cnt</code>, the day's total rentals</li>
-<li>C) <code>registered</code>, the rentals by members</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) <code>cnt</code>, the day's total rentals. It is the answer we want, so it cannot also be a clue. <code>registered</code> is a part of the count, which makes it a leak, not the label.</p>
-</div></details>
-<h3>2. On the first day, casual plus registered is 331 + 654 = 985, exactly the count. What happens if you keep them as clues?</h3>
-<ul>
-<li>A) The model is almost exactly 0 bikes off, and useless for tomorrow</li>
-<li>B) Python stops with an error</li>
-<li>C) The model gets a little better, which is fine</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) The model is almost exactly 0 bikes off, and useless for tomorrow. It just learns to add the two columns up. Tonight nobody knows how many members and non-members will ride tomorrow, so the clue is not there when you need the guess. That is a leak.</p>
-</div></details>
-<h3>3. <code>train_test_split</code> hands back four things. In what order?</h3>
-<details><summary>Show answer</summary><div><p>The training features, the test features, the training answers, the test answers. Features before answers, and training before test, both times. Mix them up and the model may quietly learn from the wrong days.</p>
-</div></details>
-<h3>4. What does <code>random_state=42</code> do?</h3>
-<ul>
-<li>A) It sends 42 days to the test set</li>
-<li>B) It fixes the shuffle, so you get the same split every time</li>
-<li>C) It sets how many weights the model has</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) It fixes the shuffle, so you get the same split every time. Any number works; 42 is a programmers' joke. How many days go to the test set is set by <code>test_size</code>.</p>
-</div></details>
-<h3>5. The model has eleven clues. What does <code>fit</code> work out?</h3>
-<details><summary>Show answer</summary><div><p>Eleven weights, one per clue, plus one intercept, the starting amount. It picks the ones with the lowest cost, the smallest average of the squared gaps on the training days.</p>
-</div></details>
-<h3>6. Training uses the cost, the average of the squared gaps. Why do we score the test days with the average miss instead?</h3>
-<details><summary>Show answer</summary><div><p>Squared gaps are measured in bikes squared, which nobody can picture. The average miss is simply in bikes, so you can judge whether it is good enough.</p>
-</div></details>
-<h3>7. On the test days the model is 617 bikes off on average. The lazy guess is 1,712 off. Is the model worth having?</h3>
-<details><summary>Show answer</summary><div><p>Yes. It cuts the lazy guess's miss by almost two thirds (about 64%). 617 still sounds like a lot next to an average day of about 4,500 rentals, but the clues know nothing about one-off events.</p>
-</div></details>
-<h3>8. On 29 October 2012 only 22 bikes went out, and the model guessed about 4,271. Why so far off?</h3>
-<details><summary>Show answer</summary><div><p>Hurricane Sandy hit the East Coast that day. The model only knows what is in its columns, and none of the eleven says &quot;hurricane&quot;.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. The table has 731 days. With <code>test_size=0.2</code>, how many days are locked away, and how many are left to learn from? Then do the same for <code>test_size=0.25</code>.</h3>
-<details><summary>Show answer</summary><div><p>731 x 0.2 = 146.2, and scikit-learn rounds the test set up: 147 test days, 731 - 147 = 584 to learn from. 731 x 0.25 = 182.75, rounded up: 183 test days, 548 to learn from.</p>
-</div></details>
-<h3>2. Three test days had real counts of 4,000, 5,000 and 6,000. The model guessed 4,200, 4,900 and 6,300. Work out the average miss and the average squared gap.</h3>
-<details><summary>Show answer</summary><div><p>The gaps are 200, 100 and 300 (too high or too low does not matter). Average miss: (200 + 100 + 300) / 3 = 200 bikes. Squared gaps: 40,000, 10,000 and 90,000. Their average: 140,000 / 3 = about 46,667 bikes squared.</p>
-</div></details>
-<h3>3. The training days had counts of 3,000, 5,000 and 7,000. Two test days had 4,000 and 6,500. What does the lazy guess say, and what is its average miss?</h3>
-<details><summary>Show answer</summary><div><p>Lazy guess: (3,000 + 5,000 + 7,000) / 3 = 5,000 bikes, every day. Misses: 1,000 and 1,500. Average miss: (1,000 + 1,500) / 2 = 1,250 bikes.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook runs the video's five steps on the same table, with pandas and scikit-learn, and prints the video's numbers: 584 and 147 days, an average miss of 617 bikes, 1,712 for the lazy guess. Then it goes two steps further: where the model misses, and whether it can predict a whole new year. The data is the Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
+<h2>Step 2. Run the script <span class="meta">(15 minutes)</span></h2>
+<p>The notebook is the script from the video, with a plain comment on every line. Run it from top to bottom and you get the video's numbers: 731 days, 584 to learn from and 147 locked away, 617 bikes off, 1,712 for the lazy guess, and the worst day, 29 October 2012.</p>
+<p>Then three small experiments. Each one changes one thing. Guess first, then run.</p>
 <ol>
-<li><strong>Load and look.</strong> Read the 731 days and print the first one.</li>
-<li><strong>Pick the clues and split.</strong> Keep eleven clues and lock 147 days away.</li>
-<li><strong>Train.</strong> Fit the model, read its weights, and ask it about a made-up day.</li>
-<li><strong>Guess the test days and score.</strong> The average miss, next to two simple guesses.</li>
-<li><strong>Where does it miss?</strong> The average miss for clear, misty and rainy days.</li>
-<li><strong>A harder test, predict next year.</strong> Learn from 2011, guess 2012.</li>
-<li><strong>Your turn.</strong> Choose your own clues and watch the score.</li>
+<li>Put casual and registered back in. How far off is the model now?</li>
+<li>Mix up the order of the four things the split hands back. Does Python stop you?</li>
+<li>Shuffle with random_state 7 instead of 42. Do the piles change? Does the score?</li>
 </ol>
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/practice1/practice1_practice.ipynb">Open in Google Colab</a> <a class="btn" href="practice1_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/practice1/practice1_practice.ipynb">Open in Google Colab</a><a class="btn" href="practice1_practice.ipynb" download>Download the notebook</a><a class="btn" href="practice1_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib. Data used: <a href="bike_day.csv">bike_day.csv</a>.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>Another shuffle, another score. With the same model and a 20% test set, <code>random_state=7</code> gives about 770 bikes off and <code>random_state=1</code> about 567. With only 147 test days, which days land there moves the score, so compare two models only on the same split. The video did not cover this.</li>
-<li>Score the training days too: <code>mean_absolute_error(train_answers, model.predict(train_features))</code> gives about 649 bikes, close to the test score, so the model has not just memorised its training days. The video scored only the test days.</li>
-<li>Let an AI assistant do the typing: ask it what each column means, which ones leak, to write these five steps, and to explain any line you do not follow. Then check that you can still say why the test set has 147 days. The video did not cover this.</li>
-</ul>
+<p class="how"><b>You just trained a model and scored it on days it had never seen.</b> Give the model only clues you'd know in advance, and score it only on days it has never seen.</p>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h2>Step 3. Go deeper <span class="meta">(optional, about 10 minutes)</span></h2>
+<p>The second half of the notebook, under "Going further (optional)", asks two harder questions. On which weather does the model miss most, and how many days stand behind each average? And can a model that learned only from 2011 predict 2012? Skip it if you like, you can still follow the next lesson.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* T[mask]: average miss in bikes on the 147 test days, for every choice of the eleven clues (bit i = clue i).
+   Worked out once by make_table.py with the notebook's data and settings. With casual and registered added it is 0. */
+const T=[1712,1554,1308,1151,1664,1523,1260,1125,1702,1547,1317,1145,1654,1517,1256,1122,1717,1556,1319,1160,1662,1524,1271,1133,1706,1550,1324,1155,1654,1518,1265,1131,1704,1550,1301,1157,1662,1517,1269,1130,1696,1545,1310,1153,1655,1513,1265,1128,1707,1553,1315,1166,1659,1518,1278,1136,1700,1549,1322,1162,1653,1515,1273,1136,1623,1465,1232,1059,1573,1452,1169,1036,1618,1458,1239,1059,1565,1446,1170,1036,1620,1464,1245,1061,1572,1452,1183,1038,1617,1458,1247,1061,1565,1447,1182,1038,1615,1478,1239,1073,1581,1464,1183,1046,1614,1469,1244,1072,1573,1458,1181,1045,1615,1474,1251,1077,1581,1463,1191,1051,1616,1469,1253,1075,1574,1458,1189,1049,1292,1251,837,710,1286,1239,769,704,1298,1253,827,698,1292,1242,756,693,1292,1248,849,717,1284,1237,786,709,1296,1250,839,709,1288,1240,773,700,1290,1248,836,703,1286,1236,766,698,1298,1252,827,695,1291,1241,755,690,1289,1245,847,713,1282,1234,779,703,1295,1248,839,706,1287,1238,769,698,1267,1198,814,681,1243,1198,743,675,1262,1197,801,666,1243,1196,730,660,1259,1194,816,677,1239,1193,740,672,1254,1194,804,662,1241,1192,727,656,1262,1197,812,681,1242,1196,744,674,1260,1197,802,671,1243,1195,733,664,1256,1193,812,673,1239,1190,737,667,1252,1194,803,662,1241,1190,729,656,1282,1245,832,710,1277,1235,768,702,1291,1247,823,698,1284,1238,755,691,1277,1242,845,716,1276,1233,785,704,1284,1245,836,706,1279,1235,772,696,1281,1242,831,703,1277,1232,766,695,1290,1245,823,694,1284,1235,755,688,1275,1239,842,710,1274,1230,779,699,1283,1242,834,703,1278,1232,770,693,1256,1196,798,675,1236,1195,739,668,1253,1196,785,662,1237,1194,727,655,1248,1189,797,674,1232,1188,735,665,1245,1191,786,660,1235,1189,723,651,1253,1194,798,674,1235,1192,738,666,1251,1195,788,666,1237,1192,728,658,1245,1188,794,668,1231,1185,730,658,1244,1190,785,660,1234,1186,722,650,1283,1246,832,710,1279,1235,767,703,1292,1249,823,698,1286,1238,755,691,1279,1243,845,716,1277,1233,785,706,1286,1246,836,706,1281,1236,772,697,1282,1243,831,703,1279,1232,766,695,1291,1247,823,694,1285,1236,755,688,1278,1240,842,711,1275,1229,778,700,1285,1243,834,704,1279,1233,769,694,1259,1196,800,677,1237,1196,740,670,1255,1195,787,663,1239,1194,727,656,1250,1190,799,674,1233,1189,736,666,1246,1191,788,660,1236,1190,723,652,1255,1195,799,676,1237,1193,739,668,1253,1195,790,667,1239,1193,729,659,1247,1189,796,668,1233,1186,731,659,1245,1190,787,660,1235,1187,723,651,1703,1508,1312,1146,1636,1490,1266,1124,1693,1502,1321,1143,1627,1484,1262,1123,1707,1517,1323,1155,1638,1497,1278,1132,1697,1511,1327,1153,1630,1492,1274,1132,1695,1515,1307,1157,1637,1492,1274,1136,1688,1508,1317,1154,1629,1487,1270,1134,1695,1518,1319,1165,1637,1495,1285,1142,1689,1514,1324,1163,1630,1491,1282,1141,1621,1464,1205,1046,1573,1452,1151,1020,1616,1458,1216,1046,1564,1446,1152,1019,1618,1464,1206,1048,1571,1452,1161,1018,1615,1458,1215,1048,1565,1447,1160,1018,1614,1479,1212,1062,1581,1464,1166,1031,1612,1470,1223,1060,1573,1458,1165,1029,1611,1474,1213,1063,1580,1463,1170,1033,1611,1468,1220,1061,1573,1458,1168,1032,1264,1188,837,681,1238,1186,742,676,1263,1190,825,668,1243,1188,731,663,1259,1186,845,686,1239,1183,756,683,1257,1189,834,673,1242,1186,744,669,1262,1187,836,675,1240,1184,738,668,1261,1189,827,667,1242,1187,730,660,1258,1185,843,678,1238,1182,750,674,1257,1188,834,670,1242,1184,743,666,1256,1183,814,676,1229,1183,741,673,1251,1182,800,661,1230,1181,728,656,1250,1179,815,679,1225,1177,739,672,1245,1179,803,662,1227,1177,725,656,1252,1182,812,677,1228,1180,741,670,1249,1182,802,665,1229,1180,731,658,1246,1178,810,673,1226,1176,736,666,1243,1179,801,662,1228,1176,728,655,1245,1180,818,674,1228,1179,737,667,1245,1183,807,661,1232,1181,724,655,1240,1180,827,678,1229,1176,748,671,1239,1183,816,665,1233,1179,735,658,1243,1181,817,666,1230,1178,732,660,1245,1183,808,658,1233,1180,723,653,1237,1179,825,668,1229,1175,740,662,1238,1182,816,661,1232,1178,732,655,1242,1176,798,670,1219,1176,735,665,1238,1175,785,656,1221,1175,723,650,1234,1169,797,671,1212,1168,731,664,1231,1170,786,656,1215,1170,718,649,1238,1173,797,667,1218,1172,734,659,1236,1174,788,657,1220,1173,724,650,1231,1168,794,666,1213,1167,726,657,1229,1170,785,657,1215,1168,718,648,1246,1181,819,675,1229,1179,737,668,1247,1184,808,662,1233,1181,724,656,1241,1180,827,678,1230,1177,748,672,1240,1183,816,665,1233,1179,735,659,1244,1181,818,667,1231,1178,732,661,1246,1183,809,659,1233,1180,723,654,1238,1180,825,669,1230,1175,740,663,1239,1182,817,661,1233,1178,732,655,1245,1177,800,672,1220,1177,736,667,1240,1177,787,657,1223,1176,723,651,1236,1170,799,672,1214,1170,732,665,1233,1171,788,657,1217,1171,718,650,1240,1174,799,669,1219,1174,735,662,1239,1175,790,659,1222,1175,726,652,1232,1169,795,667,1214,1168,727,658,1230,1171,787,658,1217,1170,719,649,1647,1533,1224,1114,1627,1492,1211,1089,1643,1526,1238,1110,1618,1486,1216,1088,1649,1535,1228,1123,1631,1493,1221,1097,1643,1528,1240,1118,1622,1488,1223,1095,1641,1532,1225,1122,1624,1490,1218,1096,1639,1526,1236,1118,1617,1486,1223,1094,1641,1532,1230,1129,1624,1492,1226,1100,1638,1527,1239,1125,1618,1487,1229,1098,1556,1436,1141,1026,1534,1424,1123,999,1554,1429,1155,1025,1527,1417,1128,1000,1558,1437,1150,1025,1532,1424,1131,1000,1556,1431,1161,1024,1526,1419,1130,1000,1551,1444,1160,1036,1540,1429,1141,1010,1551,1438,1168,1034,1533,1423,1143,1009,1554,1446,1164,1038,1537,1427,1142,1010,1555,1441,1170,1035,1532,1423,1140,1008,1259,1233,779,680,1266,1223,732,674,1267,1236,767,668,1276,1227,720,663,1254,1233,786,679,1266,1225,743,672,1264,1235,773,669,1273,1226,730,662,1256,1229,778,673,1264,1220,732,667,1266,1234,768,665,1275,1224,721,659,1254,1229,783,671,1264,1221,738,665,1263,1232,774,664,1272,1224,729,660,1223,1180,750,651,1217,1176,707,645,1225,1179,736,638,1218,1174,692,630,1216,1177,749,646,1211,1173,700,636,1217,1178,735,633,1213,1173,687,623,1221,1178,755,657,1217,1173,709,648,1224,1178,742,646,1218,1173,696,637,1214,1174,746,647,1212,1171,698,634,1216,1176,735,638,1214,1172,688,626,1254,1230,785,688,1262,1223,739,681,1264,1234,774,677,1273,1226,727,670,1253,1228,793,685,1262,1225,751,675,1263,1231,782,675,1268,1226,738,665,1252,1227,783,680,1260,1220,739,673,1263,1232,774,672,1271,1224,727,666,1253,1225,789,679,1260,1221,748,669,1262,1228,780,672,1267,1224,738,662,1224,1182,749,655,1216,1177,710,646,1226,1182,735,642,1219,1176,696,633,1215,1177,744,647,1210,1173,706,635,1217,1179,731,636,1213,1175,693,624,1224,1181,750,659,1217,1176,712,648,1226,1181,739,649,1219,1176,700,638,1212,1175,741,647,1211,1171,701,632,1216,1177,733,639,1214,1173,693,625,1255,1230,782,684,1263,1222,737,678,1264,1234,770,672,1274,1226,724,666,1253,1230,790,683,1263,1224,748,674,1262,1232,778,672,1270,1225,736,664,1252,1227,780,677,1261,1218,736,670,1263,1232,771,669,1272,1223,724,662,1253,1226,787,676,1261,1220,745,668,1262,1229,778,669,1268,1223,735,661,1222,1181,748,653,1216,1176,708,646,1224,1180,734,639,1218,1175,694,631,1214,1177,746,646,1210,1173,704,635,1216,1178,733,634,1212,1173,690,623,1221,1179,751,657,1216,1174,710,647,1224,1179,739,647,1218,1174,698,636,1212,1174,743,646,1210,1170,699,633,1215,1176,733,638,1213,1172,690,625,1618,1469,1216,1097,1589,1440,1201,1075,1614,1464,1230,1096,1581,1434,1204,1076,1621,1479,1221,1102,1591,1448,1209,1082,1616,1473,1233,1101,1583,1444,1210,1081,1614,1477,1221,1108,1594,1443,1210,1087,1612,1469,1231,1106,1586,1438,1212,1085,1617,1479,1226,1113,1594,1447,1219,1092,1614,1474,1234,1110,1587,1445,1218,1090,1558,1429,1140,1022,1535,1419,1119,993,1555,1423,1154,1022,1528,1413,1124,993,1558,1434,1139,1020,1531,1421,1125,992,1555,1429,1152,1019,1526,1416,1125,992,1551,1444,1153,1033,1541,1425,1137,1004,1551,1437,1162,1031,1535,1420,1139,1003,1555,1443,1155,1034,1537,1424,1134,1003,1555,1438,1162,1032,1533,1420,1133,1001,1197,1152,751,637,1194,1149,692,632,1202,1154,737,625,1198,1151,679,620,1194,1151,761,637,1194,1148,694,631,1198,1154,746,626,1198,1151,682,621,1196,1152,752,632,1199,1150,690,626,1202,1154,739,624,1201,1152,679,618,1192,1150,758,630,1195,1147,688,625,1197,1152,746,624,1198,1150,681,619,1190,1151,748,639,1192,1148,698,636,1192,1151,733,626,1193,1148,683,621,1188,1147,748,638,1185,1144,693,630,1188,1148,735,625,1188,1145,680,617,1189,1149,751,642,1192,1146,700,635,1191,1149,738,631,1193,1146,688,624,1183,1146,745,638,1185,1143,692,629,1186,1147,735,630,1188,1144,682,621,1190,1151,746,631,1192,1149,691,626,1197,1154,731,618,1196,1152,677,613,1187,1151,756,633,1193,1147,695,627,1192,1153,743,622,1196,1150,682,616,1190,1153,744,627,1197,1150,687,621,1197,1155,732,618,1198,1153,677,612,1187,1149,753,625,1193,1147,687,619,1192,1152,742,618,1196,1149,678,612,1188,1150,744,636,1188,1147,699,631,1191,1150,730,623,1190,1147,685,617,1184,1144,743,638,1182,1142,694,629,1186,1146,731,625,1186,1143,680,616,1188,1147,746,641,1188,1144,699,633,1191,1149,734,630,1191,1146,687,622,1180,1146,739,635,1181,1142,692,624,1183,1147,729,627,1184,1144,683,616,1191,1151,747,633,1192,1148,691,628,1198,1153,733,620,1196,1151,678,616,1188,1150,758,634,1192,1147,695,628,1193,1153,744,623,1196,1150,682,617,1191,1152,746,629,1196,1149,688,623,1197,1154,734,620,1198,1151,677,614,1187,1148,755,626,1193,1146,688,621,1193,1151,743,620,1196,1149,678,615,1188,1150,745,637,1189,1146,699,633,1190,1150,730,624,1191,1147,684,618,1184,1144,745,637,1182,1142,694,629,1186,1146,732,624,1186,1143,680,615,1187,1147,747,641,1189,1144,699,634,1190,1148,735,630,1191,1146,687,622,1180,1145,741,636,1182,1142,691,626,1183,1146,731,628,1185,1143,682,617];
+const LAZY=T[0],VIDEO=T[2047],AVG=4561,f=v=>v.toLocaleString("en-US");
+const boxes=[...document.querySelectorAll("[data-i]")];
+function draw(){
+ let mask=0;boxes.forEach(b=>{if(b.checked)mask|=1<<+b.dataset.i});
+ const n=boxes.filter(b=>b.checked).length,leak=$("leak").checked,v=leak?0:T[mask];
+ const rows=[["No clues: the lazy guess",LAZY,"#888"],["All eleven clues, as in the video",VIDEO,"#888"],["Your clues",v,COL[0]]];
+ const X=b=>20+b/2000*590;let s="";
+ for(let b=0;b<=2000;b+=500)s+=`<path d="M${X(b)} 34V262" stroke="#eee"/><text x="${X(b)}" y="290" text-anchor="middle">${f(b)}</text>`;
+ s+=`<text x="${X(1000)}" y="322" text-anchor="middle">average miss on the 147 test days, in bikes</text>`;
+ rows.forEach((r,i)=>{const y=40+i*76,w=X(r[1])-X(0),inside=w>420;
+  s+=`<text x="20" y="${y+14}" ${i==2?'font-weight="700"':""}>${r[0]}</text><rect x="20" y="${y+24}" width="${Math.max(w,1)}" height="30" fill="${r[2]}"/>`;
+  s+=`<text x="${inside?X(r[1])-8:X(r[1])+8}" y="${y+46}" ${inside?'text-anchor="end" style="fill:#fff;stroke:none"':""}>${f(r[1])}</text>`});
+ $("bars").innerHTML=s;
+ let t=`Your model uses ${n+(leak?2:0)} clue${n+(leak?2:0)==1?"":"s"}. <b>Average miss: ${f(v)} bikes</b> on the 147 test days. The lazy guess misses by ${f(LAZY)}.`;
+ if(leak)t+=" Casual plus registered is the count itself, so the model adds them up.";
+ else if(n==0)t+=` With no clue, the model guesses the training average, ${f(AVG)} bikes, every day.`;
+ $("out").innerHTML=t;
+}
+boxes.forEach(b=>b.onchange=draw);$("leak").onchange=draw;
+$("all").onclick=()=>{boxes.forEach(b=>b.checked=true);draw()};
+$("none").onclick=()=>{boxes.forEach(b=>b.checked=false);draw()};
+draw();
+</script>
 </body></html>

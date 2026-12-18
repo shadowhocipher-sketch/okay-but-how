@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 8 practice: Decision trees · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 8 practice: Decision trees</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,111 +16,153 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 8 practice: Decision trees</h1>
-<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A decision tree predicts with a chain of yes-or-no questions, and it learns them by always asking the question that leaves the least mixed piles.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 10 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(3 minutes)</span></h2>
+<p>These are Mia's sixteen plants from the video: eight thrived, eight died. Pick a pile, see what each question would do to it, and ask one. Tap a pile in the drawing, or choose it from the list.</p>
+<svg id="tree" class="tap" viewBox="0 0 640 446" role="img" aria-label="The tree you are growing. Each pile shows its plants. The same counts are in the text below."></svg>
+<p class="key"><span style="color:#1b7f4b">&#9670; thrived</span> &nbsp; <span style="color:#b45309">&#9679; died</span> &nbsp; dashed box: the pile you picked</p>
+<p id="out" class="out" aria-live="polite"></p>
+<p class="ctl"><label>Pile: <select id="pile"></select></label></p>
+<div id="asks"></div>
+<p class="ctl"><button id="undo">Undo</button> <button id="reset">Start again</button></p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>A tree predicts by starting at the root, following the answers down a branch, and stopping at a leaf. The leaf answers with the majority of the plants in it.</li>
-<li>The computer grows the tree itself. It tries every question and keeps the one that leaves the two piles least mixed: for Mia's plants the sunny window, not watering, and never the pot colour. Then it does the same inside each pile.</li>
-<li>It stops asking when a pile is pure, when it runs out of questions, or when we tell it to stop.</li>
-<li>You can read a tree, it needs no scaling because each question looks at one feature, and number features work too: &quot;more than six hours of sun?&quot; A tree can even predict a number, with the average of each leaf.</li>
-<li>The catch: let it keep asking and it memorises. Asking about the pot gets all sixteen plants right, but only because it remembers a cactus and a fern one by one. That is overfitting.</li>
+<li>At the top, which question leaves the fewest odd plants out? Ask it.<details><summary>What you should see</summary><div><p>The sunny window: one odd plant in each pile. Watering leaves four. The pot leaves eight: half and half on both sides, so it tells you nothing.</p></div></details></li>
+<li>Now ask "Watered every week?" on both sides. Where does the basil land, sunny and watered? And the hallway plant, no sun but watered?<details><summary>What you should see</summary><div><p>Four leaves: 6 thrived and 0 died, 1 and 1, 1 and 3, 0 and 4. The basil's leaf says thrives, the hallway plant's leaf says dies. The sunny, dry leaf is a tie. The tree gets 14 of 16 right.</p></div></details></li>
+<li>Keep going: ask "Red pot?" in the two mixed leaves.<details><summary>What you should see</summary><div><p>Every leaf is pure now, and all 16 are right. But three leaves hold a single plant, the cactus and the fern among them. And the rules disagree: on the sunny side a red pot means thrives, in the shade a blue pot does. That is memorising.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>root</strong>: the first question, drawn at the top of the tree.</li>
-<li><strong>branch</strong>: one answer to a question, leading down to the next one.</li>
-<li><strong>leaf</strong>: where the questions stop; it answers with its majority.</li>
-<li><strong>pure pile</strong>: a pile where every plant had the same result.</li>
-<li><strong>cut point</strong>: the number in a question like &quot;more than six hours?&quot;.</li>
-<li><strong>overfitting</strong>: learning the examples by heart instead of the rule.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. When does a tree stop asking?</h3><details><summary>Show the answer</summary><div><p>When a pile is pure, when it runs out of questions, or when we tell it to stop, for example after two questions.</p></div></details>
+<h3>2. KNN needs scaled features. Why does a tree not?</h3><details><summary>Show the answer</summary><div><p>A tree never measures distance. Each question looks at one feature on its own, like "more than six hours of sun?", so hours and litres can sit side by side, just as they are.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. Where does a tree start, and how does a leaf answer?</h3>
-<ul>
-<li>A) It starts at the leaves and works up to the root</li>
-<li>B) It starts at the root; a leaf answers with the majority of its plants</li>
-<li>C) It starts at the root; a leaf answers with the first plant that landed there</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) It starts at the root; a leaf answers with the majority of its plants. The root is the first question, drawn at the top. A leaf holding six plants that thrived and none that died says &quot;thrives&quot;.</p>
-</div></details>
-<h3>2. Mia's hallway plant gets no sun, but she waters it every week. What does the two-question tree say?</h3>
-<ul>
-<li>A) It thrives, because it is watered</li>
-<li>B) It dies</li>
-<li>C) It is a tie</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) It dies. Start at the root: sunny window? No. Then: watered every week? Yes. That leaf holds one plant that thrived and three that died, so the majority says it dies. Answer A skips the root.</p>
-</div></details>
-<h3>3. Sunny window splits the plants 7 thrived to 1, and 1 to 7. Watering splits them 7 to 3, and 1 to 5. Pot colour splits them 4 to 4, and 4 to 4. Which question becomes the root?</h3>
-<ul>
-<li>A) Sunny window</li>
-<li>B) Watering</li>
-<li>C) Pot colour</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) Sunny window. It leaves only one odd plant out in each pile. Watering leaves four odd plants out in total, and pot colour leaves both piles half and half, which tells you nothing.</p>
-</div></details>
-<h3>4. When does a tree stop asking questions?</h3>
-<details><summary>Show answer</summary><div><p>When a pile is pure (all thrived or all died), when it runs out of questions, or when we tell it to stop, for example after two questions.</p>
-</div></details>
-<h3>5. Why does a tree need no scaling, when KNN does?</h3>
-<ul>
-<li>A) Because trees only work with yes-or-no features</li>
-<li>B) Because each question looks at one feature on its own, and a tree never measures distance</li>
-<li>C) Because the computer scales the features secretly</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Each question looks at one feature on its own, and a tree never measures distance. So hours of sun and litres of water can sit side by side, just as they are. Answer A is wrong: number features work too.</p>
-</div></details>
-<h3>6. A tree asks &quot;more than six hours of sun?&quot;. Who picked the six, and how?</h3>
-<details><summary>Show answer</summary><div><p>The computer. It tries the possible cut points, for example more than two, four or six hours, and keeps the one that leaves the least mixed piles.</p>
-</div></details>
-<h3>7. A tree predicts how tall a plant will grow, in centimeters. What does a leaf answer?</h3>
-<ul>
-<li>A) The majority of its plants</li>
-<li>B) The average height of its plants</li>
-<li>C) The tallest plant in it</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The average height of its plants. A majority vote works for labels like thrived or died. For a number, the leaf takes the average.</p>
-</div></details>
-<h3>8. After asking about the pot, the tree gets all sixteen plants right. Is it a better tree?</h3>
-<details><summary>Show answer</summary><div><p>No. Its rules say a red pot saves a plant on one branch and a blue pot on another. That is not a rule about plants: it remembers the cactus and the fern one by one. It is memorising, overfitting, and it will be wrong on new plants.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. A café wants to guess which customers order cake. Weekend: 9 of 10 customers ordered cake. Weekdays: 2 of 10 did. Paying by card: 6 of 10 ordered. Paying cash: 5 of 10 did. Count the odd customers out for each question. Which question goes at the top?</h3>
-<details><summary>Show answer</summary><div><p>Weekend question: the weekend pile has 1 odd customer out (the one who did not order), the weekday pile has 2 (the two who did). That is 3 in total. Card question: the card pile has 4 odd customers out, the cash pile 5. That is 9 in total. The weekend question leaves fewer odd ones out, so it goes at the top. Card or cash is the café's pot colour.</p>
-</div></details>
-<h3>2. Five plants got 2, 3, 5, 8 and 9 hours of sun. The first three died, the last two thrived. Which cut points does the computer try, and which one wins?</h3>
-<details><summary>Show answer</summary><div><p>The values are already in order. The cuts sit halfway between neighbours: 2.5, 4, 6.5 and 8.5. At &quot;more than 6.5 hours&quot; the left pile holds the three that died and the right pile the two that thrived. No odd plant out, so 6.5 wins.</p>
-</div></details>
-<h3>3. A tree predicts plant height. One leaf holds four plants that grew 10, 12, 14 and 16 cm. What does it predict for a new plant that lands there?</h3>
-<details><summary>Show answer</summary><div><p>The average: 10 + 12 + 14 + 16 = 52, and 52 / 4 = 13 cm.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook puts Mia's sixteen plants into scikit-learn and lets the library grow the tree from the video. Then it tries a number feature, and a classic real dataset: 150 iris flowers.</p>
-<ol>
-<li><strong>Mia's sixteen plants.</strong> Count the piles each question makes.</li>
-<li><strong>Grow the tree and ask it.</strong> Grow two questions deep, then ask about the basil and the hallway plant.</li>
-<li><strong>Let it keep asking.</strong> Watch the full tree memorise, then stop it with a rule.</li>
-<li><strong>A number feature.</strong> Find the cut point for hours of sun.</li>
-<li><strong>Your turn, a real dataset.</strong> Grow a tree on iris flowers and choose its depth.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>You sell things online and post them yourself. Last month you sent ten parcels, and five arrived late. You would like to guess which ones will be late. (The numbers are made up.)</p>
+<table><tr><th>Parcel</th><th>Crosses a border?</th><th>Over 10 kg?</th><th>Gift-wrapped?</th><th>Arrived</th></tr>
+<tr><td>1</td><td>yes</td><td>yes</td><td>no</td><td>late</td></tr>
+<tr><td>2</td><td>no</td><td>no</td><td>no</td><td>on time</td></tr>
+<tr><td>3</td><td>yes</td><td>no</td><td>yes</td><td>on time</td></tr>
+<tr><td>4</td><td>yes</td><td>yes</td><td>no</td><td>late</td></tr>
+<tr><td>5</td><td>no</td><td>yes</td><td>no</td><td>on time</td></tr>
+<tr><td>6</td><td>no</td><td>no</td><td>yes</td><td>late</td></tr>
+<tr><td>7</td><td>yes</td><td>no</td><td>no</td><td>late</td></tr>
+<tr><td>8</td><td>no</td><td>no</td><td>no</td><td>on time</td></tr>
+<tr><td>9</td><td>yes</td><td>yes</td><td>no</td><td>late</td></tr>
+<tr><td>10</td><td>no</td><td>no</td><td>no</td><td>on time</td></tr></table>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson08/lesson08_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson08_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson08_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>scikit-learn does not count odd ones out. It scores how mixed a pile is with Gini, or with entropy if you set <code>criterion=&quot;entropy&quot;</code>. That is the next lesson.</li>
-<li>The video said a tree can predict a number. The notebook does not practise it, but you can: <code>DecisionTreeRegressor(max_depth=1)</code> from <code>sklearn.tree</code> works like the classifier, and each leaf predicts the average of its examples.</li>
-<li>The same examples can grow different trees. Remove one plant from the table in Task 1 and grow the tree again: small changes in the data can change the questions. The video did not cover this.</li>
-</ul>
+<h3>1. Which question goes at the top of the tree?</h3>
+<p>For each question, split the ten parcels into two piles and count the odd ones out.</p>
+<p class="ctl"><label>Top question: <select id="top"><option value="">Choose one</option><option value="border">Crosses a border?</option><option value="heavy">Over 10 kg?</option><option value="gift">Gift-wrapped?</option></select></label> <button id="top-check">Check</button></p>
+<p id="top-say" class="say" aria-live="polite"></p>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>2. Keep asking until every pile is pure.</h3>
+<p>With only the top question, each pile answers with its majority. How many of the ten does that get right?</p>
+<p class="ctl"><label>Parcels right: <input id="right" type="number" step="any" inputmode="decimal"></label> of 10 <button id="right-check">Check</button></p>
+<p id="right-say" class="say" aria-live="polite"></p>
+<p>Now keep asking inside each pile until no parcel is odd. Which question wins there, and what does the tree learn about gift wrap?</p>
+<details><summary>Show the answer</summary><div><p>Gift wrap wins in both piles: it leaves no odd parcel out, weight leaves one. Now all ten are right. The rules: across a border, gift-wrapped means on time. At home, gift-wrapped means late. That is no rule about parcels. It is parcel 3 and parcel 6, remembered one by one.</p></div></details>
+
+<h3>3. A new parcel crosses a border, weighs 2 kg, and is gift-wrapped.</h3>
+<p>What does the grown tree say? What would you bet on?</p>
+<details><summary>Show the answer</summary><div><p>The grown tree says on time, because of parcel 3 alone. The one-question tree says late, like four of the five border parcels. Ten parcels cannot prove it, but I would bet on late: at home, the grown tree says gift wrap makes parcels late.</p></div></details>
+
+<h3>4. How could you find out which tree to trust?</h3>
+<details><summary>Show the answer</summary><div><p>Test both on parcels they have not seen. Before next month's parcels arrive, ask both trees about each one, and count which tree gets more right. The next lesson shows how to stop a tree before it memorises.</p></div></details>
+
+<p class="how"><b>You just grew a decision tree on a new problem.</b> A decision tree predicts with a chain of yes-or-no questions, and it learns them by always asking the question that leaves the least mixed piles.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: a library grows the tree from Mia's sixteen plants, then you find the cut point for a number feature, hours of sun, and grow a tree for 150 real iris flowers. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson08/lesson08_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson08_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+// Mia's sixteen plants from the video: [sunny window, watered every week, red pot, thrived], 1 = yes
+const P=[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,0,1],[1,1,0,1],[1,1,0,1],[1,0,1,1,"the cactus"],[1,0,0,0],[0,1,0,1,"the fern"],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+const Q=["Sunny window?","Watered every week?","Red pot?"],QS=["Sunny?","Watered?","Red pot?"],QN=["sunny window","watered","red pot"];
+const LV=[14,134,254,374],COLS=[8,6,4,3],SP=20;
+let root,sel,hist;
+const node=(ids,path)=>({ids,path,q:null,kids:null});
+const cnt=ids=>{const t=ids.filter(i=>P[i][3]).length;return[t,ids.length-t]};
+const odd=ids=>Math.min(...cnt(ids));
+const right=ids=>Math.max(...cnt(ids));
+const leaves=(n=root)=>n.kids?[...leaves(n.kids[0]),...leaves(n.kids[1])]:[n];
+const pile=ids=>{const[t,d]=cnt(ids);return`${t} thrived, ${d} died`};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const name=n=>n.path.length?cap(n.path.map(([q,a])=>QN[q]+": "+(a?"yes":"no")).join(", ")):"All 16 plants";
+const free=n=>[0,1,2].filter(q=>!n.path.some(p=>p[0]==q));
+function reset(){root=node(P.map((p,i)=>i),[]);sel=root;hist=[];draw()}
+function split(n,q){n.q=q;n.kids=[1,0].map(a=>node(n.ids.filter(i=>P[i][q]==a),[...n.path,[q,a]]));hist.push(n);
+ const m=leaves().filter(l=>odd(l.ids)&&free(l).length).sort((a,b)=>a.path.length-b.path.length);sel=m[0]||n.kids[0];draw()}
+function pos(n){let i=0;n.path.forEach(([q,a])=>i=i*2+(a?0:1));return[(i+.5)*640/2**n.path.length,LV[n.path.length]]}
+function block(n){
+ const[x,y]=pos(n),d=n.path.length,k=COLS[d],ids=[...n.ids].sort((a,b)=>P[b][3]-P[a][3]),w=Math.min(k,ids.length)*SP;let s="";
+ ids.forEach((i,j)=>s+=mark(P[i][3]?3:1,x-w/2+SP/2+(j%k)*SP,y+10+Math.floor(j/k)*SP,7));
+ const[t,dd]=cnt(n.ids);
+ s+=`<text x="${x}" y="${y+60}" text-anchor="middle"${n.kids?' font-weight="700"':""}>${n.kids?QS[n.q]:t>dd?"thrives":dd>t?"dies":"tie"}</text>`;
+ if(n==sel)s+=`<rect x="${x-w/2-8}" y="${y-4}" width="${w+16}" height="${n.kids?44:70}" fill="none" stroke="#111" stroke-dasharray="5 4"/>`;
+ if(n.kids)n.kids.forEach((c,a)=>{const[cx,cy]=pos(c),mx=(x+cx)/2,my=(y+68+cy-4)/2;
+  s+=`<path d="M${x} ${y+68}L${cx} ${cy-4}" stroke="#888" stroke-width="2"/><text x="${a?mx+6:mx-6}" y="${my+6}"${a?"":' text-anchor="end"'}>${a?"no":"yes"}</text>`+block(c)});
+ return s}
+function draw(){
+ const L=leaves(),deep=Math.max(...L.map(l=>l.path.length)),r=L.reduce((s,l)=>s+right(l.ids),0),one=L.filter(l=>l.ids.length==1);
+ $("tree").setAttribute("viewBox",`0 0 640 ${LV[deep]+74}`);$("tree").innerHTML=block(root);
+ let s=hist.length?`Your tree: ${L.length} leaves, ${deep} question${deep>1?"s":""} deep. It gets <b>${r} of 16</b> plants right.`:"No questions yet: one pile of 16 plants, 8 thrived and 8 died. As mixed as it gets.";
+ if(one.length)s+=` ${one.length>1?one.length+" leaves hold":"One leaf holds"} a single plant (${one.map(l=>P[l.ids[0]][4]||"a plant that "+(P[l.ids[0]][3]?"thrived":"died")).join(", ")}).`;
+ $("out").innerHTML=s;
+ $("pile").innerHTML=L.map((l,i)=>`<option value="${i}"${l==sel?" selected":""}>${name(l)} (${l.ids.length} plant${l.ids.length>1?"s":""})</option>`).join("");
+ const[t,d]=cnt(sel.ids),f=free(sel);let a=`<p>This pile: ${pile(sel.ids)}.</p>`;
+ if(!t||!d)a+="<p>It is pure: every plant in it had the same result. Nothing left to ask.</p>";
+ else if(!f.length)a+="<p>All three questions are used on this branch.</p>";
+ else{a+="<p>What would each question do to it?</p>";f.forEach(q=>{const y=sel.ids.filter(i=>P[i][q]),n=sel.ids.filter(i=>!P[i][q]),o=odd(y)+odd(n);
+  a+=`<p class="ctl"><button data-q="${q}"${y.length&&n.length?"":" disabled"}>Ask: ${Q[q]}</button> Yes: ${pile(y)}. No: ${pile(n)}. <b>${o} odd plant${o==1?"":"s"} out.</b></p>`})}
+ $("asks").innerHTML=a;$("asks").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>split(sel,+b.dataset.q));
+ $("undo").disabled=!hist.length;
+}
+$("pile").onchange=()=>{sel=leaves()[+$("pile").value];draw()};
+$("undo").onclick=()=>{const n=hist.pop();n.q=null;n.kids=null;sel=n;draw()};
+$("reset").onclick=reset;
+$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect(),q=640/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q;
+ const b=leaves().map(l=>{const[cx,cy]=pos(l);return[Math.hypot(cx-x,cy+30-y),l]}).sort((a,b)=>a[0]-b[0])[0];if(b&&b[0]<70){sel=b[1];draw()}};
+reset();
+// step 2: the top question for the ten parcels
+const TOP={border:"Yes. Crosses a border: 4 late and 1 on time. Stays home: 1 late and 4 on time. Two odd parcels out, the fewest.",
+ heavy:"Close, but no. Over 10 kg: 3 late and 1 on time. Lighter: 2 late and 4 on time. That is three odd parcels out. Count the border question.",
+ gift:"No. Gift-wrapped: 1 late, 1 on time. Not gift-wrapped: 4 and 4. Five odd parcels out, half and half on both sides. Gift wrap is this shop's pot colour."};
+$("top-check").onclick=()=>$("top-say").textContent=TOP[$("top").value]||"Pick a question first.";
+num("right",[[8,0,"Yes, 8. Each pile answers with its majority, and each pile has one odd parcel out: parcel 3 and parcel 6."],[10,0,"That would need two pure piles. Parcel 3 crossed a border and came on time, and parcel 6 stayed home and was late."],[2,0,"That is how many it gets wrong. How many does it get right?"]],"Not yet. Border parcels get the answer late, the others on time. Count the parcels where that is true.");
+</script>
 </body></html>

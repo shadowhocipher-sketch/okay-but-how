@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 6 practice: Linear regression, the model and the cost · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 6 practice: Linear regression, the model and the cost</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,97 +16,129 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 6 practice: Linear regression, the model and the cost</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A line is a starting amount plus so much per step, and the best line has the smallest average squared gap.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 12 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(4 minutes)</span></h2>
+<p>These are the 731 real days from the video, from the bike share in Washington, D.C.: temperature across, rides up. Drag the two round handles to move the line, or use the sliders, and watch the cost. Lower is better.</p>
+<p class="ctl"><button id="flat">Flat line</button> <button id="steep">Steep line</button> <button id="best">Best line</button></p>
+<p class="ctl"><label>Left handle, rides at 0 degrees: <input type="range" id="a" min="-2000" max="10000" step="50"></label></p>
+<p class="ctl"><label>Right handle, rides at 30 degrees: <input type="range" id="b" min="-2000" max="10000" step="50"></label></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="bikes" viewBox="0 0 640 520" role="img" aria-label="731 days as dots, temperature across and rides up, with your line and two marked days. The cost and both days are written above the chart."></svg>
+<p class="key"><span style="color:#1b7f4b">&#9670;</span> 4 July 2011 &nbsp; <span style="color:#9d2463">&#9650;</span> 29 October 2012, the day Hurricane Sandy hit. Dotted lines show their gaps.</p>
+<p class="meta">Data: Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Linear regression predicts a number with a straight line. It is called regression because the answer is a number, like a count of rides, not a category, like spam or not spam.</li>
-<li>The whole line is two numbers: a starting amount, what the line says at zero (the intercept), and so much for every step (the slope). For the Washington bikes: about 2,300 rides, plus about 140 for every degree.</li>
-<li>Real models often use several clues. Each clue gets its own &quot;so much per step&quot; number, and there is still one starting amount.</li>
-<li>The error is the gap, straight up or down, between a dot and the line. Every day has its own gap: on 4 July 2011 the line was off by about 3 rides, on the day Hurricane Sandy hit by about 4,100.</li>
-<li>To score a whole line, square each gap and take the average: that is the cost (mean squared error, MSE). The best line is the one with the lowest cost. Staying close to all the dots matters more than hitting a few exactly.</li>
+<li>Press Flat line, then Steep line. Which costs more?<details><summary>What you should see</summary><div><p>The steep line, about 5 million. The flat line, which guesses the average, 4,504 rides, every day, costs about 3.75 million.</p></div></details></li>
+<li>Now move the line until the cost is as low as you can get it. Then press Best line.<details><summary>What you should see</summary><div><p>Near 2,300 to start and 140 per degree, the cost gets down to about 2.28 million. The best line, 2,345 plus about 141 per degree, costs 2.27 million, and no straight line costs less. Its square root, about 1,500, is the typical miss in rides.</p></div></details></li>
+<li>With the best line, look at the two marked days. Then pull the line down toward the triangle.<details><summary>What you should see</summary><div><p>On 4 July 2011 the line says about 6,040 rides, and there were 6,043: off by 3. On the Sandy day it says about 4,137, and there were 22: off by about 4,115. All the line knows is the temperature. Pull it toward Sandy and the cost goes up, because every other day gets worse.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>intercept</strong>: the starting amount, what the line says when the clue is zero.</li>
-<li><strong>slope</strong>: so much for every step; a bigger slope means a steeper line.</li>
-<li><strong>error</strong>: the gap between the real value and the line, one per dot.</li>
-<li><strong>cost</strong>: the average of the squared gaps; lower is better.</li>
-<li><strong>training</strong>: hunting for the line with the lowest cost.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. To turn Celsius into Fahrenheit, you multiply by 1.8 and add 32. Which number is the slope, and which is the intercept?</h3><details><summary>Show the answer</summary><div><p>1.8 is the slope, so much for every degree Celsius. 32 is the intercept, the starting amount at 0 degrees. So 20 degrees Celsius is 20 &times; 1.8 + 32 = 68 Fahrenheit, as in the video.</p></div></details>
+<h3>2. One day a line guesses 1,000 rides too few, the next day 1,000 too many. Why not score it by adding up the gaps?</h3><details><summary>Show the answer</summary><div><p>Because +1,000 and &minus;1,000 add up to zero: a perfect score for two bad guesses. Squaring stops misses above and below the line from cancelling out, and makes big misses count extra.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. Why is predicting tomorrow's number of bike rides called regression?</h3>
-<ul>
-<li>A) Because the line goes back to zero</li>
-<li>B) Because the answer is a number, not a category</li>
-<li>C) Because the model looks back at old days</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Because the answer is a number, not a category. Rides, prices and temperatures are numbers. Spam or not spam is a category, and that is classification. Using old days is true of every model, so it does not explain the name.</p>
-</div></details>
-<h3>2. To turn Celsius into Fahrenheit you multiply by 1.8 and add 32. Which number is the slope and which is the intercept? What does 20 degrees Celsius become?</h3>
-<details><summary>Show answer</summary><div><p>The slope is 1.8, so much for every degree Celsius. The intercept is 32, the starting amount at 0 degrees Celsius. 20 × 1.8 = 36, plus 32 makes 68 degrees Fahrenheit, as in the video.</p>
-</div></details>
-<h3>3. A line with two clues says: rides = 2,000, plus 150 for every degree, minus 30 for every percent of humidity. How many rides at 20 degrees and 50 percent humidity?</h3>
-<details><summary>Show answer</summary><div><p>3,500 rides. 20 × 150 = 3,000 and 50 × 30 = 1,500. So 2,000 + 3,000 − 1,500 = 3,500. Each clue adds its own amount, and there is one starting amount.</p>
-</div></details>
-<h3>4. The bike line says about 2,300 rides at 0 degrees. What is that number?</h3>
-<ul>
-<li>A) What a normal day looks like</li>
-<li>B) What the line says for a freezing day, its starting amount</li>
-<li>C) The smallest number of rides there can ever be</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) What the line says for a freezing day, its starting amount. A normal day is warmer and has about 4,500 rides. The intercept is just where the line crosses zero degrees.</p>
-</div></details>
-<h3>5. On the day Hurricane Sandy hit, the line guessed about 4,100 rides. The real count was 22. Why was it so far off?</h3>
-<details><summary>Show answer</summary><div><p>All the line knows is the temperature. It was about 13 degrees, so the line guessed what an ordinary 13-degree day brings. Nothing in the line can see a hurricane coming. That gap, about 4,100 rides, is the error for that day.</p>
-</div></details>
-<h3>6. One day the line guesses 1,000 rides too few, another day 1,000 too many. Why not score it by adding the gaps?</h3>
-<ul>
-<li>A) Adding is too slow for a computer</li>
-<li>B) +1,000 and −1,000 add up to zero, a perfect score for two bad guesses</li>
-<li>C) Adding makes small misses count too much</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) +1,000 and −1,000 add up to zero, a perfect score for two bad guesses. Misses above and below the line cancel out. Squaring first makes every gap count, and big gaps count extra.</p>
-</div></details>
-<h3>7. Five days. Line A's gaps are 0, 0, 30, −30 and 30. Line B's gaps are 10, −10, 10, −10 and 10. Which line has the lower cost?</h3>
-<details><summary>Show answer</summary><div><p>Line B. Line A's squares are 0, 0, 900, 900 and 900: total 2,700, average 540. Line B's squares are all 100: average 100. Line A hits two days exactly, but its three big misses cost far more.</p>
-</div></details>
-<h3>8. A line's cost is 2,250,000 squared rides. Roughly how many rides is it off on a typical day?</h3>
-<details><summary>Show answer</summary><div><p>About 1,500 rides. Squared rides mean nothing to anyone, so undo the squaring with a square root: 1,500 × 1,500 = 2,250,000. The video's bike line is off by roughly that much.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. The line said 5,000, 4,000, 6,000 and 3,000 rides on four days. The real counts were 5,200, 3,700, 6,000 and 3,400. Find each gap (real minus line), square it, and take the average. What is the cost, and the typical miss?</h3>
-<details><summary>Show answer</summary><div><p>Gaps: +200, −300, 0, +400. Squares: 40,000, 90,000, 0, 160,000. Total: 290,000. Average over 4 days: 72,500. That is the cost. The typical miss is the square root of 72,500, about 269 rides. The notebook's last task checks this for you.</p>
-</div></details>
-<h3>2. The bike line is about 2,300 rides plus 140 for every degree. What does it say for a 10 degree day, and for a 25 degree day?</h3>
-<details><summary>Show answer</summary><div><p>10 degrees: 10 × 140 = 1,400, plus 2,300 makes 3,700 rides. 25 degrees: 25 × 140 = 3,500, plus 2,300 makes 5,800 rides.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook fits the video's line to the real Washington, D.C. bike data with scikit-learn, the library most people use for this, then measures its gaps and scores it. The data is the Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
-<ol>
-<li><strong>The line through the bikes.</strong> Fit a line to 731 days and read its two numbers.</li>
-<li><strong>The gaps.</strong> See how far off the line is on single days, including the Sandy day.</li>
-<li><strong>Score three lines.</strong> Compare the cost of the best line, a flat line and a steep line.</li>
-<li><strong>More clues.</strong> Add humidity and wind to the temperature.</li>
-<li><strong>Your turn.</strong> Check a cost you worked out by hand.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(8 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>A pizza place wants to tell customers how long a delivery will take. Here are four deliveries from last night. The cook suggests <b>line B</b>: 10 minutes, plus 3 for every km. The rider suggests <b>line A</b>: 12 minutes, plus 3 for every km. (The numbers are made up.)</p>
+<svg id="pizza" viewBox="0 0 640 400" role="img" aria-label="Four deliveries by distance and minutes, with line A dashed and line B solid. The same numbers are in the table below."></svg>
+<p class="key">Line A is dashed, line B is solid.</p>
+<details><summary>The same deliveries as a table</summary><div><table><tr><th>Distance</th><th class="n">Minutes</th></tr><tr><td>1 km</td><td class="n">15</td></tr><tr><td>2 km</td><td class="n">14</td></tr><tr><td>3 km</td><td class="n">21</td></tr><tr><td>4 km</td><td class="n">20</td></tr></table></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson06/lesson06_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson06_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson06_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib. Data used: <a href="bike_day.csv">bike_day.csv</a>.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>Another common score is the mean absolute error (MAE): the average size of the gaps, ignoring whether they are above or below the line. The video did not cover it. In scikit-learn it is <code>mean_absolute_error</code>, used just like <code>mean_squared_error</code>.</li>
-<li>Choose clues you would know in advance. The table also counts casual and registered riders, and the two add up to the total; as clues they would give an almost perfect score, but you only know them after the day is over. The video did not cover this; Practice 1 does.</li>
-<li>How does the computer find the lowest-cost line out of endless possible lines? That is the next lesson: least squares and gradient descent.</li>
-</ul>
+<h3>1. Work out the cost of line B.</h3>
+<p>For each delivery, find what the line says and the gap (real minus line). Square the gaps, then take their average.</p>
+<p class="ctl"><label>Cost of line B: <input id="cost" type="number" step="any" inputmode="decimal"></label> squared minutes <button id="cost-check">Check</button></p>
+<p id="cost-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Line B says 13, 16, 19 and 22 minutes. Gaps: +2, &minus;2, +2, &minus;2. Squares: 4, 4, 4, 4. Average: <b>4</b>. Its square root, 2, is the typical miss: about 2 minutes.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>2. Line A is exactly right for the 1 km and the 3 km delivery. Is it the better line?</h3>
+<details><summary>Show the answer</summary><div><p>No. Line A says 15, 18, 21 and 24. Gaps: 0, &minus;4, 0, &minus;4. Squares: 0, 16, 0, 16, average 8, twice line B's cost. Line B is never exactly right, but it stays close to all four. That matters more than hitting a few.</p></div></details>
+
+<h3>3. A fifth delivery comes in: 2 km took 34 minutes, because the rider got a flat tire. Score both lines again on all five.</h3>
+<details><summary>Show the answer</summary><div><p>Line B says 16, so the gap is 18 and its square 324. Cost: (16 + 324) / 5 = 68. Line A says 18: gap 16, square 256, cost (32 + 256) / 5 = 57.6. Now line A wins. Squaring makes big misses count extra, so one odd delivery outweighs the other four. And the line only knows the distance, not the flat tire, just as the bike line knew nothing of the hurricane.</p></div></details>
+
+<h3>4. Back to the four normal deliveries. Is line B the best possible line? How would you find out?</h3>
+<details><summary>Show the answer</summary><div><p>Try other lines and score each one: the lowest cost wins. Line B is not the best. 12 minutes plus 2.2 per km costs 3.2, and here no straight line does better. Trying lines by hand is slow. How a computer hunts down the lowest cost is the next lesson.</p></div></details>
+
+<p class="how"><b>You just scored lines on a new problem.</b> A line is a starting amount plus so much per step, and the best line has the smallest average squared gap.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 30 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: scikit-learn fits the line to the same 731 days, lists the days with the biggest gaps, scores three lines, and adds humidity and wind as more clues. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson06/lesson06_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson06_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* 731 days: [temperature in degrees Celsius, rides that day] */
+const D=[[8.18,985],[9.08,801],[1.23,1349],[1.4,1562],[2.67,1600],[1.6,1606],[1.24,1510],[-0.24,959],[-1.5,822],[-0.91,1321],[-0.05,1263],[0.12,1162],[-0.24,1406],[-0.44,1421],[2.97,1248],[2.89,1204],[0.26,1000],[2.18,683],[5.73,1650],[4.3,1927],[0.34,1543],[-5.22,981],[-3.46,986],[-3.42,1416],[2.5,1985],[2.22,506],[1.17,431],[1.56,1167],[1.24,1098],[2.18,1096],[0.5,1501],[1.03,1360],[4.22,1526],[0.79,1550],[1.93,1708],[2.97,1005],[5.43,1623],[4.77,1712],[2.38,1530],[-1.67,1605],[-1.22,1538],[0.89,1746],[2.46,1472],[6.88,1589],[11.5,1913],[4.51,1815],[6.96,2115],[12.48,2475],[16.52,2927],[10.76,1635],[5.41,1812],[6.26,1107],[0.56,1450],[2.42,1917],[5.9,1807],[9.12,1461],[5.28,1969],[8.14,2402],[11.14,1446],[4.53,1851],[7.75,2134],[1.32,1685],[4.3,1944],[10.06,2077],[9.7,605],[4.3,1872],[5.75,2133],[5.9,1891],[10.29,623],[6.88,1977],[7.47,2132],[10.06,2417],[7.29,2046],[6.92,2056],[9.17,2192],[11.5,2744],[17.38,3239],[14.21,3117],[7.63,2471],[12.23,2077],[12.76,2703],[8.31,2121],[5.39,1865],[4.42,2210],[4.49,2496],[3.89,1693],[4.42,2028],[6.22,2425],[6.1,1536],[4.61,1685],[6.1,2227],[6.8,2252],[9.78,3249],[18.95,3115],[11.47,1795],[10.37,2808],[12.56,3141],[7.78,1471],[8.1,2455],[12.05,2895],[20,3348],[15.62,2034],[11.39,2162],[13.97,3267],[12.99,3126],[12.25,795],[13.46,3744],[16.09,3429],[15.77,3204],[19.96,3944],[13.58,4189],[7.82,1683],[13.62,4036],[19.34,4191],[20.51,4073],[21.69,4400],[21.14,3872],[21.02,4058],[15.97,4595],[14.21,5312],[13.23,3351],[17.81,4401],[20.98,4451],[11.47,2633],[13.58,4433],[14.52,4608],[16.44,4714],[16.83,4333],[17.03,4362],[17.03,4803],[17.5,4182],[17.15,4864],[16.09,4105],[16.48,3409],[18.44,4553],[19.14,3958],[18.4,4123],[17.85,3855],[16.95,4575],[17.22,4917],[20.32,5805],[20.4,4660],[21.69,4274],[23.02,4492],[23.06,4978],[25.29,4677],[24.04,4679],[22.82,4758],[23.37,4788],[26.47,4098],[28.43,3982],[27.92,3974],[25.6,4968],[21.14,5312],[21.84,5342],[22.47,4906],[23.88,4548],[25.25,4833],[28.46,4401],[29.99,3915],[27.48,4586],[26.07,4966],[24.55,4460],[21.84,5020],[20.4,4891],[21.45,5180],[21.53,3767],[22.51,4844],[24.74,5119],[24.86,4744],[21.84,4010],[24,4835],[26.47,4507],[26.23,4790],[26.04,4991],[24.66,5202],[23.96,5305],[24.08,4708],[26.98,4648],[26.23,5225],[24.74,5515],[25.96,5362],[26.7,5119],[25.68,4649],[26.15,6043],[27.09,4665],[25.84,4629],[27.25,4592],[25.33,4040],[26.47,5336],[27.13,4881],[27.84,4086],[29.33,4258],[27.09,4342],[24,5084],[23.18,5538],[24.27,5923],[25.8,5302],[27.09,4458],[28.5,4541],[28.11,4332],[30.3,3784],[31.87,3387],[31.91,3285],[31.01,3606],[26.94,3840],[28.27,4590],[28.43,4656],[28.62,4390],[31.4,3846],[29.8,4475],[29.87,4302],[28.27,4266],[28.82,4845],[26.39,3574],[25.37,4576],[25.41,4866],[25.68,4294],[26.9,3785],[27.95,4326],[28.43,4602],[28.03,4780],[25.72,4792],[25.29,4905],[24.23,4150],[23.8,3820],[23.29,4338],[24.94,4725],[26,4694],[25.45,3805],[24.2,4153],[24.78,5191],[25.41,3873],[24.51,4758],[22.12,5895],[23.65,5130],[24.16,3542],[24.9,4661],[23.96,1115],[25.23,4334],[21.92,4634],[22.04,5204],[22.86,5058],[22.79,5115],[22.24,4727],[23.45,4484],[25.33,4940],[23.65,3351],[17.38,2710],[20.16,1996],[21.79,1842],[22.55,3544],[23.02,5345],[22.71,5046],[22.28,4713],[22.59,4763],[23.65,4785],[19.14,3659],[14.05,4760],[15.11,4511],[15.85,4274],[17.81,4539],[18.4,3641],[19.96,4352],[21.53,4795],[20.63,2395],[20.51,5423],[21.81,5010],[22.51,4630],[21.92,4120],[21.84,3907],[20.98,4839],[18.52,5202],[11.27,2429],[8.76,2918],[10.06,3570],[14.76,4456],[17.3,4826],[15.23,4765],[16.01,4985],[16.52,5409],[17.42,5511],[18.83,5117],[18.63,4563],[17.54,2416],[19.69,2913],[17.89,3644],[15.81,5217],[16.05,5041],[17.11,4570],[17.03,4748],[17.46,2424],[14.36,4195],[12.09,4304],[11.86,4308],[11.82,4381],[13.78,4187],[14.17,4687],[14.76,3894],[14.09,2659],[7.55,3747],[3.95,627],[7,3331],[7.98,3669],[10.84,4068],[9.74,4186],[11.19,3974],[10.96,4046],[7.35,3926],[8.37,3649],[10.57,4035],[11.19,4205],[10.8,4109],[9.86,2933],[7.24,3368],[8.76,4067],[12.72,3717],[16.91,4486],[16.91,4195],[13.46,1817],[8.06,3053],[4.89,3392],[7.47,3663],[13.78,3520],[13.03,2765],[11.58,1607],[12.72,2566],[9.55,1495],[9.62,2792],[9.66,3068],[13.58,3071],[15.66,3867],[13.54,2914],[7.28,3613],[6.69,3727],[6.77,3940],[6.06,3614],[7.55,3485],[10.13,3811],[13.74,2594],[11.27,705],[4.49,3322],[5.67,3620],[4.93,3190],[2.38,2743],[3.2,3310],[5.28,3523],[6.92,3740],[11.86,3709],[9.62,3577],[4.14,2739],[3.2,2431],[5,3403],[10.13,3750],[12.13,2660],[11.9,3068],[9.55,2209],[6.22,1011],[4.91,754],[7.12,1317],[7.28,1162],[6.06,2302],[3.67,2423],[6.65,2999],[11.27,2485],[9.39,2294],[4.83,1951],[-0.95,2236],[-2.95,2368],[4.49,3272],[7.71,4098],[10.49,4521],[7.86,3425],[2.54,2376],[6.51,3598],[4.89,2177],[9.98,4097],[4.89,3214],[0.46,2493],[-0.17,2311],[0.93,2298],[9.53,2935],[6.26,3376],[0.93,3292],[2.22,3163],[0.15,1301],[-0.36,1977],[2.26,2432],[8.1,4339],[5.83,4270],[8.06,4075],[11.97,3456],[6.84,4023],[5.28,3243],[4.65,3624],[10.33,4509],[14.05,4579],[10.76,3761],[6.73,4151],[4.42,2832],[4.49,2947],[5.28,3784],[8.65,4375],[4.06,2802],[4.46,3830],[5.2,3831],[2.54,2169],[-2.01,1529],[2.46,3422],[7,3922],[8.37,4169],[6.88,3005],[8.14,4154],[8.29,4318],[5.16,2689],[5.16,3129],[5.53,3777],[10.6,4773],[13.35,5062],[11.15,3487],[5.67,2732],[5.12,3389],[9.23,4322],[8.88,4363],[8.18,1834],[14.83,4990],[8.61,3194],[11.47,4066],[7.31,3423],[3.44,3333],[4.14,3956],[11,4916],[16.79,5382],[11.31,4569],[5.51,4118],[9,4911],[13.93,5298],[18.55,5847],[18.91,6312],[18.2,6192],[12.48,4378],[16.17,7836],[14.21,5892],[17.62,6153],[18.36,6093],[16.99,6230],[18.05,6871],[20.28,8362],[15.62,3372],[12.56,4996],[12.95,5558],[7.2,5102],[14.76,5698],[15.23,6133],[9.39,5459],[11.94,6235],[12.01,6041],[12.39,5936],[13.93,6772],[17.46,6436],[12.45,6457],[10.96,6460],[12.56,6857],[15.5,5169],[14.99,5585],[12.99,5918],[8.39,4862],[10.68,5409],[12.8,6398],[15.27,7460],[20.51,7132],[23.22,6370],[20.59,6691],[13.78,4367],[15.42,6565],[16.75,7290],[18.79,6624],[10.64,1027],[7.12,3214],[11.43,5633],[14.4,6196],[15.42,5026],[13.5,6233],[9.7,4220],[13.54,6304],[13.82,5572],[20.83,5740],[18.52,6169],[18.32,6421],[21.49,6296],[21.22,6883],[18.44,6359],[17.26,6273],[19.34,5728],[19.02,4717],[15.77,6572],[17.07,7030],[18.52,7429],[20.79,6118],[18.95,2843],[20.75,5115],[21.92,7424],[19.89,7384],[18.52,7639],[20.2,8294],[21.18,7129],[20.12,4359],[20.91,6073],[21.22,5260],[22.79,6770],[23.96,6734],[24.55,6536],[24.43,6591],[25.49,6043],[25.96,5743],[22.86,6855],[23.96,7338],[22.75,4127],[19.42,8120],[20.32,7641],[20.08,6998],[17.42,7001],[18.05,7055],[20.32,7494],[22.51,7736],[25.41,7498],[26.15,6598],[25.88,6664],[22.71,4972],[22.82,7421],[22.47,7363],[22.04,7665],[21.69,7702],[19.85,6978],[18.71,5099],[24.35,6825],[28.78,6211],[29.87,5905],[28.54,5823],[26.39,7458],[26.94,6891],[25.64,6779],[21.65,7442],[24.78,7335],[27.21,6879],[31.21,5463],[27.95,5687],[30.34,5531],[28.74,6227],[28.7,6660],[29.09,7403],[30.89,6241],[30.93,6207],[32.5,4840],[30.66,4672],[25.41,6569],[25.88,6290],[25.68,7264],[25.64,7446],[26.39,7499],[25.06,6969],[27.05,6031],[27.88,6830],[30.46,6786],[29.29,5713],[28.19,6591],[23.29,5870],[20,4459],[23.37,7410],[26.86,6966],[27.29,7592],[26.04,8173],[28.5,6861],[28.74,6904],[27.52,6685],[25.92,6597],[26.35,7105],[25.53,7216],[25.72,7580],[27.37,7261],[27.99,7175],[29.29,6824],[28.15,5464],[27.37,7013],[26.58,7273],[27.25,7534],[27.52,7286],[25.64,5786],[24.55,6299],[24.94,6544],[25.88,6883],[26.15,6784],[25.21,7347],[25.8,7605],[26,7148],[23.88,7865],[21.88,4549],[21.88,6530],[22.51,7006],[23.37,7375],[24.7,7765],[25.02,7582],[23.1,6053],[22.71,5255],[25.06,6917],[26.23,7040],[24.2,7697],[25.21,7713],[27.92,7350],[27.41,6140],[24.74,5810],[25.25,6034],[26.11,6864],[26.62,7112],[24.74,6203],[25.06,7504],[22.98,5976],[20.67,8227],[19.42,7525],[19.14,7767],[20.16,7870],[20.79,7804],[21.77,8009],[20.59,8714],[19.26,7333],[19.3,6869],[21.3,4073],[17.97,7591],[17.69,7720],[20.16,8167],[22.55,8395],[16.87,7907],[16.17,7436],[17.85,7538],[21.84,7733],[22.55,7393],[21.1,7415],[17.5,8555],[16.75,6889],[16.48,6778],[19.77,4639],[22.9,7572],[22.9,7328],[20.91,8156],[18.05,7965],[11.54,3510],[10.02,5478],[12.99,6392],[16.17,7691],[12.45,7570],[12.56,7282],[10.49,7109],[16.52,6639],[18.4,5875],[14.01,7534],[13.42,7461],[16.56,7509],[18.48,5424],[14.76,8090],[13.82,6824],[14.91,7058],[17.58,7466],[19.61,7693],[17.85,7359],[17.65,7444],[16.91,7852],[14.44,4459],[12.68,22],[6.95,1096],[8.8,5566],[9.19,5986],[8.68,5847],[8.14,5138],[7.31,5107],[7,5259],[5.2,5686],[5.9,5035],[8.55,5315],[9,5992],[10.29,6536],[11.78,6852],[14.79,6269],[8.14,4094],[5.59,5495],[7.12,5445],[8.21,5698],[7.28,5629],[8.1,4669],[9.9,5499],[9.59,5634],[8.61,5146],[7.98,2425],[9.31,3910],[5.08,2277],[3.55,2424],[6.73,5087],[5.71,3959],[5.94,5260],[5.2,5323],[6.02,5668],[6.02,5191],[8.33,4649],[13.27,6234],[14.36,6606],[12.6,5729],[4.02,5375],[7.08,5008],[9.94,5582],[10.06,3228],[12.48,5170],[8.61,5501],[5.98,5319],[5.9,5532],[5.24,5611],[7.24,5047],[9.04,3786],[10.49,4585],[11.31,5557],[7.63,5267],[7.51,4128],[7.35,3623],[4.49,1749],[3.55,1787],[2.87,920],[5.69,1013],[3.44,441],[3.95,2114],[3.91,3095],[3.91,1341],[4.02,1796],[2.14,2729]];
+const DAYS=[[184,"4 July 2011",3,"4 July 2011"],[667,"29 October 2012",2,"The Sandy day"]];
+const G=axes({x:[-5,35,5],y:[-2000,10000,2000],h:520,left:66,right:24,xl:"temperature, degrees Celsius",yl:"rides that day"});
+G.s=G.s.replace(/<text[^>]*>-5<\/text>/,""); /* the corner label would touch -2000 on phones */
+const n=D.length,avg=D.reduce((s,d)=>s+d[1],0)/n,mt=D.reduce((s,d)=>s+d[0],0)/n;
+const bs=D.reduce((s,d)=>s+(d[0]-mt)*(d[1]-avg),0)/D.reduce((s,d)=>s+(d[0]-mt)**2,0),bi=avg-bs*mt; /* least squares, the best line */
+const r0=v=>Math.round(v).toLocaleString("en-US"),mil=c=>(c/1e6).toFixed(2)+" million";
+let v0=avg,v30=avg,low=Infinity;
+const line=t=>v0+(v30-v0)/30*t,cost=()=>D.reduce((s,d)=>s+(d[1]-line(d[0]))**2,0)/n;
+let base=`<defs><clipPath id="pl"><rect x="66" y="32" width="550" height="432"/></clipPath></defs>`+G.s;
+D.forEach(d=>base+=`<circle cx="${G.X(d[0]).toFixed(1)}" cy="${G.Y(d[1]).toFixed(1)}" r="2.6" fill="#0b57d0" fill-opacity=".38"/>`);
+base+=`<path d="M66 ${G.Y(0)}H616" stroke="#999"/>`;
+function draw(){
+ const c=cost();low=Math.min(low,c);
+ let s=base+`<path clip-path="url(#pl)" d="M${G.X(-5)} ${G.Y(line(-5))}L${G.X(35)} ${G.Y(line(35))}" stroke="#111" stroke-width="3"/>`,say="";
+ DAYS.forEach(([i,name,k,long])=>{const t=D[i][0],y=D[i][1],l=line(t);
+  s+=`<path d="M${G.X(t)} ${G.Y(y)}V${Math.min(464,Math.max(32,G.Y(l)))}" stroke="#111" stroke-width="2" stroke-dasharray="3 4"/>`+mark(k,G.X(t),G.Y(y),9);
+  say+=`<br>${long}: the line says ${r0(l)}, the real count was ${r0(y)}, off by ${r0(Math.abs(y-l))}.`});
+ s+=`<text x="${G.X(D[DAYS[1][0]][0])+16}" y="${G.Y(D[DAYS[1][0]][1])+7}">Sandy</text><path d="M${G.X(D[DAYS[0][0]][0])} ${G.Y(D[DAYS[0][0]][1])-12}V${G.Y(9300)}" stroke="#1b7f4b" stroke-width="1.5"/><text x="${G.X(D[DAYS[0][0]][0])}" y="${G.Y(9300)-6}" text-anchor="middle">4 July 2011</text>`;
+ [[0,v0],[30,v30]].forEach(([t,v],j)=>{const x=G.X(t),y=Math.min(464,Math.max(32,G.Y(v)));s+=`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#111" stroke-width="3"/><circle data-h="${j}" cx="${x}" cy="${y}" r="26" fill="#000" fill-opacity="0" style="touch-action:none;cursor:ns-resize"/>`});
+ $("bikes").innerHTML=s;$("a").value=v0;$("b").value=v30;
+ $("out").innerHTML=`Your line: ${r0(v0)} rides to start, plus ${r0((v30-v0)/30)} for every degree. <b>Cost: ${mil(c)}</b> squared rides, a typical miss of about ${r0(Math.sqrt(c))} rides. Your lowest so far: ${mil(low)}.`+say;
+}
+const set=(a,b)=>{v0=a;v30=b;draw()};
+$("flat").onclick=()=>set(avg,avg);$("steep").onclick=()=>set(-1000,-1000+300*30);$("best").onclick=()=>set(bi,bi+30*bs);
+$("a").oninput=()=>set(+$("a").value,v30);$("b").oninput=()=>set(v0,+$("b").value);
+let grab=-1;
+$("bikes").addEventListener("pointerdown",e=>{const h=e.target.dataset&&e.target.dataset.h;if(h==null)return;grab=+h;try{$("bikes").setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+$("bikes").addEventListener("pointermove",e=>{if(grab<0)return;const v=Math.round(G.inv(e,$("bikes"))[1]/50)*50;grab?set(v0,v):set(v,v30)});
+["pointerup","pointercancel"].forEach(k=>$("bikes").addEventListener(k,()=>grab=-1));
+draw();
+
+const P=[[1,15],[2,14],[3,21],[4,20]],Q=axes({x:[0,5,1],y:[0,30,5],h:400,left:56,right:44,xl:"distance, km",yl:"minutes"});
+Q.s=Q.s.replace(/<text[^>]*text-anchor="end">0<\/text>/,""); /* one 0 in the corner is enough */
+let p=Q.s+`<path d="M${Q.X(0)} ${Q.Y(12)}L${Q.X(5)} ${Q.Y(27)}" stroke="#111" stroke-width="2.5" stroke-dasharray="9 6"/><path d="M${Q.X(0)} ${Q.Y(10)}L${Q.X(5)} ${Q.Y(25)}" stroke="#111" stroke-width="2.5"/>`;
+/* a delivery on line A gets its label above the lines, one below line B gets it below */
+P.forEach(d=>{const up=d[0]%2;p+=mark(1,Q.X(d[0]),Q.Y(d[1]),8)+`<text x="${Q.X(d[0])+(up?-12:12)}" y="${Q.Y(d[1])+(up?-12:26)}" text-anchor="${up?"end":"start"}">${d[1]} min</text>`});
+p+=`<text x="${Q.X(5)+8}" y="${Q.Y(27)+2}" font-weight="700">A</text><text x="${Q.X(5)+8}" y="${Q.Y(25)+14}" font-weight="700">B</text>`;
+$("pizza").innerHTML=p;
+num("cost",[[4,0.01,"Yes, 4. Gaps of +2, −2, +2 and −2 all square to 4."],[0,0.01,"That is the gaps added up: they cancel out. Square them first."],[16,0.01,"That is the total of the squares. Divide by 4, the number of deliveries."],[2,0.01,"That is the typical miss, the square root of the cost. The cost itself is the average of the squares."]],"Not yet. For 1 km line B says 10 + 3 = 13, so the gap is 15 − 13 = 2. Do all four, square, add, and divide by 4.");
+</script>
 </body></html>

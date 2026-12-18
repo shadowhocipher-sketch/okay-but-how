@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 12 practice: Bagging and boosting · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 12 practice: Bagging and boosting</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,188 +16,152 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 12 practice: Bagging and boosting</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A team of models beats its members when they make different mistakes: bagging builds it side by side, boosting builds it one after another.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 14 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(6 minutes)</span></h2>
+<p>Mia's sixteen plants from the video, by hours of sun a day and waterings a month. Build both teams yourself.</p>
+<p><b>Bagging.</b> A bag is a random draw of 16 plants, each one put back after it is picked. A deep tree learns from each bag, and the trees vote.</p>
+<p class="ctl"><button id="bag">Draw a bag</button> <button id="bag10">Draw 10 bags</button> <button id="bag100">Go to 100 bags</button> <button id="fresh">Start again with fresh bags</button></p>
+<p class="ctl">Show: <button id="vt">the newest tree</button> <button id="vv">the vote</button></p>
+<p id="bout" class="out" aria-live="polite"></p>
+<svg id="bmap" viewBox="0 0 640 500" role="img" aria-label="Chart of the sixteen plants by hours of sun and waterings, shaded by what the newest tree or the vote says"></svg>
+<p class="key"><span style="color:#1b7f4b">&#9670; thrived</span> &nbsp; <span style="color:#b45309">&#9679; died</span> &nbsp; faded: not in the bag &nbsp; 2, 3: in the bag that often<br>Green area: says thrives. Striped: says dies. White: a tie.</p>
+
+<p><b>Boosting.</b> Each member is a tree with one question. A plant's size shows how much it counts.</p>
+<p class="ctl"><button id="next">Run round 1</button> <button id="restart">Start again</button></p>
+<p id="xout" class="out" aria-live="polite"></p>
+<svg id="xmap" viewBox="0 0 640 500" role="img" aria-label="The sixteen plants drawn by how much they count, with the current question as a dashed line"></svg>
+<p class="key">Big plant: counts a lot. Ring: missed by this round. Dashed line: the question.</p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>A team can beat its best member. Combine many models' answers: each must beat guessing, and their mistakes must differ. Three apps that are each right on six of nine plants get eight of nine as a team, but three apps that learned the same way still get six.</li>
-<li>Bagging, short for bootstrap aggregating: each member learns from its own random draw of the examples, drawn with putting back. The members are built side by side, and each gets an equal vote. It steadies jumpy models, like deep trees: each tree is moody, but the crowd is calm.</li>
-<li>A random forest is bagging with trees, plus a random handful of features at each question.</li>
-<li>Boosting: simple models, one after another, each focused on the team's mistakes, and the better ones get more say. The plants the team still gets wrong grow bigger, so the next member pays them the most attention. It turns models that are too simple, like one-question trees, into a strong team.</li>
-<li>The risk: boosting run too long can chase mislabeled examples and end up memorising them. More bagging rarely hurts; it is just slower.</li>
+<li>Draw bags 2 and 3, and look at each tree.<details><summary>What you should see</summary><div><p>Bag 1 leaves out six plants. Bag 2 leaves out the three that drowned, so its tree thinks plenty of sun is always enough. Bag 3 grows yet another shape. Same sixteen plants, three different trees: from bag 1's tree to bag 2's, 45 of the 169 spots change.</p></div></details></li>
+<li>Go to 100 bags and show the vote. Then start again with fresh bags and go to 100 again.<details><summary>What you should see</summary><div><p>The vote comes out the same, spot for spot: 0 of the 169 spots change. Each tree is moody, but the crowd is calm.</p></div></details></li>
+<li>Run the boosting rounds. Which plants grow before round 2?<details><summary>What you should see</summary><div><p>Only the three that drowned, the ones round 1 got wrong. The shady plants died too, but round 1 already got them right. Round 2 gets the three big ones right and misses four small ones, and round 3 gets those four. Alone they get 13, 12 and 11 right. Together, all 16.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>bagging</strong>: short for bootstrap aggregating; random draws with putting back, then combine.</li>
-<li><strong>bootstrap</strong>: the statistician's word for drawing with putting back.</li>
-<li><strong>boosting</strong>: members built one after another, each focused on the team's mistakes.</li>
-<li><strong>one-question tree</strong> (stump): a tree that asks just one question.</li>
-<li><strong>say</strong> (weight): how much one member's vote counts in boosting.</li>
-<li><strong>out of bag</strong>: the examples a member's draw left out; a free check.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. Which team can train all its members at the same time?</h3><details><summary>Show the answer</summary><div><p>Bagging. No member waits for another. In boosting, each member needs the one before, because it works on that team's mistakes.</p></div></details>
+<h3>2. Your notebook says a plant died, but it thrived. Which team is more likely to bend itself to fit that wrong label?</h3><details><summary>Show the answer</summary><div><p>Boosting, if you run it too long. It keeps making that plant bigger, until the team agrees with the wrong label. More bagging rarely makes things worse.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. Each of Mia's apps is wrong on three of nine plants: Sprout on plants 2, 5 and 9, Leafy on 1, 5 and 7, Bloom on 3, 6 and 8. The team says what at least two apps say. How many does the team get right?</h3>
-<details><summary>Show answer</summary><div><p>Eight of nine. On every plant except plant 5 only one app is wrong, and the other two outvote it. On plant 5 two apps are wrong, so the team is wrong too.</p>
-</div></details>
-<h3>2. Now picture three apps that learned the same way, from the same plants, and make the same three mistakes. How many does the team get right?</h3>
-<ul>
-<li>A) Nine, because three opinions are better than one</li>
-<li>B) Six, the same as each app</li>
-<li>C) Three</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Six, the same as each app. Copies make the same mistakes on the same plants, so the vote changes nothing. The trick is not more members, it is different mistakes.</p>
-</div></details>
-<h3>3. What is &quot;bagging&quot; short for, and what does &quot;bootstrap&quot; mean?</h3>
-<details><summary>Show answer</summary><div><p>Bootstrap aggregating. Bootstrap means drawing with putting back, so each member gets its own random draw of the same size. Aggregating means combining the answers.</p>
-</div></details>
-<h3>4. Boosting, round one: &quot;more than three hours of sun? Then it thrives.&quot; It misses three sunny plants that drowned. Which plants will round two pay the most attention to?</h3>
-<ul>
-<li>A) All the plants that died</li>
-<li>B) The three plants round one got wrong</li>
-<li>C) A random third of the plants</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The three plants round one got wrong. The shady plants died too, but round one already got them right. The missed plants grow bigger and the rest shrink.</p>
-</div></details>
-<h3>5. Which way of building a team can train all its members at the same time?</h3>
-<details><summary>Show answer</summary><div><p>Bagging. No member waits for another, so they can all be trained side by side. In boosting each member needs the one before, because it works on that team's mistakes.</p>
-</div></details>
-<h3>6. A cinema's first model is a deep tree: add a few new shows, and its answers change a lot. Its second model asks one question, &quot;is it Saturday?&quot;, and misses most sell-outs. Which one needs bagging, and which one boosting?</h3>
-<details><summary>Show answer</summary><div><p>The jumpy deep tree needs bagging: many draws, one calm vote. The too-simple one-question model needs boosting: more simple trees, each fixing what the team still misses.</p>
-</div></details>
-<h3>7. Why not just bag one-question trees?</h3>
-<ul>
-<li>A) They are too slow to train</li>
-<li>B) They keep making the same mistakes, so the vote cannot fix them</li>
-<li>C) scikit-learn cannot bag trees with one question</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) They keep making the same mistakes, so the vote cannot fix them. In the notebook, 100 or 1,000 bagged one-question trees still get 13 of 16 plants right and still miss the three that drowned.</p>
-</div></details>
-<h3>8. Mia wrote down &quot;died&quot; for a plant that thrived. Which kind of team is more likely to bend itself to fit that wrong label if you keep adding members?</h3>
-<ul>
-<li>A) Boosting</li>
-<li>B) Bagging</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) Boosting. It keeps making the mislabeled plant bigger, round after round, until the team agrees with the wrong label. Adding more bagged members rarely makes things worse.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. Three students answer three multiple-choice questions. The right answers are A, B, C. Student 1 answers A, B, B. Student 2 answers C, B, C. Student 3 answers A, C, C. How many does each student get right? What does a majority vote answer, and how many does it get right?</h3>
-<details><summary>Show answer</summary><div><p>Each student gets two of three right. Question 1: A, C, A, so the vote says A. Question 2: B, B, C, so B. Question 3: B, C, C, so C. The vote answers A, B, C: all three right, because each student is wrong on a different question.</p>
-</div></details>
-<h3>2. Here are Mia's sixteen plants. Apply round one's rule, &quot;more than 3 hours of sun? Then it thrives, otherwise it dies.&quot; Which plants does it get wrong, and how many does it get right?</h3>
-<table>
-<thead>
-<tr>
-<th>sun hours</th>
-<th>waterings</th>
-<th>thrived</th>
-<th></th>
-<th>sun hours</th>
-<th>waterings</th>
-<th>thrived</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>8</td>
-<td>6</td>
-<td>yes</td>
-<td></td>
-<td>6</td>
-<td>7</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>3</td>
-<td>2</td>
-<td>no</td>
-<td></td>
-<td>10</td>
-<td>12</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>12</td>
-<td>4</td>
-<td>yes</td>
-<td></td>
-<td>4</td>
-<td>4</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>7</td>
-<td>2</td>
-<td>yes</td>
-<td></td>
-<td>3</td>
-<td>12</td>
-<td>no</td>
-</tr>
-<tr>
-<td>8</td>
-<td>4</td>
-<td>yes</td>
-<td></td>
-<td>1</td>
-<td>4</td>
-<td>no</td>
-</tr>
-<tr>
-<td>8</td>
-<td>8</td>
-<td>no</td>
-<td></td>
-<td>0</td>
-<td>6</td>
-<td>no</td>
-</tr>
-<tr>
-<td>8</td>
-<td>10</td>
-<td>no</td>
-<td></td>
-<td>3</td>
-<td>9</td>
-<td>no</td>
-</tr>
-<tr>
-<td>8</td>
-<td>12</td>
-<td>no</td>
-<td></td>
-<td>1</td>
-<td>10</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-<details><summary>Show answer</summary><div><p>Every plant with 3 hours of sun or less died, so the rule gets all of those right. Of the plants with more than 3 hours, three died: 8 hours of sun with 8, 10 and 12 waterings. Those are the three it gets wrong, the ones that drowned. It gets 13 of 16 right.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook uses Mia's nine plants and three apps, her sixteen plants, and a made-up garden of 400 more plants of the same kind. It builds each team with scikit-learn: a vote, bagging and boosting.</p>
-<ol>
-<li><strong>Three apps, one vote.</strong> Count the video's vote, then make the apps copy each other.</li>
-<li><strong>A team of three models.</strong> Let three real models vote on new plants, and count shared mistakes.</li>
-<li><strong>Bagging deep trees.</strong> One, ten and a hundred trees: how calm is the crowd, and what does the out-of-bag check say?</li>
-<li><strong>Boosting one-question trees.</strong> Three rounds against a hundred bagged one-question trees.</li>
-<li><strong>Your turn, one wrong label.</strong> Choose how many rounds boosting runs with one wrong label.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(8 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>A delivery app guesses whether an order will arrive late. Its model asks one question: more than 5 km? Then late. That is too simple, so you try boosting. Here are eight past orders. (The numbers are made up.)</p>
+<table><tr><th>Order</th><th>Distance</th><th>Raining</th><th>Arrived</th></tr><tr><td>1</td><td>1 km</td><td>yes</td><td>late</td></tr><tr><td>2</td><td>2 km</td><td>no</td><td>on time</td></tr><tr><td>3</td><td>2 km</td><td>yes</td><td>on time</td></tr><tr><td>4</td><td>3 km</td><td>no</td><td>on time</td></tr><tr><td>5</td><td>3 km</td><td>yes</td><td>late</td></tr><tr><td>6</td><td>4 km</td><td>yes</td><td>on time</td></tr><tr><td>7</td><td>6 km</td><td>no</td><td>late</td></tr><tr><td>8</td><td>7 km</td><td>yes</td><td>late</td></tr></table>
+<h3>1. Round one: more than 5 km? Then late. How many of the eight does it get right?</h3>
+<p class="ctl"><label>Orders right: <input id="r1" type="number" step="any" inputmode="decimal"></label>  <button id="r1-check">Check</button></p>
+<p id="r1-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Six. It misses orders 1 and 5, short trips in the rain that were late anyway. So for round two, orders 1 and 5 grow and the other six shrink. Not all the late orders grow: round one already got 7 and 8 right.</p></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson12/lesson12_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson12_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson12_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>Drawing without putting back also exists. It is called pasting: in scikit-learn, <code>BaggingClassifier(..., bootstrap=False, max_samples=0.8)</code> gives each member 80% of the plants, each at most once. The video did not cover it.</li>
-<li>A third way to build a team, stacking, trains one more model to learn how best to combine the members' answers (<code>StackingClassifier</code> in scikit-learn). The video did not cover it.</li>
-</ul>
+<h3>2. Round two can ask one of these. Which one will it pick?</h3>
+<p class="ctl"><label>Round two: <select id="r2"><option value="">choose a question</option><option value="km">More than 5 km? Then late.</option><option value="rain">Raining? Then late.</option><option value="two">More than 2 km? Then late.</option></select></label> <button id="r2-check">Check</button></p>
+<p id="r2-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p><b>Raining? Then late.</b> It gets orders 1 and 5 right, the two big ones, and misses three small ones: 3, 6 and 7. It misses more orders than round one's question, but the big ones count the most.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. A colleague bags the one-question model instead. Five bags give five one-question trees: three ask "more than 5 km?", one "more than 2 km?" and one "raining?". A yes means late.</h3>
+<p>What does this team say about order 1, and about order 5?</p>
+<details><summary>Show the answer</summary><div><p><b>On time, both times, so it is wrong both times.</b> Order 1: only the rain tree says late, one vote against four. Order 5: the rain tree and the 2 km tree say late, two against three. Most bags pick the same kind of question and make the same mistakes, so the vote cannot fix them.</p></div></details>
+
+<h3>4. The app's other model is a deep tree. Add a few new orders, and its answers change a lot. Which team would you build for it? And when would you be careful with boosting?</h3>
+<details><summary>Show the answer</summary><div><p>Bagging: many bags, one calm vote. Boosting is for models that are too simple. Be careful if riders sometimes mark an order late by mistake: boosting keeps making that order bigger and, run too long, bends the team to fit it.</p></div></details>
+
+<p class="how"><b>You just built both kinds of team on a new problem.</b> A team of models beats its members when they make different mistakes: bagging builds it side by side, boosting builds it one after another.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: a team of three real models, bagging deep trees on a made-up garden of 400 plants, and one wrong label. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson12/lesson12_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson12_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* Mia's sixteen plants from the video: [hours of sun, waterings a month, 1 = thrived] */
+const PL=[[8,6,1],[3,2,0],[12,4,1],[7,2,1],[8,4,1],[8,8,0],[8,10,0],[8,12,0],[6,7,1],[10,12,1],[4,4,1],[3,12,0],[1,4,0],[0,6,0],[3,9,0],[1,10,0]];
+const X=s=>56+(s+.5)*560/13,Y=w=>444-(w+.5)*414/13,SPOTS=[];for(let w=0;w<=12;w++)for(let s=0;s<=12;s++)SPOTS.push([s,w]);
+const DEFS=id=>`<defs><pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f7e6d4"/><path d="M0 0V9" stroke="#c98a4f" stroke-width="3"/></pattern></defs>`;
+function frame(id,f){let a="",b="",s=DEFS(id);if(f)SPOTS.forEach(([x,w])=>{const v=f(x,w);if(v===null)return;const r=`<rect x="${X(x-.5)}" y="${Y(w+.5)}" width="${560/13+.6}" height="${414/13+.6}"/>`;if(v)a+=r;else b+=r});
+ s+=`<g fill="#dcefe0" shape-rendering="crispEdges">${a}</g><g fill="url(#${id})" shape-rendering="crispEdges">${b}</g><path d="M56 30V444H616" fill="none" stroke="#999"/>`;
+ for(let i=0;i<=12;i+=2)s+=`<text x="${X(i)}" y="467" text-anchor="middle">${i}</text><text x="48" y="${Y(i)+5}" text-anchor="end">${i}</text>`;
+ return s+'<text x="336" y="492" text-anchor="middle">hours of sun a day</text><text x="56" y="20">waterings a month</text>'}
+
+/* bagging: a fixed seed for each set of bags, so the page always shows the same bags */
+function Rng(seed){let s=seed%2147483647||1;return n=>(s=s*48271%2147483647)%n}
+function gini(P){let W=0,a=0;for(const p of P){W+=p[3];if(p[2])a+=p[3]}return W-(a*a+(W-a)*(W-a))/W}
+function grow(P){let W=0,a=0;for(const p of P){W+=p[3];if(p[2])a+=p[3]}if(a==0)return 0;if(a==W)return 1;let b=null;
+ for(const f of[0,1]){const v=[...new Set(P.map(p=>p[f]))].sort((x,y)=>x-y);for(let i=1;i<v.length;i++){const t=(v[i-1]+v[i])/2,l=P.filter(p=>p[f]<=t),r=P.filter(p=>p[f]>t),sc=gini(l)+gini(r);if(!b||sc<b[0]-1e-9)b=[sc,f,t,l,r]}}
+ return b?[b[1],b[2],grow(b[3]),grow(b[4])]:(2*a>W?1:0)}
+const pred=(t,s,w)=>{while(Array.isArray(t))t=(t[0]?w:s)<=t[1]?t[2]:t[3];return t};
+let set=0,rnd,trees,prevMap=null,view="tree";
+function addBag(){if(trees.length>=100)return;const c=Array(16).fill(0);for(let i=0;i<16;i++)c[rnd(16)]++;trees.push({c,t:grow(PL.map((p,i)=>[p[0],p[1],p[2],c[i]]).filter(p=>p[3]))})}
+function startSet(){rnd=Rng(238+set*1000003);trees=[];addBag();view="tree"}
+const vote=(s,w)=>{const v=trees.reduce((a,t)=>a+pred(t.t,s,w),0);return 2*v>trees.length?1:2*v<trees.length?0:null};
+const spots=f=>SPOTS.map(([s,w])=>f(s,w)),changed=(a,b)=>a.filter((v,i)=>v!==b[i]).length,rightOf=f=>PL.filter(p=>f(p[0],p[1])===p[2]).length;
+function drawBags(){
+ const n=trees.length,top=trees[n-1],f=view=="vote"?vote:(s,w)=>pred(top.t,s,w);let s=frame("hb",f);
+ PL.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]),k=view=="tree"?top.c[i]:1;s+=`<g${k?"":' opacity=".3"'}>${mark(p[2]?3:1,x,y)}</g>`;if(k>1)s+=`<text x="${x+11}" y="${y-7}" font-weight="700">${k}</text>`});
+ $("bmap").innerHTML=s;let o;
+ if(view=="tree"){const left=top.c.filter(v=>!v).length,dr=[5,6,7].every(i=>!top.c[i]);o=`<b>Bag ${n}</b>: ${left} plants left out${dr?", including the three that drowned":""}. Its tree gets ${rightOf((x,w)=>pred(top.t,x,w))} of the 16 plants right.`;
+  if(n>1)o+=` Compared with the tree before, it changed at ${changed(spots((x,w)=>pred(top.t,x,w)),spots((x,w)=>pred(trees[n-2].t,x,w)))} of the 169 spots.`}
+ else{o=`<b>${n} tree${n>1?"s vote":" votes"}</b>: right on ${rightOf(vote)} of the 16 plants.`;if(prevMap&&n==100)o+=` Compared with your last 100 bags, the vote changed at ${changed(spots(vote),prevMap)} of the 169 spots.`}
+ $("bout").innerHTML=o;$("vt").setAttribute("aria-pressed",view=="tree");$("vv").setAttribute("aria-pressed",view=="vote");
+ ["bag","bag10","bag100"].forEach(id=>$(id).disabled=n>=100)}
+$("bag").onclick=()=>{addBag();view="tree";drawBags()};$("bag10").onclick=()=>{for(let i=0;i<10;i++)addBag();view="tree";drawBags()};
+$("bag100").onclick=()=>{while(trees.length<100)addBag();view="vote";drawBags()};
+$("fresh").onclick=()=>{if(trees.length==100)prevMap=spots(vote);set++;startSet();drawBags()};
+$("vt").onclick=()=>{view="tree";drawBags()};$("vv").onclick=()=>{view="vote";drawBags()};
+startSet();drawBags();
+
+/* boosting: one-question trees; each round keeps the question with the smallest weighted error */
+const Q=m=>(m.f?`watered more than ${m.c} times a month`:`more than ${m.c} hours of sun`)+`? Then it ${m.y?"thrives":"dies"}`;
+function best(w){let b=null;for(const f of[0,1])for(let c=0;c<12;c++)for(const y of[0,1]){const v=PL.map(p=>p[f]>c?y:1-y),e=PL.reduce((a,p,i)=>a+(v[i]!=p[2]?w[i]:0),0);if(!b||e<b.e-1e-9)b={f,c,y,v,e}}b.say=Math.log((1-b.e)/b.e)/2;return b}
+let W,team,step;
+const says=(m,s,w)=>(m.f?w:s)>m.c?m.y:1-m.y;
+const team1=(s,w)=>{let t=0,d=0;team.forEach(m=>{if(says(m,s,w))t+=m.say;else d+=m.say});return t>d?1:t<d?0:null};
+const LABEL=["Run round 1","Grow the missed plants","Run round 2","Grow the missed plants","Run round 3","Let all three vote","Done"];
+function drawBoost(){
+ const m=team[team.length-1],f=step==6?team1:m?(s,w)=>says(m,s,w):null;let s=frame("hx",f);
+ if(m&&step<6){const c=m.c+.5;s+=m.f?`<path d="M56 ${Y(c)}H616" stroke="#111" stroke-width="2.5" stroke-dasharray="9 6"/>`:`<path d="M${X(c)} 30V444" stroke="#111" stroke-width="2.5" stroke-dasharray="9 6"/>`}
+ PL.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]),r=Math.max(4,8*Math.sqrt(16*W[i]));s+=mark(p[2]?3:1,x,y,r);if(m&&step<6&&m.v[i]!=p[2])s+=`<circle cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="#111" stroke-width="2.5"/>`});
+ $("xmap").innerHTML=s;const miss=m?m.v.filter((v,i)=>v!=PL[i][2]).length:0;let o;
+ if(step==0)o="At the start, every plant counts the same.";
+ else if(step%2)o=`<b>Round ${team.length} asks: ${Q(m)}.</b> Alone it gets ${16-miss} plants right and misses ${miss}, ringed.`;
+ else if(step<6)o=`The ${miss} missed plants grow, and the other ${16-miss} shrink. The next round will pay the big ones the most attention.`;
+ else o=`<b>All three vote, and the better ones get a bigger say. Together they get ${rightOf(team1)} of the 16 plants right.</b> Alone they got ${team.map(m=>16-m.v.filter((v,i)=>v!=PL[i][2]).length).join(", ")}.`;
+ $("xout").innerHTML=o;$("next").textContent=LABEL[step];$("next").disabled=step==6}
+$("next").onclick=()=>{if(step%2==0&&step<6){team.push(best(W))}else if(step<5){const m=team[team.length-1];W=W.map((w,i)=>m.v[i]!=PL[i][2]?w/(2*m.e):w/(2*(1-m.e)))}step++;drawBoost()};
+$("restart").onclick=()=>{W=Array(16).fill(1/16);team=[];step=0;drawBoost()};
+$("restart").onclick();
+
+/* step 2 */
+num("r1",[[6,0,"Yes, six. It misses orders 1 and 5."],[2,0,"That is how many it gets wrong. How many does it get right?"],[4,0,"Look at orders 7 and 8: more than 5 km, so the rule says late, and they were late. That is right."]],"Not yet. For each order: more than 5 km means the rule says late. Compare with what happened.");
+$("r2-check").onclick=()=>{$("r2-say").textContent={"":"Choose a question first.",rain:"Yes. It gets orders 1 and 5 right, the two big ones, and misses only small ones.",km:"That is round one again. It misses only two orders, but they are 1 and 5, the two that grew. A repeat cannot fix them.",two:"It misses order 1, one of the two big ones, and also orders 4 and 6."}[$("r2").value]};
+</script>
 </body></html>

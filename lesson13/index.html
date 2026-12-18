@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 13 practice: Boosting, step by step · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 13 practice: Boosting, step by step</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,100 +16,152 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 13 practice: Boosting, step by step</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>Boosting gives the mistakes more weight, gives each member a say from its weighted error, and adds up the says, so simple members make a strong team.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 14 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(5 minutes)</span></h2>
+<p>Mia's sixteen plants from the video again. Each plant is a slice of one bar, and at the start every slice is 1/16. You choose each round's question, and the page does the sums.</p>
+<p class="ctl"><label>Round <span id="rn">1</span> asks: <select id="q"><option value="0,3,1">More than 3 hours of sun? Then it thrives.</option><option value="0,5,1">More than 5 hours of sun? Then it thrives.</option><option value="0,8,1">More than 8 hours of sun? Then it thrives.</option><option value="1,7,0">Watered more than 7 times a month? Then it dies.</option><option value="1,9,0">Watered more than 9 times a month? Then it dies.</option></select></label></p>
+<p class="ctl"><button id="best">Pick the best for me</button> <button id="keep">Keep this member</button> <button id="reset">Start again</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="map" class="tap" viewBox="0 0 640 520" role="img" aria-label="The sixteen plants by hours of sun and waterings, drawn by their weight, and below them the bar of slices"></svg>
+<p class="key"><span style="color:#1b7f4b">&#9670; thrived</span> &nbsp; <span style="color:#b45309">&#9679; died</span> &nbsp; size: the plant's slice &nbsp; ring and striped slice: missed by this question<br>Green area: the question says thrives. Striped: it says dies.</p>
+<svg id="curve" viewBox="0 0 640 312" role="img" aria-label="The say curve: the smaller the weighted error, the bigger the say. Kept members are numbered dots."></svg>
+<details><summary>The formula behind the curve</summary><div><p>say = &frac12; &times; ln((1 &minus; error) / error). Each missed slice is then multiplied by e to the power of the say, each other slice by e to the minus say, and the bar is scaled back to one.</p></div></details>
+<p class="ctl"><label>Add up the vote for <select id="pl"></select></label></p>
+<p id="vout" class="out" aria-live="polite"></p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Every example gets a weight: picture the sixteen plants as slices of one bar, one sixteenth each at the start. A member's weighted error is the total weight of the plants it gets wrong, so a mistake on a heavy plant costs more than a mistake on a light one.</li>
-<li>The error decides the member's say, how much its vote counts: the smaller the error, the bigger the say. A member that is wrong on half the weight is a coin flip, and its say is zero.</li>
-<li>Then the weight moves. The missed plants get heavier and the rest lighter, until the missed ones hold exactly half the bar. The next member tries every one-question tree on the new weights and keeps the one with the smallest weighted error.</li>
-<li>The team's answer: each member votes, the says on each side are added up, and the bigger total wins. Says are added, not heads counted. This recipe is called AdaBoost, short for adaptive boosting.</li>
-<li>On the examples it learned from, more rounds keep the error going down. On new examples it can get worse, especially when a label is wrong. Choose the number of rounds on validation data, and keep the members simple.</li>
+<li>Keep round 1's question, then choose it again for round 2.<details><summary>What you should see</summary><div><p>After round 1, the three missed plants hold half the bar, 1/6 each. So the same question is now wrong on exactly 50%: a coin flip, with a say of zero. The page will not keep it.</p></div></details></li>
+<li>Start again, and use "Pick the best for me" three times. Which member gets the biggest say?<details><summary>What you should see</summary><div><p>Member 3. It misses five plants, the most of any round, but they are the five lightest, 1/44 each: about 11%. Its say is 1.03, against 0.73 and 0.85.</p></div></details></li>
+<li>Then add up the vote for plant 1.<details><summary>What you should see</summary><div><p>Members 1 and 2 vote thrives: 0.73 + 0.85 = 1.58. Member 3 votes dies, with 1.03. Thrives wins, and it is right. With these three members, the team gets all 16 plants right.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>weight</strong>: an example's slice of the bar; all the slices add up to one.</li>
-<li><strong>weighted error</strong> (error rate): the total weight of the examples a member gets wrong.</li>
-<li><strong>say</strong> (classifier weight, alpha): how much a member's vote counts in the team.</li>
-<li><strong>one-question tree</strong> (stump): a tree that asks a single question.</li>
-<li><strong>AdaBoost</strong>: adaptive boosting; the weights adapt to the mistakes, round after round.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. Why does each member ask only one question?</h3><details><summary>Show the answer</summary><div><p>A deep tree would get all sixteen plants right in round one, by memorising, and leave the next rounds nothing to fix. Simple members, on purpose.</p></div></details>
+<h3>2. In gradient boosting, the other big family, what does each new tree learn?</h3><details><summary>Show the answer</summary><div><p>What the team so far still gets wrong, the leftover error. Each new tree is added with a small step size, like the learning rate in gradient descent.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. What is a member's weighted error?</h3>
-<ul>
-<li>A) The number of examples it gets wrong</li>
-<li>B) The total weight of the examples it gets wrong</li>
-<li>C) The weight of the heaviest example</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The total weight of the examples it gets wrong. At the start, when every slice is the same, it comes to the same thing as counting. After the first round the slices differ, and a mistake on a heavy example costs more.</p>
-</div></details>
-<h3>2. A member is wrong on exactly half of the weight. What say does it get?</h3>
-<details><summary>Show answer</summary><div><p>Zero. It is no better than a coin flip, and guessing earns no vote.</p>
-</div></details>
-<h3>3. Three members have weighted errors of about 19%, 15% and 11%. Which one gets the biggest say?</h3>
-<details><summary>Show answer</summary><div><p>The one with 11%. The smaller the error, the bigger the say, even if that member got the most plants wrong by count. In the video, round three missed five plants, but only light ones.</p>
-</div></details>
-<h3>4. Round one misses three of sixteen equal plants. After the re-weighting, what share of the bar do those three hold?</h3>
-<ul>
-<li>A) 3/16, the same as before</li>
-<li>B) 6/16, double what they had</li>
-<li>C) One half</li>
-</ul>
-<details><summary>Show answer</summary><div><p>C) One half. Each missed slice roughly doubles and each other slice drops to roughly half, then everything is scaled back up to one. The plants just missed always end up with exactly half, so the member who just played would now be a coin flip.</p>
-</div></details>
-<h3>5. A spam filter is a team of three. Two members, with says of 0.4 and 0.5, vote spam. The third, with a say of 1.2, votes not spam. What does the team say?</h3>
-<details><summary>Show answer</summary><div><p>Not spam. 0.4 + 0.5 is only 0.9, and the third member alone has 1.2. Says are added, not heads counted.</p>
-</div></details>
-<h3>6. Why does boosting use one-question trees instead of deep trees?</h3>
-<details><summary>Show answer</summary><div><p>A deep tree would get every learning example right in round one, by memorising, and leave the next rounds nothing to fix. The notebook shows it: with deep trees, scikit-learn stops after a single member.</p>
-</div></details>
-<h3>7. Your notebook has one wrong label. You run many more rounds. What usually happens?</h3>
-<ul>
-<li>A) The team ignores the wrong label</li>
-<li>B) The wrong example grows heavy, the team bends to fit it, and new examples come out worse</li>
-<li>C) The team gets better and better on new examples</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The wrong example grows heavy, the team bends to fit it, and new examples come out worse. That is why you choose the number of rounds on validation data and stop where new examples come out best.</p>
-</div></details>
-<h3>8. The other big family is gradient boosting. Instead of re-weighting the examples, what does each new tree learn?</h3>
-<details><summary>Show answer</summary><div><p>What the team so far still gets wrong, the leftover error. Each new tree is added with a small step size, the same idea as the learning rate in gradient descent.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. Round one asks &quot;more than 3 hours of sun? Then it thrives.&quot; Each of the sixteen plants weighs 1/16, and the question gets three plants wrong. What is its weighted error? The say for that error is about 0.73. Is that a big say or a small one?</h3>
-<details><summary>Show answer</summary><div><p>Weighted error = 3 × 1/16 = 3/16 = 0.1875, about 19%. That is well below a coin flip (50%), so it earns a real say: about 0.73, the video's &quot;about zero point seven&quot;.</p>
-</div></details>
-<h3>2. Now re-weight. With a say of 0.73, each missed slice is multiplied by about 2.08 and each other slice by about 0.48. Then the bar is scaled back up to one. What does each missed plant weigh afterwards, and each other plant?</h3>
-<details><summary>Show answer</summary><div><p>Missed: 1/16 × 2.08 = 0.130 each, three of them: 0.39. Others: 1/16 × 0.48 = 0.030 each, thirteen of them: 0.39. The bar now adds up to 0.78, so divide everything by 0.78. Each missed plant: 0.130 / 0.78 = 0.167, which is 1/6. Each other plant: 0.030 / 0.78 = 0.0385, which is 1/26. The three missed plants hold 3/6, exactly half the bar, and the thirteen others hold 13/26, the other half.</p>
-<p>Shortcut: the missed plants always end up with exactly half. Half shared by three is 1/6 each; half shared by thirteen is 1/26 each.</p>
-</div></details>
-<h3>3. Round two asks &quot;more than 7 waterings a month? Then it dies.&quot; It gets the three heavy plants right and misses four plants that weigh 1/26 each. Round three then misses five plants that weigh 1/44 each. What are the two weighted errors? With says of about 0.73, 0.85 and 1.03, what does the team say for a plant with 8 hours of sun and 6 waterings, if rounds one and two vote thrives and round three votes dies?</h3>
-<details><summary>Show answer</summary><div><p>Round two: 4 × 1/26 = 4/26, about 0.15. Round three: 5 × 1/44 = 5/44, about 0.11, the smallest error, so the biggest say. The vote: thrives gets 0.73 + 0.85 = 1.58, dies gets 1.03. Thrives wins, and that plant did thrive.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook runs the rounds on Mia's sixteen plants in plain numbers first, exactly as in the video. Then it lets scikit-learn's <code>AdaBoostClassifier</code> do the same, and ends with one wrong label in the notebook.</p>
-<ol>
-<li><strong>Round one, by the numbers.</strong> The weighted error, the say, and the re-weighting that leaves the missed plants with half.</li>
-<li><strong>Rounds two and three.</strong> Let the computer pick each question, and compare the says.</li>
-<li><strong>The team's vote.</strong> Add up the says for one plant, then for all sixteen.</li>
-<li><strong>The same with scikit-learn.</strong> <code>AdaBoostClassifier</code> picks the same questions; its weights are double the says.</li>
-<li><strong>Your turn, one wrong label.</strong> Choose how many rounds to run, and watch the wrong plant take over.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(9 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>A library wants to guess which loans will come back late. You run one boosting round by hand on ten past loans. Each starts with a slice of 1/10. (The numbers are made up.)</p>
+<table><tr><th>Book</th><th>Lent for</th><th>Borrower late before</th><th>Came back</th></tr><tr><td>A</td><td>7 days</td><td>no</td><td>on time</td></tr><tr><td>B</td><td>7 days</td><td>yes</td><td>late</td></tr><tr><td>C</td><td>14 days</td><td>no</td><td>on time</td></tr><tr><td>D</td><td>14 days</td><td>yes</td><td>late</td></tr><tr><td>E</td><td>21 days</td><td>no</td><td>late</td></tr><tr><td>F</td><td>21 days</td><td>yes</td><td>late</td></tr><tr><td>G</td><td>28 days</td><td>no</td><td>late</td></tr><tr><td>H</td><td>28 days</td><td>yes</td><td>late</td></tr><tr><td>I</td><td>7 days</td><td>no</td><td>on time</td></tr><tr><td>J</td><td>14 days</td><td>no</td><td>on time</td></tr></table>
+<p>Read the say from the curve in step 1: an error of 12.5% gives about 1.0, 20% about 0.7, 37.5% about 0.3, and 50% zero.</p>
+<h3>1. Round one asks: lent for more than 14 days? Then late. What is its weighted error? Then re-weight: what is each missed book's new slice?</h3>
+<p class="ctl"><label>Weighted error: <input id="err" type="number" step="any" inputmode="decimal"></label> % <button id="err-check">Check</button></p>
+<p id="err-say" class="say" aria-live="polite"></p>
+<p class="ctl"><label>Each missed book's new slice: <input id="slice" type="number" step="any" inputmode="decimal"></label> % <button id="slice-check">Check</button></p>
+<p id="slice-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>It misses B and D, so the error is 2 &times; 1/10 = <b>20%</b>, and its say is about 0.7. After re-weighting, the missed books hold half the bar: <b>1/4 each, or 25%</b>. The other eight share the other half: 1/16 each.</p></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson13/lesson13_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson13_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson13_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>The formula behind the say curve is say = ½ × ln((1 − error) / error). For an error of 3/16 it gives 0.73. Each re-weighting multiplies a missed slice by e to the power of the say, and each other slice by e to the power of minus the say. You never need it by hand; the video only showed the curve.</li>
-<li>Gradient boosting is in scikit-learn as <code>GradientBoostingClassifier</code> and <code>HistGradientBoostingClassifier</code>, and in separate libraries such as XGBoost and LightGBM. The video named it but did not work it through.</li>
-</ul>
+<h3>2. Round two can ask one of these. Which one will it keep?</h3>
+<p class="ctl"><label>Round two: <select id="r2"><option value="">choose a question</option><option value="again">Lent for more than 14 days? Then late.</option><option value="before">Borrower late before? Then late.</option><option value="seven">Lent for more than 7 days? Then late.</option></select></label> <button id="r2-check">Check</button></p>
+<p id="r2-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p><b>Borrower late before? Then late.</b> It misses E and G, two light books: 2/16 = 12.5%, a say of about 1.0. Round one's question also misses two, but they are B and D, which now hold half the bar. The third misses B, C and J: 1/4 + 2/16 = 37.5%.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. Two more rounds add members with says of 0.8 and 0.5. For a new loan, members 1 and 4 vote late, and members 2 and 3 vote on time. What does the team say?</h3>
+<details><summary>Show the answer</summary><div><p><b>On time.</b> Late gets 0.7 + 0.5 = 1.2. On time gets 1.0 + 0.8 = 1.8. Counting heads gives a tie, two against two, but says are added, not heads counted.</p></div></details>
+
+<h3>4. Book A came back on time, but the record says late. You plan to run 100 rounds. What could go wrong, and how would you choose the number of rounds?</h3>
+<details><summary>Show the answer</summary><div><p>The team keeps disagreeing with the record on book A, so its slice grows heavy, and later members bend to fit it. On new loans, the team can get worse. Keep some loans aside that it never learned from, check them after each round, and stop where they come out best.</p></div></details>
+
+<p class="how"><b>You just ran a boosting round by hand on a new problem.</b> Boosting gives the mistakes more weight, gives each member a say from its weighted error, and adds up the says, so simple members make a strong team.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: the same rounds in Python, scikit-learn's AdaBoost on the same plants, and one wrong label. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson13/lesson13_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson13_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* Mia's sixteen plants from the video: [hours of sun, waterings a month, 1 = thrived] */
+const PL=[[8,6,1],[3,2,0],[12,4,1],[7,2,1],[8,4,1],[8,8,0],[8,10,0],[8,12,0],[6,7,1],[10,12,1],[4,4,1],[3,12,0],[1,4,0],[0,6,0],[3,9,0],[1,10,0]];
+const X=s=>56+(s+.5)*560/13,Y=w=>384-(w+.5)*354/13,CX=e=>56+e/.5*554,CY=v=>255-v/2*215,MAX=5;
+const DEFS='<defs><pattern id="h13" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f7e6d4"/><path d="M0 0V9" stroke="#c98a4f" stroke-width="3"/></pattern><pattern id="m13" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#111" stroke-width="2.5"/></pattern></defs>';
+let W,team,cand,sel=0,note="";
+const sayOf=e=>Math.log((1-e)/e)/2,r2=v=>Math.round(v*100)/100,pct=e=>Math.round(e*100)+"%",radius=w=>Math.max(4,8*Math.sqrt(16*w));
+const ofOne=w=>{const n=1/w;return Math.abs(n-Math.round(n))<1e-6?Math.round(n):0};
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const answer=(m,s,w)=>(m.f?w:s)>m.c?m.y:1-m.y;
+function judge(q){const[f,c,y]=q.split(",").map(Number),m={q,f,c,y};m.miss=PL.map((p,i)=>answer(m,p[0],p[1])!=p[2]?i:-1).filter(i=>i>=0);m.e=m.miss.reduce((a,i)=>a+W[i],0);m.say=r2(sayOf(m.e));return m}
+function share(ix){const n=ofOne(W[ix[0]]);return n&&ix.every(i=>Math.abs(W[i]-W[ix[0]])<1e-12)?n:0}
+function draw(){
+ cand=judge($("q").value);const m=cand,coin=m.e>.5-1e-9,full=team.length>=MAX;
+ let s=DEFS,a="",b="";for(let x=0;x<=12;x++)for(let w=0;w<=12;w++){const r=`<rect x="${X(x-.5)}" y="${Y(w+.5)}" width="${560/13+.6}" height="${354/13+.6}"/>`;if(answer(m,x,w))a+=r;else b+=r}
+ s+=`<g fill="#dcefe0" shape-rendering="crispEdges">${a}</g><g fill="url(#h13)" shape-rendering="crispEdges">${b}</g><path d="M56 30V384H616" fill="none" stroke="#999"/>`;
+ for(let i=0;i<=12;i+=2)s+=`<text x="${X(i)}" y="406" text-anchor="middle">${i}</text><text x="48" y="${Y(i)+5}" text-anchor="end">${i}</text>`;
+ s+='<text x="336" y="430" text-anchor="middle">hours of sun a day</text><text x="56" y="20">waterings a month</text>';
+ s+=m.f?`<path d="M56 ${Y(m.c+.5)}H616" stroke="#111" stroke-width="2.5" stroke-dasharray="9 6"/>`:`<path d="M${X(m.c+.5)} 30V384" stroke="#111" stroke-width="2.5" stroke-dasharray="9 6"/>`;
+ PL.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]),r=radius(W[i]);s+=mark(p[2]?3:1,x,y,r);if(m.miss.includes(i))s+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="#111" stroke-width="2.5"/>`;
+  const lf=!m.f&&p[0]==m.c,dx=r+(m.miss.includes(i)?12:5);s+=`<text x="${lf?x-dx:x+dx}" y="${y+5}"${lf?' text-anchor="end"':""}${i==sel?' font-weight="700" text-decoration="underline"':""}>${i+1}</text>`});
+ s+='<text x="20" y="462">The bar: each plant\'s slice</text>';let x0=20;
+ PL.forEach((p,i)=>{const wd=W[i]*600;s+=`<rect x="${x0}" y="472" width="${wd}" height="40" fill="${p[2]?"#cfe8d6":"#f3dcc6"}" stroke="#fff" stroke-width="1.5"/>`;if(m.miss.includes(i))s+=`<rect x="${x0}" y="472" width="${wd}" height="40" fill="url(#m13)" stroke="#111" stroke-width="2"/>`;
+  if(wd>=30)s+=`<text x="${x0+wd/2}" y="498" text-anchor="middle"${i==sel?' font-weight="700"':""}>${i+1}</text>`;x0+=wd});
+ $("map").innerHTML=s;
+ let c='<path d="M56 35V255H610" fill="none" stroke="#999"/>';for(let e=.1;e<=.5001;e+=.1)c+=`<text x="${CX(e)}" y="280" text-anchor="middle">${Math.round(e*100)}%</text>`;
+ for(let v=0;v<=2;v+=.5)c+=`<text x="48" y="${CY(v)+5}" text-anchor="end">${v}</text>`;
+ let d="";for(let e=.02;e<=.5001;e+=.005)d+=(d?"L":"M")+CX(e).toFixed(1)+" "+CY(sayOf(Math.min(e,.5))).toFixed(1);
+ c+=`<path d="${d}" fill="none" stroke="#0b57d0" stroke-width="3"/><text x="333" y="305" text-anchor="middle">weighted error</text><text x="56" y="22">say</text>`;
+ team.forEach((t,k)=>c+=`<circle cx="${CX(t.e)}" cy="${CY(t.ex)}" r="8" fill="#111"/><text x="${CX(t.e)+10}" y="${CY(t.ex)-10}" font-weight="700">${k+1}</text>`);
+ if(!coin&&!full)c+=`<circle cx="${CX(m.e)}" cy="${CY(sayOf(m.e))}" r="9" fill="#fff" stroke="#111" stroke-width="3"/>`;
+ $("curve").innerHTML=c;
+ const n=share(m.miss),sum=n?`${m.miss.length} &times; 1/${n} = ${m.miss.length}/${n}, about ${pct(m.e)}`:`about ${pct(m.e)}`;
+ let o=full?`The team has ${MAX} members. Start again to try other questions.`:`<b>Round ${team.length+1}: ${$("q").selectedOptions[0].textContent}</b> It misses plant${m.miss.length>1?"s":""} ${list(m.miss.map(i=>i+1))}. Their slices add up to ${sum}. `+(coin?`That is ${m.e>.5+1e-9?"worse than a coin flip":"a coin flip"}, so its say would be zero. Pick another question.`:`So its say is <b>${m.say.toFixed(2)}</b>.`);
+ $("out").innerHTML=(note?note+"<br>":"")+o;$("rn").textContent=Math.min(team.length+1,MAX);
+ $("keep").disabled=coin||full;$("best").disabled=full;$("q").disabled=full;
+ const p=PL[sel];let v=`Plant ${sel+1}: ${p[0]} hours of sun, watered ${p[1]} times a month, it ${p[2]?"thrived":"died"}. `;
+ if(!team.length)v+="Keep at least one member, then the team can vote.";
+ else{let T=0,D=0;v+=team.map((t,k)=>{const a=answer(t,p[0],p[1]);if(a)T+=t.say;else D+=t.say;return`${k?"member":"Member"} ${k+1} votes ${a?"thrives":"dies"} (${t.say.toFixed(2)})`}).join(", ")+". ";
+  const ans=T>D+1e-9?1:D>T+1e-9?0:null;v+=`Thrives ${T.toFixed(2)}, dies ${D.toFixed(2)}: `+(ans===null?"a tie.":`<b>the team says ${ans?"thrives":"dies"}</b>, which is ${ans===p[2]?"right":"wrong"}.`);
+  v+=` With ${team.length==1?"this member":`these ${team.length} members`}, the team gets ${PL.filter(q=>teamSays(q[0],q[1])===q[2]).length} of the 16 plants right.`}
+ $("vout").innerHTML=v;$("pl").value=sel;
+}
+function teamSays(s,w){let T=0,D=0;team.forEach(t=>{if(answer(t,s,w))T+=t.say;else D+=t.say});return T>D+1e-9?1:D>T+1e-9?0:null}
+$("q").onchange=()=>{note="";draw()};
+$("best").onclick=()=>{let b=null;[...$("q").options].forEach(o=>{const m=judge(o.value);if(!b||m.e<b.e-1e-9)b=m});$("q").value=b.q;note="";draw()};
+$("keep").onclick=()=>{const m=cand;if(m.e>.5-1e-9||team.length>=MAX)return;m.ex=sayOf(m.e);team.push(m);
+ W=W.map((w,i)=>m.miss.includes(i)?w/(2*m.e):w/(2*(1-m.e)));
+ const hit=PL.map((p,i)=>i).filter(i=>!m.miss.includes(i)),a=share(m.miss),b=share(hit);
+ note=`Member ${team.length} kept, with a say of ${m.say.toFixed(2)}. Now the ${m.miss.length} missed plant${m.miss.length>1?"s":""} hold half the bar${a?`, 1/${a} each`:""}, and the other ${hit.length} share the other half${b?`, 1/${b} each`:""}.`;draw()};
+$("reset").onclick=()=>{W=Array(16).fill(1/16);team=[];note="";$("q").value="0,3,1";draw()};
+PL.forEach((p,i)=>$("pl").insertAdjacentHTML("beforeend",`<option value="${i}">plant ${i+1} (${p[0]} h of sun, ${p[1]} waterings, ${p[2]?"thrived":"died"})</option>`));
+$("pl").onchange=()=>{sel=+$("pl").value;draw()};
+$("map").onclick=e=>{const r=$("map").getBoundingClientRect(),q=640/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q;let k=-1;
+ if(y>465){let x0=20;PL.forEach((p,i)=>{if(x>=x0&&x<x0+W[i]*600)k=i;x0+=W[i]*600})}else{let bd=40;PL.forEach((p,i)=>{const d=Math.hypot(X(p[0])-x,Y(p[1])-y);if(d<bd){bd=d;k=i}})}
+ if(k>=0){sel=k;draw()}};
+$("reset").onclick();
+
+/* step 2 */
+num("err",[[20,.01,"Yes: B and D, two slices of 1/10, so 2/10 = 20%. Its say is about 0.7."],[.2,1e-6,"Yes: 0.2, which is 20%. Its say is about 0.7."],[2,0,"That is how many books it misses. Add up their slices: each is 1/10."]],"Not yet. Find the books it gets wrong, and add up their slices of 1/10.");
+num("slice",[[25,.01,"Yes: half the bar shared by two books, 1/4 each. The other eight share the other half, 1/16 each."],[.25,1e-6,"Yes: 0.25, which is 1/4. The other eight get 1/16 each."],[20,.01,"That is doubling 1/10. Then the bar is scaled back to one, and the missed books hold exactly half of it."],[50,.01,"That is both missed books together. Each holds half of that."]],"Not yet. The two missed books end up holding half the bar between them.");
+$("r2-check").onclick=()=>{$("r2-say").textContent={"":"Choose a question first.",before:"Yes. It misses only E and G, two light books: 2/16 = 12.5%, a say of about 1.0.",again:"That is round one again. It misses B and D, which now hold half the bar: 50%, a coin flip, so its say is zero.",seven:"It misses B, one of the heavy books, plus C and J: 1/4 + 2/16 = 37.5%, a say of only about 0.3."}[$("r2").value]};
+</script>
 </body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 9 practice: Entropy, Gini and pruning · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 9 practice: Entropy, Gini and pruning</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,113 +16,164 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 9 practice: Entropy, Gini and pruning</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A tree asks the question that leaves its piles least mixed, by entropy or by Gini, and it stops before it starts memorising.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 13 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(4 minutes)</span></h2>
+<p>Twenty made-up cakes: was the oven fully heated, the baking powder fresh, the bowl green? Ten rose, ten flopped. Ten new cakes are kept aside to test your tree. The number above each pile is its score.</p>
+<p class="ctl"><label>Ruler: <select id="ruler"><option value="entropy">Entropy</option><option value="gini">Gini</option></select></label> <button id="grow">Grow it all the way</button> <button id="reset">Start again</button></p>
+<svg id="tree" class="tap" viewBox="0 0 640 478" role="img" aria-label="The tree you are growing. Each pile shows its cakes and its score. The same numbers are in the text below."></svg>
+<p class="key"><span style="color:#1b7f4b">&#9670; rose</span> &nbsp; <span style="color:#b45309">&#9679; flopped</span> &nbsp; dashed box: the pile you picked</p>
+<p id="out" class="out" aria-live="polite"></p>
+<p class="ctl"><label>Pile: <select id="pile"></select></label></p>
+<div id="asks"></div>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Entropy gives every pile one score for how mixed it is: zero for a pure pile, one for fifty-fifty. Mia's sunny pile, seven thrived and one died, scores about 0.54.</li>
-<li>The score looks at shares, not at the size of the pile: three to one and six to two both score about 0.81.</li>
-<li>Gini is a second ruler: the chance that two random picks from the pile, putting the first one back, had different results. It runs from zero to a half; the sunny pile scores about 0.22.</li>
-<li>Information gain is the drop in mixedness after a question, with bigger piles counting more in the average. The tree asks the question with the biggest drop: the sunny window (about 0.46) beats watering (about 0.2) and the pot (zero). Both rulers usually agree.</li>
-<li>A tree that keeps asking until every pile is pure memorises. Prune it: stop early (limit the depth, or how few examples a leaf may hold), or grow it all and cut back the branches that do not help on validation data. Choose the limits by trying a few and keeping the best on the validation data.</li>
+<li>Which top question has the biggest drop? Then switch the ruler to Gini.<details><summary>What you should see</summary><div><p>With entropy, the twenty cakes score 1. The oven drops that by 0.40, the baking powder by 0.30, the bowl by 0: both bowl piles are half and half. With Gini they score 0.5, and the drops are 0.25, 0.19 and 0. Same order: the oven goes first.</p></div></details></li>
+<li>Press "Grow it all the way". How does the tree do on the old cakes, and on the new ones?<details><summary>What you should see</summary><div><p>All 20 old cakes right, but only 5 of the 10 new ones. At the bottom the bowl decides: green saves one cake, the other bowl saves another. That is memorising.</p></div></details></li>
+<li>Now prune it from the bottom up: pick a question, cut it back, and watch the new cakes.<details><summary>What you should see</summary><div><p>Cut both bowl questions: 18 old and 9 new right. Then the powder on the cold side: still 9 new, so it did not help either. Then the powder on the hot side: the new cakes drop to 6, so that one helped. Keep what helps on the new cakes.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>entropy</strong>: how mixed a pile is, from 0 (pure) to 1 (fifty-fifty).</li>
-<li><strong>Gini</strong>: the chance two random picks from a pile differ, from 0 to a half.</li>
-<li><strong>information gain</strong>: how much a question lowers the mixedness.</li>
-<li><strong>pruning</strong>: stopping a tree early, or cutting it back afterwards.</li>
-<li><strong>validation data</strong>: examples kept aside to choose settings, from lesson three.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. One pile: three plants thrived, one died. Another: six thrived, two died. Which is more mixed?</h3><details><summary>Show the answer</summary><div><p>Neither. Both are three quarters and one quarter, and both score about 0.81. The score looks at shares, not at the size of the pile.</p></div></details>
+<h3>2. "Every leaf must hold at least two plants." Is that stopping early, or cutting back afterwards?</h3><details><summary>Show the answer</summary><div><p>Stopping early: the limit is set before the tree grows, so a lone cactus never gets its own leaf. Cutting back comes after the whole tree is grown.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. What does entropy say about a pure pile, and about a fifty-fifty pile?</h3>
-<ul>
-<li>A) Pure scores 1, fifty-fifty scores 0</li>
-<li>B) Pure scores 0, fifty-fifty scores 1</li>
-<li>C) Both score 0.5</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Pure scores 0, fifty-fifty scores 1. A pure pile holds no surprise. A fifty-fifty pile is a coin toss every time, as mixed as two kinds can get.</p>
-</div></details>
-<h3>2. One pile has three plants that thrived and one that died. Another has six that thrived and two that died. Which is more mixed?</h3>
-<ul>
-<li>A) The first, because it is smaller</li>
-<li>B) The second, because it has two dead plants</li>
-<li>C) Neither: both score about 0.81</li>
-</ul>
-<details><summary>Show answer</summary><div><p>C) Neither: both score about 0.81. Three to one and six to two are the same shares, three quarters and one quarter. The score looks at shares, not at the size of the pile.</p>
-</div></details>
-<h3>3. What does Gini measure?</h3>
-<details><summary>Show answer</summary><div><p>Pick two plants from the pile at random, putting the first one back. Gini is the chance that the two had different results. A pure pile scores 0, a fifty-fifty pile scores a half.</p>
-</div></details>
-<h3>4. All sixteen plants score 1. After the sunny window the piles score 0.54 on average, after watering about 0.8, after pot colour still 1. Which question does the tree ask first?</h3>
-<ul>
-<li>A) Sunny window</li>
-<li>B) Watering</li>
-<li>C) Pot colour</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) Sunny window. Its drop, the information gain, is about 0.46. Watering drops only about 0.2, and pot colour not at all.</p>
-</div></details>
-<h3>5. On the Gini ruler the sixteen plants score a half. After sunny window: 0.22. After watering: 0.37. After pot colour: a half. Which question does Gini pick?</h3>
-<details><summary>Show answer</summary><div><p>The sunny window. It drops the most, from a half to 0.22. Both rulers put the questions in the same order, and that is usual.</p>
-</div></details>
-<h3>6. One famous tree recipe uses Gini and another uses a version of the entropy drop. Which is which?</h3>
-<ul>
-<li>A) CART uses Gini, C4.5 uses the entropy drop</li>
-<li>B) C4.5 uses Gini, CART uses the entropy drop</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) CART uses Gini, C4.5 uses a version of the entropy drop. scikit-learn's trees use Gini unless you ask for entropy.</p>
-</div></details>
-<h3>7. The full tree gets all 16 old plants right, but 5 of the 8 new ones. A tree that stops after two questions gets 14 of the 16 old plants and 7 of the new ones. Which tree do you keep?</h3>
-<details><summary>Show answer</summary><div><p>The two-question tree. What counts is how a tree does on plants it has not seen. The full tree used the pot to remember the cactus and the fern one by one: that is overfitting.</p>
-</div></details>
-<h3>8. &quot;Set a limit: two questions, and that's all you get.&quot; Is that stopping early or cutting back? And how do you choose the limit?</h3>
-<details><summary>Show answer</summary><div><p>Stopping early. You choose the limit like K in lesson four: try a few depths, say one to four, and keep the one that does best on the validation data. Cutting back is the other way: grow the whole tree, then remove the branches that do not help on the validation data.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. The sunny pile holds 7 plants that thrived and 1 that died. Work out its entropy and its Gini. Use log2(7/8) = -0.19 and log2(1/8) = -3.</h3>
-<details><summary>Show answer</summary><div><p>The shares are 7/8 = 0.875 and 1/8 = 0.125.
-Entropy: 0.875 × 0.19 + 0.125 × 3 = 0.17 + 0.375 = about 0.54.
-Gini: 1 - 0.875² - 0.125² = 1 - 0.766 - 0.016 = about 0.22.
-The same Gini as a chance: two picks differ if the first thrived and the second died, or the other way round: 2 × 0.875 × 0.125 = about 0.22.</p>
-</div></details>
-<h3>2. Watering splits the sixteen plants into a pile of 10 (7 thrived, 3 died) and a pile of 6 (1 thrived, 5 died). The two piles have an entropy of about 0.88 and about 0.65. What is the information gain?</h3>
-<details><summary>Show answer</summary><div><p>The bigger pile counts for more, so weight each score by its share of the sixteen plants.
-After: 10/16 × 0.88 + 6/16 × 0.65 = 0.55 + 0.24 = about 0.79.
-Before: all sixteen, eight and eight, score 1.
-Information gain: 1 - 0.79 = about 0.21. The sunny window drops about 0.46, so it wins.</p>
-</div></details>
-<h3>3. Now the same split on the Gini ruler. Work out the Gini of each pile, the weighted Gini after the question, and the drop.</h3>
-<details><summary>Show answer</summary><div><p>Pile of 10: 1 - 0.7² - 0.3² = 1 - 0.49 - 0.09 = 0.42.
-Pile of 6: 1 - (1/6)² - (5/6)² = 1 - 1/36 - 25/36 = 10/36 = about 0.28.
-After: 10/16 × 0.42 + 6/16 × 10/36 = 0.26 + 0.10 = about 0.37.
-Drop: 0.5 - 0.37 = about 0.13. The sunny window drops 0.5 - 0.22 = about 0.28, so Gini picks it too.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>You write the two rulers and the information gain yourself, and check them against the numbers from the video. Then you grow a tree for twenty made-up cakes with each ruler, test it on ten new cakes, and prune it two ways.</p>
-<ol>
-<li><strong>Two rulers for &quot;mixed&quot;.</strong> Write entropy and Gini, and score the video's piles.</li>
-<li><strong>The biggest drop.</strong> Compute the information gain of Mia's three questions.</li>
-<li><strong>Twenty cakes, two rulers.</strong> Grow a cake tree with entropy, then with Gini.</li>
-<li><strong>When to stop.</strong> Score trees of different depths on the new cakes.</li>
-<li><strong>Your turn, cut back afterwards.</strong> Grow the whole tree, then prune it with <code>ccp_alpha</code>.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(9 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>A small restaurant wants to guess which bookings will be no-shows. Of its last twenty bookings, twelve came and eight did not. Two questions could go at the top of the tree. (The numbers are made up.)</p>
+<table><tr><th>Question</th><th>Answer</th><th class="n">Came</th><th class="n">Did not come</th></tr>
+<tr><td>Party of six or more?</td><td>yes</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><td></td><td>no</td><td class="n">8</td><td class="n">8</td></tr>
+<tr><td>Left a phone number?</td><td>yes</td><td class="n">9</td><td class="n">1</td></tr>
+<tr><td></td><td>no</td><td class="n">3</td><td class="n">7</td></tr></table>
+<p>Use Gini, the chance that two picks from a pile differ: the first came and the second did not, or the other way round. So Gini = 2 × share that came × share that did not.</p>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson09/lesson09_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson09_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson09_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>With more than two kinds of result, entropy can go above 1. Four teams with chances of one half, one quarter, one eighth and one eighth score 1.75; four equally strong teams score 2. Try <code>entropy([4, 2, 1, 1])</code> and <code>entropy([1, 1, 1, 1])</code> in the notebook. The video only used two kinds.</li>
-<li>Other tree recipes. ID3, an older one, uses the plain information gain and can split a feature into more than two branches. C4.5 divides the gain by how many ways a question splits the pile (the gain ratio), so questions with many answers are not favoured. The video did not cover this.</li>
-<li>Cutting back has several named methods in textbooks: reduced-error pruning, pessimistic pruning and cost-complexity pruning. The <code>ccp_alpha</code> setting in Task 5 is cost-complexity pruning.</li>
-</ul>
+<h3>1. Score one pile: the ten bookings with a phone number.</h3>
+<p class="ctl"><label>Gini: <input id="g1" type="number" step="any" inputmode="decimal"></label>  <button id="g1-check">Check</button></p>
+<p id="g1-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Nine of ten came, one did not: 2 × 0.9 × 0.1 = <b>0.18</b>. Only a little mixed.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>2. Which question goes first?</h3>
+<p>Work out the Gini after "Party of six or more?". Its yes pile is pure, so it scores 0. Its no pile is half and half, so it scores 0.5. Remember the video: the bigger pile counts for more, and here 16 of the 20 bookings are in the no pile.</p>
+<p class="ctl"><label>Gini after party size: <input id="g2" type="number" step="any" inputmode="decimal"></label>  <button id="g2-check">Check</button></p>
+<p id="g2-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Party size: 4/20 × 0 + 16/20 × 0.5 = <b>0.40</b>. The phone question: its no pile scores 2 × 0.3 × 0.7 = 0.42. The piles are the same size, so after it: (0.18 + 0.42) / 2 = 0.30. All twenty score 2 × 0.6 × 0.4 = 0.48. The phone number drops that by 0.18, party size by 0.08: the phone number goes first. A plain average would pick party size, 0.25 against 0.30, but its pure pile holds only four bookings.</p></div></details>
+
+<h3>3. Where would you prune?</h3>
+<p>The tree grew four questions deep. Ten more bookings were kept aside: the validation data. Here is how it does when stopped at each depth.</p>
+<table><tr><th>Depth</th><th class="n">Old bookings right</th><th class="n">Set-aside bookings right</th></tr>
+<tr><td>1</td><td class="n">16 of 20</td><td class="n">7 of 10</td></tr>
+<tr><td>2</td><td class="n">18 of 20</td><td class="n">9 of 10</td></tr>
+<tr><td>3</td><td class="n">19 of 20</td><td class="n">8 of 10</td></tr>
+<tr><td>4</td><td class="n">20 of 20</td><td class="n">6 of 10</td></tr></table>
+<p class="ctl"><label>Keep the tree with depth: <select id="depth"><option value="">Choose one</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label> <button id="depth-check">Check</button></p>
+<p id="depth-say" class="say" aria-live="polite"></p>
+
+<h3>4. The owner asks: should every leaf hold at least two bookings, or five, or ten? How would you choose?</h3>
+<details><summary>Show the answer</summary><div><p>The same way you chose the depth, and K in lesson four. Grow a tree with each limit, count how many set-aside bookings each one gets right, and keep the best. Do not choose by the old bookings: there, the tree that memorises most looks best.</p></div></details>
+
+<p class="how"><b>You just picked and pruned a tree on a new problem.</b> A tree asks the question that leaves its piles least mixed, by entropy or by Gini, and it stops before it starts memorising.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 30 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: you write entropy and Gini yourself and check them against the video's numbers. Then a library grows a tree for the same twenty cakes, you test it on the ten new cakes, and prune it in two ways. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson09/lesson09_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson09_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+// twenty made-up cakes: [oven fully heated, fresh baking powder, green bowl, rose], 1 = yes; and ten new cakes kept aside
+const grp=g=>g.flatMap(([o,p,b,r,k])=>Array(k).fill([o,p,b,r]));
+const P=grp([[1,1,1,1,3],[1,1,0,1,5],[1,0,1,1,1],[1,0,0,0,2],[0,1,0,1,1],[0,1,1,0,3],[0,0,1,0,1],[0,0,0,0,4]]);
+const NEW=grp([[1,1,1,1,1],[1,1,0,1,2],[1,0,1,0,2],[1,0,0,0,1],[0,1,0,0,2],[0,0,1,0,1],[0,1,1,1,1]]);
+const Q=["Oven fully heated?","Fresh baking powder?","Green bowl?"],QS=["Hot oven?","Fresh powder?","Green bowl?"],QN=["hot oven","fresh powder","green bowl"];
+const LV=[26,152,278,404],COLS=[10,6,4,3],SP=20;
+let root,sel;
+const node=(ids,path)=>({ids,path,q:null,kids:null});
+const cnt=ids=>{const t=ids.filter(i=>P[i][3]).length;return[t,ids.length-t]};
+const H=(t,f)=>[t,f].reduce((s,c)=>c?s-c/(t+f)*Math.log2(c/(t+f)):s,0),G=(t,f)=>t+f?1-(t/(t+f))**2-(f/(t+f))**2:0;
+const score=ids=>($("ruler").value=="gini"?G:H)(...cnt(ids));
+const f2=v=>(Math.round(v*100+1e-6)/100).toFixed(2);
+const all=(n=root)=>n.kids?[n,...all(n.kids[0]),...all(n.kids[1])]:[n];
+const leaves=()=>all().filter(n=>!n.kids);
+const pile=ids=>{const[t,d]=cnt(ids);return`${t} rose, ${d} flopped`};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const name=n=>n.path.length?cap(n.path.map(([q,a])=>QN[q]+": "+(a?"yes":"no")).join(", ")):"All 20 cakes";
+const free=n=>[0,1,2].filter(q=>!n.path.some(p=>p[0]==q));
+const mixed=n=>Math.min(...cnt(n.ids))>0&&free(n).length>0;
+const says=n=>{const[t,d]=cnt(n.ids);return t>d?1:0};      // a tie has to pick one answer: it says flops
+const after=(ids,q)=>{const y=ids.filter(i=>P[i][q]),n=ids.filter(i=>!P[i][q]);return[y,n,(y.length*score(y)+n.length*score(n))/ids.length]};
+function reset(){root=node(P.map((p,i)=>i),[]);sel=root;draw()}
+function split(n,q){n.q=q;n.kids=[1,0].map(a=>node(n.ids.filter(i=>P[i][q]==a),[...n.path,[q,a]]))}
+function ask(q){split(sel,q);sel=leaves().filter(mixed).sort((a,b)=>a.path.length-b.path.length)[0]||sel.kids[0];draw()}
+function grow(){let l;while(l=leaves().find(mixed)){const q=free(l).map(q=>[after(l.ids,q)[2],q]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0][1];split(l,q)}
+ sel=all().find(n=>n.kids&&!n.kids[0].kids&&!n.kids[1].kids)||root;draw()}
+function predict(c){let n=root;while(n.kids)n=n.kids[c[n.q]?0:1];return says(n)}
+function pos(n){let i=0;n.path.forEach(([q,a])=>i=i*2+(a?0:1));return[(i+.5)*640/2**n.path.length,LV[n.path.length]]}
+function block(n){
+ const[x,y]=pos(n),d=n.path.length,k=COLS[d],ids=[...n.ids].sort((a,b)=>P[b][3]-P[a][3]),w=Math.min(k,ids.length)*SP;let s="";
+ ids.forEach((i,j)=>s+=mark(P[i][3]?3:1,x-w/2+SP/2+(j%k)*SP,y+10+Math.floor(j/k)*SP,7));
+ const[t,dd]=cnt(n.ids);
+ s+=`<text x="${x}" y="${y-8}" text-anchor="middle" fill="#555">${f2(score(n.ids))}</text>`;
+ s+=`<text x="${x}" y="${y+60}" text-anchor="middle"${n.kids?' font-weight="700"':""}>${n.kids?QS[n.q]:t>dd?"rises":dd>t?"flops":"tie"}</text>`;
+ if(n==sel)s+=`<rect x="${x-w/2-8}" y="${y-28}" width="${w+16}" height="${n.kids?68:94}" fill="none" stroke="#111" stroke-dasharray="5 4"/>`;
+ if(n.kids)n.kids.forEach((c,a)=>{const[cx,cy]=pos(c),mx=(x+cx)/2,my=(y+68+cy-30)/2;
+  s+=`<path d="M${x} ${y+68}L${cx} ${cy-30}" stroke="#888" stroke-width="2"/><text x="${a?mx+6:mx-6}" y="${my+6}"${a?"":' text-anchor="end"'}>${a?"no":"yes"}</text>`+block(c)});
+ return s}
+function draw(){
+ const L=leaves(),deep=Math.max(...L.map(l=>l.path.length)),old=L.reduce((s,l)=>s+cnt(l.ids)[1-says(l)],0),nw=NEW.filter(c=>predict(c)==c[3]).length,R=$("ruler").value=="gini"?"Gini":"Entropy";
+ $("tree").setAttribute("viewBox",`0 0 640 ${LV[deep]+74}`);$("tree").innerHTML=block(root);
+ let s=root.kids?`Your tree: ${L.length} leaves, ${deep} question${deep>1?"s":""} deep. Old cakes right: <b>${old} of 20</b>. New cakes right: <b>${nw} of 10</b>.`:"No questions yet: one pile of 20 cakes, 10 rose and 10 flopped. As mixed as it gets.";
+ if(root.kids&&L.some(l=>cnt(l.ids)[0]==cnt(l.ids)[1]))s+=" A tie leaf has to pick one answer: here it says flops.";
+ $("out").innerHTML=s;
+ const A=all();$("pile").innerHTML=A.map((l,i)=>`<option value="${i}"${l==sel?" selected":""}>${name(l)} (${l.ids.length} cake${l.ids.length>1?"s":""}${l.kids?", asks a question":""})</option>`).join("");
+ const f=free(sel);let a=`<p>This pile: ${pile(sel.ids)}. ${R} ${f2(score(sel.ids))}.</p>`;
+ if(sel.kids)a+=`<p class="ctl">It asks: ${Q[sel.q]} <button id="cut">Cut back here</button></p>`;
+ else if(!Math.min(...cnt(sel.ids)))a+="<p>It is pure. Nothing left to ask.</p>";
+ else if(!f.length)a+="<p>All three questions are used on this branch.</p>";
+ else{a+="<p>What would each question do to it?</p>";f.forEach(q=>{const[y,n,v]=after(sel.ids,q);
+  a+=`<p class="ctl"><button data-q="${q}"${y.length&&n.length?"":" disabled"}>Ask: ${Q[q]}</button> Yes: ${pile(y)}. No: ${pile(n)}. After: ${f2(v)}. <b>Drop: ${f2(score(sel.ids)-v)}.</b></p>`})}
+ $("asks").innerHTML=a;$("asks").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(+b.dataset.q));
+ if($("cut"))$("cut").onclick=()=>{sel.kids=null;sel.q=null;draw()};
+}
+$("pile").onchange=()=>{sel=all()[+$("pile").value];draw()};
+$("ruler").onchange=draw;$("grow").onclick=grow;$("reset").onclick=reset;
+$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect(),q=640/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q;
+ const b=all().map(l=>{const[cx,cy]=pos(l);return[Math.hypot(cx-x,cy+20-y),l]}).sort((a,b)=>a[0]-b[0])[0];if(b[0]<70){sel=b[1];draw()}};
+reset();
+// step 2
+num("g1",[[0.18,0.005,"Yes: 2 × 0.9 × 0.1 = 0.18. Nine in ten came, so this pile is only a little mixed."],[0.09,0.005,"That is one order only: came, then did not come. Add the other order: 2 × 0.09."],[0.1,0.005,"That is the share who did not come. Gini is the chance that two picks differ."],[0.82,0.005,"That is 0.81 + 0.01, the chance that two picks are the same. Gini is 1 minus that."]],"Not yet. The shares are 0.9 and 0.1. Work out 2 × 0.9 × 0.1.");
+num("g2",[[0.4,0.005,"Yes: 4/20 × 0 + 16/20 × 0.5 = 0.4. The pile of 16 counts four times as much as the pile of 4."],[0.25,0.005,"That is the plain average of 0 and 0.5. The bigger pile counts for more: weight each score by its share of the 20 bookings."],[0.5,0.005,"That is the no pile alone. Add the yes pile too, each weighted by its share of the 20 bookings."]],"Not yet. Multiply each pile's score by its share of the twenty bookings, then add: 4/20 × 0 + 16/20 × 0.5.");
+const DEPTH={1:"Too simple. The second question gets two more set-aside bookings right.",2:"Yes. It does best on the bookings it has not seen. Deeper trees get more old bookings right and fewer new ones: they start memorising.",
+ 3:"One more old booking right, but one fewer set-aside one. The third question already memorises.",4:"Perfect on the old bookings, and the worst on the set-aside ones. It has memorised the twenty. What counts is how a tree does on bookings it has not seen."};
+$("depth-check").onclick=()=>$("depth-say").textContent=DEPTH[$("depth").value]||"Pick a depth first.";
+</script>
 </body></html>

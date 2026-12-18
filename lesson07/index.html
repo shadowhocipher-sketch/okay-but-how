@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 7 practice: Training it, least squares and gradient descent · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 7 practice: Training it, least squares and gradient descent</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,101 +16,119 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 7 practice: Training it, least squares and gradient descent</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A computer finds the best line by feeling which way is downhill and taking a step, again and again, with steps not too big and not too small.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 10 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(3 minutes)</span></h2>
+<p>The cost hill from the video. Each spot across is one line through the 731 bike days: 2,345 rides to start (kept fixed here), plus so much for every degree. Its height is that line's cost. You start at a flat line. Pick a learning rate and walk: each step is the learning rate times the slope under your feet.</p>
+<p class="ctl">Learning rate: <button data-lr="0.0001">0.0001</button> <button data-lr="0.001">0.001</button> <button data-lr="0.004">0.004</button></p>
+<p class="ctl"><button id="one">Take one step</button> <button id="ten">Take 10 steps</button> <button id="again">Start again</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="hill" viewBox="0 0 640 440" role="img" aria-label="The cost hill: how steep the line is across, its cost up, with the walker's steps. The numbers are written above the drawing."></svg>
+<p class="key"><span style="color:#0b57d0">&#9632;</span> start, a flat line &nbsp; <b>&#9679;</b> steps so far &nbsp; <span style="color:#b45309">&#9679;</span> where you stand now</p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Training is a hunt for the slope and the intercept with the smallest cost, the average of the squared gaps.</li>
-<li>Least squares is a formula that jumps straight to the best line: for the Washington bikes, about 141 more rides for every degree. It is fine for small problems and slow with very many features: every time you double the features, its hardest part grows five to eight times.</li>
-<li>Gradient descent walks down instead. The hill is the cost, and its lowest point is the best line. Feel which way the ground slopes, take a step against the slope, and repeat until the ground is flat.</li>
-<li>The size of each step is the learning rate, and you set it before the walk. Too big overshoots, too small takes forever. Start small and watch the cost: if it ever goes up, make the step smaller.</li>
-<li>Batch, stochastic or mini-batch is how many examples each step looks at: all of them, one random example, or a small random batch, such as 32. Most large AI models are trained in small batches.</li>
+<li>Learning rate 0.001. Take one step at a time. When does the cost stop changing?<details><summary>What you should see</summary><div><p>The first step jumps to about 87 per degree, and the cost falls from 8.41 to 3.18 million. Then the steps get smaller, because the ground gets flatter. From step 4 the cost reads 2.27 million: the bottom, about 141 per degree, the same line the formula gives. (The walk in the video took about a hundred steps, because it had two numbers to find. Here you look for only one.)</p></div></details></li>
+<li>Learning rate 0.004. Take a few steps.<details><summary>What you should see</summary><div><p>The first step jumps over the valley, to about 348 per degree, and the cost goes up, from 8.41 to 15.36 million. Every step lands higher on the other side. After 10 steps the cost is about 1,400 times where it started.</p></div></details></li>
+<li>Learning rate 0.0001. Take 10 steps.<details><summary>What you should see</summary><div><p>Safe, but slow. After 10 steps the cost is still 4 million, at about 66 per degree. It needs about 60 steps to reach the 2.27 million that 0.001 reached in 4.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>least squares</strong>: a formula that finds the line with the smallest squared gaps in one go.</li>
-<li><strong>gradient</strong>: the slope under your feet, which way and how steeply the cost rises.</li>
-<li><strong>gradient descent</strong>: finding the bottom by stepping downhill again and again.</li>
-<li><strong>learning rate</strong>: the size of each step; you choose it, the computer does not learn it.</li>
-<li><strong>stochastic</strong>: random; here, one random example per step.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. You stand on the cost hill in fog. The ground rises to the left. Which way do you step?</h3><details><summary>Show the answer</summary><div><p>To the right. The slope shows where the cost rises, so you always step the other way, downhill.</p></div></details>
+<h3>2. A model learns from ten million photos. Each step looks at 32 random photos. Is that batch, stochastic or mini-batch?</h3><details><summary>Show the answer</summary><div><p>Mini-batch: a small random batch for every step. Batch would read all ten million before each step, stochastic one random photo.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. What does training mean for a straight line?</h3>
-<ul>
-<li>A) Drawing all the dots on a chart</li>
-<li>B) Finding the slope and intercept with the smallest cost</li>
-<li>C) Collecting more days of data</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Finding the slope and intercept with the smallest cost. The cost is the average of the squared gaps. Drawing the dots and collecting data come before training; training is the hunt for the two numbers.</p>
-</div></details>
-<h3>2. Which would you pick, the formula or the walk? (a) One feature and 731 days. (b) A model with 100,000 features.</h3>
-<details><summary>Show answer</summary><div><p>(a) The formula, least squares: with one feature it finishes in a blink and lands exactly on the best line. (b) The walk, gradient descent: with that many features the formula's work grows enormous and crawls.</p>
-</div></details>
-<h3>3. A problem goes from 10 features to 20. Roughly how much more work is the hardest part of the least squares formula?</h3>
-<ul>
-<li>A) The same</li>
-<li>B) Twice as much</li>
-<li>C) Five to eight times as much</li>
-</ul>
-<details><summary>Show answer</summary><div><p>C) Five to eight times as much. Doubling the features does not just double the work. That is why the formula, brilliant for a small table, becomes a traffic jam for a huge one.</p>
-</div></details>
-<h3>4. You stand on the cost hill in fog. The ground rises to the left. Which way do you step?</h3>
-<details><summary>Show answer</summary><div><p>To the right. The slope shows where the cost rises, so you always step the other way, against the slope, downhill.</p>
-</div></details>
-<h3>5. Here is the cost after each step of two walks. (a) 500, 497, 494, 491. (b) 500, 650, 900, 1,400. What would you change in each?</h3>
-<details><summary>Show answer</summary><div><p>(a) Make the learning rate bigger: the cost goes down, but only a tiny bit each step, so it crawls. (b) Make the learning rate smaller: the cost climbs, because each step jumps over the valley and lands higher.</p>
-</div></details>
-<h3>6. Who decides the learning rate?</h3>
-<ul>
-<li>A) The computer learns it from the data during training</li>
-<li>B) You set it before the walk starts</li>
-<li>C) It is always 0.01</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) You set it before the walk starts. The computer only uses it. A value that works on one problem can be far too big or too small on another, so you watch the cost.</p>
-</div></details>
-<h3>7. Which kind of gradient descent looks at one random example before every step?</h3>
-<ul>
-<li>A) Batch</li>
-<li>B) Stochastic</li>
-<li>C) Mini-batch</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Stochastic, which just means random. Batch looks at every example before each step, and mini-batch at a small random batch, such as 32. One example at a time is fast but a noisy guide.</p>
-</div></details>
-<h3>8. A walker that looks at one random day per step gets near the bottom quickly but never settles. What helps?</h3>
-<details><summary>Show answer</summary><div><p>Shrink the step over time: big steps early, small steps later. Then the noisy one-day walk settles down near the bottom.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. A tiny hill: the cost is position times position, and the slope under your feet is 2 times the position. The rule is: new position = old position minus learning rate times slope. You start at 100 with a learning rate of 0.4. Take two steps. Where are you, and what is the cost each time?</h3>
-<details><summary>Show answer</summary><div><p>Start: position 100, cost 10,000. Step 1: the slope is 2 × 100 = 200. 0.4 × 200 = 80, so the new position is 100 − 80 = 20, cost 400. Step 2: the slope is 2 × 20 = 40. 0.4 × 40 = 16, so the new position is 20 − 16 = 4, cost 16. The cost falls fast toward the bottom at 0.</p>
-</div></details>
-<h3>2. Same hill, same start at 100, but a learning rate of 1.1. Take two steps. What goes wrong?</h3>
-<details><summary>Show answer</summary><div><p>Step 1: the slope is 200, and 1.1 × 200 = 220, so the new position is 100 − 220 = −120. The cost is 14,400, higher than the 10,000 you started with. Step 2: the slope is 2 × (−120) = −240, and 1.1 × (−240) = −264, so the new position is −120 + 264 = 144, cost 20,736. Every step jumps over the valley and lands higher: the step is too big.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook first lets the least squares formula find the bike line, then walks downhill: a tiny hill where you can follow every number, then the real bike data with scikit-learn's gradient-descent tool. The data is the Bike Sharing Dataset by Hadi Fanaee-T and Joao Gama, UCI Machine Learning Repository, CC BY 4.0.</p>
-<ol>
-<li><strong>The formula.</strong> Least squares and <code>LinearRegression</code> find the same bike line.</li>
-<li><strong>A tiny hill by hand.</strong> Walk down step by step and turn the learning-rate dial.</li>
-<li><strong>Walk down the bike hill.</strong> Let <code>SGDRegressor</code> walk one day at a time, with a good, a tiny and a giant step.</li>
-<li><strong>Your turn.</strong> Find the biggest step that still reaches the bottom.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>A smart oven is learning the best temperature for a new cookie recipe. It bakes one test tray at a time. At each temperature it feels only two things: how steep the cost hill is there, and which way is downhill. Then it steps that way:</p>
+<p><b>size of the step = learning rate &times; slope</b></p>
+<table><tr><th class="n">The oven stands at</th><th class="n">Slope there</th><th>Downhill is</th></tr><tr><td class="n">90 &deg;C</td><td class="n">9</td><td>hotter</td></tr><tr><td class="n">140 &deg;C</td><td class="n">4</td><td>hotter</td></tr><tr><td class="n">144 &deg;C</td><td class="n">3.6</td><td>hotter</td></tr><tr><td class="n">160 &deg;C</td><td class="n">2</td><td>hotter</td></tr><tr><td class="n">170 &deg;C</td><td class="n">1</td><td>hotter</td></tr><tr><td class="n">240 &deg;C</td><td class="n">6</td><td>cooler</td></tr></table>
+<p>(The numbers are made up.)</p>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson07/lesson07_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson07_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson07_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib. Data used: <a href="bike_day.csv">bike_day.csv</a>.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>The video raced batch, one-day and mini-batch walkers. scikit-learn's <code>SGDRegressor</code> always takes one example per step, so to see the race you would write a short loop like the one in Task 2 that averages the slope over all days, one day, or 32 days before each step. The notebook leaves it out to stay short.</li>
-<li><code>SGDRegressor</code> can shrink its own steps over time: set <code>learning_rate=&quot;invscaling&quot;</code> (its default) instead of <code>&quot;constant&quot;</code> in Task 3. That is the video's trick for making a one-day walk settle.</li>
-<li>Why does the walk stop at the bottom? Each step is the learning rate times the slope, and at the bottom the slope is zero, so the steps shrink to nothing. The video did not show the rule as a formula; By hand question 1 uses it.</li>
-</ul>
+<h3>1. The oven starts at 140 &deg;C, with a learning rate of 5. Take two steps. Where does it bake the third tray?</h3>
+<p class="ctl"><label>Third tray at: <input id="temp" type="number" step="any" inputmode="decimal"></label> &deg;C <button id="temp-check">Check</button></p>
+<p id="temp-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>At 140 the slope is 4, so the step is 5 &times; 4 = 20, hotter: 160. At 160 the slope is 2, so the step is 5 &times; 2 = 10, hotter: <b>170</b>. The second step is half the first, because the ground is flatter. The best temperature in this recipe is 180, and the oven is closing in on it.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>2. A friend wants it done faster and sets the learning rate to 25. From 140, where do the next two trays go?</h3>
+<details><summary>Show the answer</summary><div><p>The step is 25 &times; 4 = 100, so 240. That jumps right over the best spot, 180, and lands farther away than it started. At 240 the slope is 6, cooler: 25 &times; 6 = 150, so 90. Now it is even farther off. Every step lands higher on the other side. That is overshooting.</p></div></details>
+
+<h3>3. Another friend plays it safe with a learning rate of 1. Where is the oven after two steps?</h3>
+<details><summary>Show the answer</summary><div><p>1 &times; 4 = 4, so 144. Then 1 &times; 3.6 = 3.6, so 147.6. After ten steps it is still only at about 166. With a learning rate of 5 the oven was at 170 after two. Safe, but slow, and every tray costs time and dough.</p></div></details>
+
+<h3>4. For the next recipe, nobody knows the hill. How would you choose the learning rate?</h3>
+<details><summary>Show the answer</summary><div><p>Start small and watch the cost after every tray. If it goes down, but only a little each time, try a bigger step. If it ever goes up, make the step smaller. A learning rate that works for one recipe can be far too big for another.</p></div></details>
+
+<p class="how"><b>You just used gradient descent on a new problem.</b> A computer finds the best line by feeling which way is downhill and taking a step, again and again, with steps not too big and not too small.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 30 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: the least squares formula finds the bike line in one go, then you walk down a tiny hill by hand, and down the real bike hill with a good, a tiny and a giant step. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson07/lesson07_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson07_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* The bike hill, worked out from the 731 days of lesson 6 with the starting amount fixed at the best one, 2,345 rides:
+   cost of "2,345 + m per degree" = LOW + S x (m - BEST)^2, where S is the average of temperature x temperature. */
+const S=307.489869,BEST=141.291702,LOW=2272020.26;
+const cost=m=>LOW+S*(m-BEST)**2,slope=m=>2*S*(m-BEST);
+const G=axes({x:[-100,400,100],y:[0,25,5],h:440,left:56,right:30,xl:"extra rides per degree: how steep the line is",yl:"cost, millions"});
+G.s=G.s.replace(/<text[^>]*text-anchor="middle">-100<\/text>/,""); /* would touch the 0 of the cost on phones */
+const r0=v=>Math.round(v).toLocaleString("en-US"),mil=c=>(c/1e6).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let lr=0.001,walk=[0];
+let hill="";for(let m=-100;m<=400;m+=5)hill+=(m==-100?"M":"L")+G.X(m).toFixed(1)+" "+G.Y(cost(m)/1e6).toFixed(1);
+const inside=m=>m>=-100&&m<=400&&cost(m)/1e6<=25;
+function draw(){
+ const k=walk.length-1,m=walk[k],c=cost(m),pt=v=>[G.X(v),G.Y(cost(v)/1e6)];
+ let s=`<defs><clipPath id="pl"><rect x="56" y="32" width="554" height="352"/></clipPath></defs>`+G.s+`<path d="${hill}" fill="none" stroke="#111" stroke-width="3"/>`;
+ s+=`<text x="${G.X(BEST)}" y="${G.Y(LOW/1e6)+24}" text-anchor="middle">the bottom</text><g clip-path="url(#pl)">`;
+ for(let i=1;i<=k;i++){const a=pt(walk[i-1]),b=pt(walk[i]);s+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#b45309" stroke-width="2"/>`}
+ walk.forEach((v,i)=>{const p=pt(v);if(i&&i<k)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#111"/>`});
+ const p0=pt(0);s+=mark(0,p0[0],p0[1],9);
+ if(k){const p=pt(m);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#b45309" stroke="#fff" stroke-width="2"/>`}
+ s+="</g>";
+ if(!inside(m))s+=`<text x="${m<-100?64:m>400?600:333}" y="56" text-anchor="${m<-100?"start":m>400?"end":"middle"}" font-weight="700">${m<-100?"&larr; ":""}you are off the chart${m>400?" &rarr;":""}</text>`;
+ $("hill").innerHTML=s;
+ document.querySelectorAll("[data-lr]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.lr==lr));
+ const g=slope(m),way=Math.abs(m-BEST)<0.5?"The ground under your feet is flat: you are at the bottom.":`The ground falls to the ${g<0?"right":"left"}, so the next step goes ${g<0?"right":"left"}.`;
+ let t=`Learning rate ${lr}, step ${k}. The line: 2,345 rides ${m<0?"minus":"plus"} ${r0(Math.abs(m))} for every degree${inside(m)?"":", off the chart"}. <b>Cost: ${mil(c)} million</b>`;
+ if(k){const pc=cost(walk[k-1]);t+=mil(c)==mil(pc)?", the same as before.":`, ${c<pc?"down":"up"} from ${mil(pc)}.`}else t+=".";
+ if(c>cost(0))t+=` That is ${r0(c/cost(0))} times the cost at the start.`;
+ const shown=walk.slice(-12).map(v=>mil(cost(v))).join(", ");
+ $("out").innerHTML=t+" "+way+`<br>Costs so far, in millions: ${walk.length>12?"&hellip; ":""}${shown}`;
+}
+const step=n=>{for(let i=0;i<n;i++){const m=walk[walk.length-1];walk.push(m-lr*slope(m))}draw()};
+document.querySelectorAll("[data-lr]").forEach(b=>b.onclick=()=>{lr=+b.dataset.lr;walk=[0];draw()});
+$("one").onclick=()=>step(1);$("ten").onclick=()=>step(10);$("again").onclick=()=>{walk=[0];draw()};
+draw();
+num("temp",[[170,0.01,"Yes, 170. Steps of 20, then 10: they shrink as the ground gets flatter."],[180,0.01,"You took the first step twice. At 160 the slope is only 2, so the second step is 5 × 2 = 10."],[160,0.01,"That is after one step. Take one more."],[120,0.01,"That step went the wrong way. At 140, downhill is hotter."],[90,0.01,"Those steps went the wrong way. At 140, downhill is hotter."],[100,0.01,"Those steps went the wrong way. At 140, downhill is hotter."]],"Not yet. At 140 the slope is 4, so the first step is 5 × 4 = 20, toward hotter. Then look up the slope at the new spot.");
+</script>
 </body></html>

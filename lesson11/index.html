@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 11 practice: Random forests · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 11 practice: Random forests</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,100 +16,146 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 11 practice: Random forests</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A random forest grows many trees, each from its own random draw of the examples, with a few random features at each question, and lets them vote.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 12 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(5 minutes)</span></h2>
+<p>Here are 20 plants from a made-up club, placed by hours of sun a day and waterings a month. Each tree in your forest learns from its own pile: draw a plant at random, put it back, and draw again, 20 times. (The numbers are made up.)</p>
+<p class="ctl"><button id="one">Draw one plant</button> <button id="pile">Draw a whole pile</button> <button id="five">Grow 5 trees at once</button> <button id="again">Start again</button></p>
+<p class="ctl"><label>Each tree learns from <select id="src"><option value="pile">its own random pile</option><option value="all">all 20 plants, no draw</option></select></label></p>
+<p class="ctl">Show: <button id="vt">the newest tree</button> <button id="vf">the forest's vote</button> <button id="vo">one deep tree</button> &nbsp; <button id="vn" aria-pressed="false">the 20 new plants</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="map" viewBox="0 0 640 520" role="img" aria-label="Chart of the 20 plants by hours of sun and waterings a month, shaded by what the tree or the forest says"></svg>
+<p class="key"><span style="color:#1b7f4b">&#9670; thrived</span> &nbsp; <span style="color:#b45309">&#9679; died</span> &nbsp; hollow: a new plant &nbsp; faded: left out of the pile &nbsp; 2 or 3: drawn that often<br>Green area: says thrives. Striped: says dies. White: a tie.</p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>One tree is not enough. Grown to the end, it memorises the plants it learned from and does much worse on new ones. It is also jumpy: a small change near the top, and a different tree grows.</li>
-<li>Grow many trees, and let them vote. For thrive or die the majority wins; for a number, such as how tall a plant will grow, the forest takes the average of the trees' answers. A vote helps when the trees differ, so they make different mistakes, and when each one beats a coin flip.</li>
-<li>The trees differ because of two kinds of chance. Each tree learns from its own random draw of the examples, with putting back, so about a third are left out of each pile. And each question may choose only from a few random features: about the square root of the number of features is a common start.</li>
-<li>A forest can rank the features: each feature earns credit every time its question makes the piles less mixed. The ranking tells you which features were useful for predicting here. It does not prove that a feature causes anything.</li>
-<li>There are three settings: how many trees, how deep each tree may grow, and how many features each question may choose from. Try them on validation data and keep the test set locked until the end. The cost: no single readable tree, and more work, although the trees can grow at the same time. Still no scaling needed.</li>
+<li>Draw the first pile one plant at a time. Do all 20 plants come up?<details><summary>What you should see</summary><div><p>No. Two plants come up three times, and six never come up. About a third is left out of each pile, a different third each time.</p></div></details></li>
+<li>Grow a few trees, one at a time or 5 at once, and look at each newest tree. Then show the forest's vote.<details><summary>What you should see</summary><div><p>Every pile differs, so every tree has its own shape. Alone, the 25 trees get 13 to 18 of the 20 new plants right. The vote gets 18 with 5 trees and 19 with 25. One deep tree gets 14. With 2 trees they often tie, and a tie decides nothing.</p></div></details></li>
+<li>Start again with "all 20 plants, no draw", and grow 5 trees.<details><summary>What you should see</summary><div><p>Every tree comes out the same as the one deep tree, so the vote is one tree's answer five times: 14 of 20. Copies make the same mistakes.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>random forest</strong>: many different trees that vote, or average for a number.</li>
-<li><strong>draw with putting back</strong> (bootstrap): pick one, write it down, put it back, pick again.</li>
-<li><strong>left out</strong> (out of bag): the examples that never came up in one tree's draw.</li>
-<li><strong>max_features</strong>: how many features each question may choose from.</li>
-<li><strong>ranking</strong> (feature importance): each feature's share of the credit, adding up to one.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. A garden club's data has 16 features. As a start, how many should each question choose from?</h3><details><summary>Show the answer</summary><div><p>About four, the square root of 16. Offering all 16 at every question makes the trees look alike. This page has only two features, so it leaves that part out.</p></div></details>
+<h3>2. Sunlight tops a forest's ranking of features. Does that prove that sun makes plants thrive?</h3><details><summary>Show the answer</summary><div><p>No. It shows which features helped to predict here. If sunny plants also got more fertiliser, sunlight would get the credit for both.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. What are the two kinds of chance that make a forest's trees different from each other?</h3>
-<details><summary>Show answer</summary><div><p>Each tree learns from its own random draw of the examples, with putting back, and each question may choose only from a few random features. Without both, the trees come out alike.</p>
-</div></details>
-<h3>2. Three crowds of 100 trees vote. Whose vote beats one tree?</h3>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>You are planning a picnic for Saturday. Your forest of five small trees says dry or rain. Each tree learned from its own random draw of past days, so they ask different things. (The numbers are made up.)</p>
+<table style="width:auto"><tr><th colspan="2">Saturday's forecast</th></tr><tr><td>Air pressure</td><td>rising</td></tr><tr><td>Clouds in the morning</td><td>30% of the sky</td></tr><tr><td>Humidity</td><td>70%</td></tr><tr><td>Wind</td><td>10 km/h</td></tr><tr><td>Rain the day before</td><td>yes</td></tr></table>
 <ul>
-<li>A) 100 copies of the same good tree</li>
-<li>B) 100 different trees, each right more often than a coin flip</li>
-<li>C) 100 trees that just guess</li>
+<li><b>Tree A.</b> Is the pressure rising? Yes: dry. No: clouds over 50%? Yes: rain. No: dry.</li>
+<li><b>Tree B.</b> Humidity over 80%? Yes: rain. No: wind over 30 km/h? Yes: rain. No: dry.</li>
+<li><b>Tree C.</b> Clouds over 60%? Yes: rain. No: humidity over 75%? Yes: rain. No: dry.</li>
+<li><b>Tree D.</b> Rain the day before? Yes: rain. No: is the pressure rising? Yes: dry. No: rain.</li>
+<li><b>Tree E.</b> Is the pressure rising? No: rain. Yes: humidity over 90%? Yes: rain. No: dry.</li>
 </ul>
-<details><summary>Show answer</summary><div><p>B) 100 different trees, each right more often than a coin flip. Copies make the same mistakes, so their vote is one tree's answer a hundred times. Guessers just guess. Different trees that each beat a coin flip make different mistakes, and the mistakes tend to cancel out.</p>
-</div></details>
-<h3>3. Your data has 16 features. As a starting point, how many should each question choose from?</h3>
-<ul>
-<li>A) 4</li>
-<li>B) 8</li>
-<li>C) All 16</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) 4. The common start for categories is about the square root of the number of features, and four times four is sixteen. Offering all 16 at every question would make the trees look alike.</p>
-</div></details>
-<h3>4. A forest guesses how tall a plant will grow. Its trees say 1.2 m, 1.0 m and 1.7 m. What does the forest answer?</h3>
-<details><summary>Show answer</summary><div><p>1.3 m, the average of the three answers. For a number the trees do not vote; the forest takes the average.</p>
-</div></details>
-<h3>5. Leo grows a forest of 200 trees to guess which films his friends will enjoy. Every tree learns from all the films, and every question may choose from every feature. Why is it no better than one tree?</h3>
-<details><summary>Show answer</summary><div><p>Same films, same choices, same questions: the 200 trees come out almost the same. The vote is one tree's answer, 200 times. Leo needs the random draw and the random handful of features.</p>
-</div></details>
-<h3>6. Sunlight tops the forest's ranking. Does that prove that more sun makes plants thrive?</h3>
-<ul>
-<li>A) Yes, the ranking measures what causes a plant to thrive</li>
-<li>B) No, it only shows which features were useful for predicting</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) No, it only shows which features were useful for predicting. If the owners of sunny plants also used more fertiliser, sunlight would get the credit for both.</p>
-</div></details>
-<h3>7. You go from 100 trees to 500. What usually happens?</h3>
-<ul>
-<li>A) The score jumps up a lot</li>
-<li>B) The score barely moves, and the forest takes longer to grow</li>
-<li>C) The score drops, because the forest memorises</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The score barely moves, and the forest takes longer to grow. More trees give a steadier vote and rarely hurt, but past a few hundred you mostly pay in time. In the notebook, 100 trees get 79 new plants right and 500 get 78.</p>
-</div></details>
-<h3>8. Who chooses the number of trees, the depth and the features per question, and how?</h3>
-<details><summary>Show answer</summary><div><p>You do, the way you chose K in lesson four: try a few settings on the validation data and keep the best. The test set stays locked until the very end.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. You draw a pile for one tree from ten numbered plants, putting each one back: 3, 7, 3, 1, 8, 3, 5, 7, 10, 1. Which plants came up more than once, and which were left out?</h3>
-<details><summary>Show answer</summary><div><p>Plant 3 came up three times, and plants 1 and 7 twice each. Plants 2, 4, 6 and 9 never came up. That is four of ten left out, close to the &quot;about a third&quot; you expect.</p>
-</div></details>
-<h3>2. Five trees vote on a new plant: thrives, dies, thrives, thrives, dies. What does the forest say? Then four trees guess its height: 20 cm, 26 cm, 23 cm and 31 cm. What height does the forest answer?</h3>
-<details><summary>Show answer</summary><div><p>Thrives, three votes to two. For the height it takes the average: 20 + 26 + 23 + 31 = 100, and 100 / 4 = 25 cm.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook makes up a plant club like Mia's: 500 plants with the same six features, split into 300 to learn from, 100 for validation and 100 for the test. It grows the forest with scikit-learn, the library most people use for this, and repeats the lesson in code.</p>
-<ol>
-<li><strong>One tree against a forest.</strong> One deep tree and a forest of 100 trees, scored on new plants.</li>
-<li><strong>Draw with putting back.</strong> The video's pile of ten, the share left out, and the out-of-bag score.</li>
-<li><strong>A few features at each question.</strong> Two features per question against all six, and which feature each tree asks first.</li>
-<li><strong>Read the ranking, then keep the useful features.</strong> Keep the features above a threshold, grow the forest again, and unlock the test plants once.</li>
-<li><strong>Your turn, a forest for a number.</strong> Describe a plant and watch the forest average its trees' answers.</li>
-</ol>
+<h3>1. Follow each tree with Saturday's forecast. How many trees say dry?</h3>
+<p class="ctl"><label>Trees that say dry: <input id="dry" type="number" step="any" inputmode="decimal"></label>  <button id="dry-check">Check</button></p>
+<p id="dry-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Four: A, B, C and E. Only D says rain, because it rained the day before. The forest says <b>dry, four votes to one</b>. Saturday turns out dry: D was wrong, and the other four outvoted it.</p></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson11/lesson11_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson11_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson11_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>One tree can also predict a number: it answers with the average of the plants in its leaf. A leaf that holds plants of 1, 7, 6 and 5 cm answers 4.75 cm. The video did not show this.</li>
-<li>For a forest that predicts a number, scikit-learn's <code>score</code> is not a share of right answers. It is R squared: 1 means perfect, 0 means no better than always guessing the average. The video did not cover it.</li>
-</ul>
+<h3>2. Your neighbour's five trees all learned from the same days, and every question could use every feature. All five came out exactly like tree D.</h3>
+<p>What does her forest say for Saturday? How often is it wrong, compared with tree D alone?</p>
+<details><summary>Show the answer</summary><div><p><b>Rain, five votes to none.</b> It sounds sure, but it is one tree's answer five times. It is wrong exactly when tree D is wrong, so the vote fixes nothing.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. A friend adds five trees to your forest that only toss a coin. For Saturday, the coins say rain, rain, dry, rain, rain.</h3>
+<p>What does the forest of ten say now?</p>
+<details><summary>Show the answer</summary><div><p><b>A tie.</b> Dry gets 4 plus 1, which is 5. Rain gets 1 plus 4, also 5. The coin trees know nothing about the weather, so they only add noise. Each tree must beat a coin flip.</p></div></details>
+
+<h3>4. Should you grow 5 trees, 50 or 500? How could you find out?</h3>
+<details><summary>Show the answer</summary><div><p>Try them. Keep some past days aside that no tree learned from, and count how many of them each forest gets right, and one tree too. Past a few hundred trees, the score barely moves, and every tree costs time.</p></div></details>
+
+<p class="how"><b>You just used a forest's vote on a new problem.</b> A random forest grows many trees, each from its own random draw of the examples, with a few random features at each question, and lets them vote.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: a club of 500 plants with six features, the forest's ranking, and a forest that guesses a number. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson11/lesson11_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson11_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* 20 plants to learn from and 20 new plants: [hours of sun, waterings a month, 1 = thrived] */
+const L=[[5,3,1],[7,5,1],[9,2,1],[10,6,1],[6,7,1],[11,4,1],[8,8,1],[4,5,1],[1,3,0],[2,7,0],[3,10,0],[1,12,0],[6,11,0],[9,12,0],[11,13,0],[2,2,0],[4,13,0],[8,4,0],[3,5,1],[10,11,1]];
+const NW=[[7,1,1],[7,3,1],[3,8,0],[10,13,0],[8,2,1],[3,1,0],[6,3,1],[9,4,1],[11,7,1],[12,2,1],[5,6,1],[6,1,1],[10,8,1],[4,7,1],[1,1,0],[0,6,0],[2,10,0],[5,12,0],[7,11,0],[12,12,0]];
+const MAXT=25,X=s=>56+(s+.5)*560/13,Y=w=>464-(w+.5)*434/15;
+/* a fixed seed, so every visitor draws the same piles in the same order */
+function Rng(seed){let s=seed%2147483647||1;return n=>(s=s*48271%2147483647)%n}
+const rnd=Rng(15044),PILES=[];for(let k=0;k<MAXT;k++){const p=[];for(let i=0;i<20;i++)p.push(rnd(20));PILES.push(p)}
+/* a deep tree: split until every leaf is pure, each time on the question that leaves the piles least mixed */
+function gini(P){let W=0,a=0;for(const p of P){W+=p[3];if(p[2])a+=p[3]}return W-(a*a+(W-a)*(W-a))/W}
+function grow(P){let W=0,a=0;for(const p of P){W+=p[3];if(p[2])a+=p[3]}if(a==0)return 0;if(a==W)return 1;let b=null;
+ for(const f of[0,1]){const v=[...new Set(P.map(p=>p[f]))].sort((x,y)=>x-y);for(let i=1;i<v.length;i++){const t=(v[i-1]+v[i])/2,l=P.filter(p=>p[f]<=t),r=P.filter(p=>p[f]>t),sc=gini(l)+gini(r);if(!b||sc<b[0]-1e-9)b=[sc,f,t,l,r]}}
+ return b?[b[1],b[2],grow(b[3]),grow(b[4])]:(2*a>W?1:0)}
+const pred=(t,s,w)=>{while(Array.isArray(t))t=(t[0]?w:s)<=t[1]?t[2]:t[3];return t};
+const cnt=pl=>{const c=Array(20).fill(0);pl.forEach(i=>c[i]++);return c};
+const fromPile=pl=>{const c=cnt(pl);return L.map((p,i)=>[p[0],p[1],p[2],c[i]]).filter(p=>p[3])};
+const ONE=grow(L.map(p=>[...p,1]));
+let trees=[],cur=null,view="one",shownew=false,last=-1;
+const vote=(s,w)=>{const v=trees.reduce((a,t)=>a+pred(t.t,s,w),0);return 2*v>trees.length?1:2*v<trees.length?0:null};
+const right=f=>NW.filter(p=>f(p[0],p[1])===p[2]).length,ties=()=>NW.filter(p=>vote(p[0],p[1])===null).length;
+function addTree(pl){trees.push({pl,t:pl?grow(fromPile(pl)):ONE})}
+function drawOne(){if(trees.length>=MAXT)return;if(!cur)cur=[];last=PILES[trees.length][cur.length];cur.push(last);if(cur.length==20){addTree(cur);cur=null}view="tree"}
+function wholePile(){if(trees.length>=MAXT)return;if($("src").value=="all"){addTree(null);cur=null}else{while(cur||trees.length<MAXT){drawOne();if(!cur)break}}last=-1;view="tree"}
+const hol=(k,x,y)=>k?`<path d="M${x} ${y-10}l10 10l-10 10l-10 -10z" fill="#fff" stroke="${COL[3]}" stroke-width="2.5"/>`:`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${COL[1]}" stroke-width="2.5"/>`;
+function draw(){
+ const nt=trees.length,top=trees[nt-1],pl=cur||(top&&top.pl),f=view=="one"?(s,w)=>pred(ONE,s,w):view=="forest"?(nt?vote:null):(cur||!top?null:(s,w)=>pred(top.t,s,w));
+ let s='<defs><pattern id="h11" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f7e6d4"/><path d="M0 0V9" stroke="#c98a4f" stroke-width="3"/></pattern></defs>',a="",b="";
+ if(f)for(let x=0;x<=12;x++)for(let w=0;w<=14;w++){const v=f(x,w);if(v===null)continue;const r=`<rect x="${X(x-.5)}" y="${Y(w+.5)}" width="${560/13+.6}" height="${434/15+.6}"/>`;if(v)a+=r;else b+=r}
+ s+=`<g fill="#dcefe0" shape-rendering="crispEdges">${a}</g><g fill="url(#h11)" shape-rendering="crispEdges">${b}</g><path d="M56 30V464H616" fill="none" stroke="#999"/>`;
+ for(let i=0;i<=12;i+=2)s+=`<text x="${X(i)}" y="487" text-anchor="middle">${i}</text>`;
+ for(let i=0;i<=14;i+=2)s+=`<text x="48" y="${Y(i)+5}" text-anchor="end">${i}</text>`;
+ s+='<text x="336" y="512" text-anchor="middle">hours of sun a day</text><text x="56" y="20">waterings a month</text>';
+ const c=view=="tree"&&pl?cnt(pl):null;
+ L.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]),k=c?c[i]:1;s+=`<g${k?"":' opacity=".3"'}>${mark(p[2]?3:1,x,y)}</g>`;if(k>1)s+=`<text x="${x+11}" y="${y-7}" font-weight="700">${k}</text>`;if(c&&i==last&&cur)s+=`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#111" stroke-width="2.5"/>`});
+ if(shownew)NW.forEach(p=>s+=hol(p[2],X(p[0]),Y(p[1])));
+ $("map").innerHTML=s;
+ const fs=nt?right(vote):0,tl=nt?ties():0,fl=nt?`<b>Forest so far: ${nt} tree${nt>1?"s":""}, ${fs} of the 20 new plants right</b>${tl?` (${tl} tie${tl>1?"s":""}, counted as ${tl>1?"misses":"a miss"})`:""}. One deep tree: ${right((x,w)=>pred(ONE,x,w))} of 20.`:"Forest so far: no trees yet.";
+ let o;
+ if(view=="one")o=`One deep tree, grown on all 20 plants, gets all ${L.filter(p=>pred(ONE,p[0],p[1])===p[2]).length} of them right, but only ${right((x,w)=>pred(ONE,x,w))} of the 20 new plants.`;
+ else if(view=="forest")o=nt?`The forest's vote, ${nt} tree${nt>1?"s":""}: ${fs} of the 20 new plants right.`:"No trees yet. Draw a pile first.";
+ else if(cur)o=`Pile ${nt+1}: ${cur.length} of 20 draws so far. The ring marks the plant just drawn.`;
+ else if(!top)o="No trees yet. Draw a pile first.";
+ else if(!top.pl)o=`Tree ${nt} learned from all 20 plants, with no draw. Alone it gets ${right((x,w)=>pred(top.t,x,w))} of the 20 new plants right.`;
+ else{const k=cnt(top.pl),mx=Math.max(...k);o=`Tree ${nt} learned from its pile: ${k.filter(v=>!v).length} plants were left out, ${k.filter(v=>v>1).length} came up more than once, the most ${["","once","twice","three times","four times","five times"][mx]||mx+" times"}. Alone it gets ${right((x,w)=>pred(top.t,x,w))} of the 20 new plants right.`}
+ $("out").innerHTML=o+"<br>"+fl;
+ [["vt","tree"],["vf","forest"],["vo","one"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",view==v));$("vn").setAttribute("aria-pressed",shownew);
+ const full=trees.length>=MAXT,all=$("src").value=="all";$("one").disabled=full||all;$("pile").disabled=full;$("five").disabled=full;$("pile").textContent=all?"Grow a tree":"Draw a whole pile";
+}
+$("one").onclick=()=>{drawOne();draw()};$("pile").onclick=()=>{wholePile();draw()};
+$("five").onclick=()=>{for(let i=0;i<5;i++)wholePile();draw()};
+$("again").onclick=()=>{trees=[];cur=null;last=-1;view="one";draw()};
+$("src").onchange=()=>{trees=[];cur=null;last=-1;view="one";draw()};
+$("vt").onclick=()=>{view="tree";draw()};$("vf").onclick=()=>{view="forest";draw()};$("vo").onclick=()=>{view="one";draw()};$("vn").onclick=()=>{shownew=!shownew;draw()};
+draw();
+num("dry",[[4,0,"Yes, four: A, B, C and E say dry, and D says rain. The forest says dry."],[5,0,"Look at tree D again: it rained the day before."],[1,0,"That is how many say rain. How many say dry?"],[3,0,"One too few. Humidity is 70%, which is not over 75% or 80%."]],"Not yet. Start each tree at its first question, and follow the forecast.");
+</script>
 </body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 5 practice: Who is nearest? Distance and feature scaling · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 5 practice: Who is nearest? Distance and feature scaling</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,106 +16,117 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 5 practice: Who is nearest? Distance and feature scaling</h1>
-<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>Before you measure distance, put every feature on the same scale, using numbers from the training data only.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 11 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(3 minutes)</span></h2>
+<p>The travel site from the video. Each dot is a customer: age across, income up. Anna, the +, is new. The site suggests the holiday her three nearest customers booked. Switch scaling off and on, and watch who they are. (Anna, Ben and Clara are from the video. The other 27 are made up.)</p>
+<p class="ctl">Scaling: <button data-r="0">Off, plain dollars</button> <button data-r="1">Min-max</button> <button data-r="2">Standardize</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="map" viewBox="0 0 640 538" role="img" aria-label="Map of 30 customers by age and income, with lines from Anna to her three nearest customers. The result is written above the map."></svg>
+<p class="key"><b>+ Anna.</b> The grey area holds everyone at least as close as her third neighbor.</p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>A computer measures how close two people are on a chart. The straight line (Euclidean distance) goes across, goes up, then takes the shortcut: square the gaps, add them, take the square root. The city block (Manhattan distance) just adds the gaps, like a taxi.</li>
-<li>Neither is the true distance: they answer different questions. The straight line is the usual default. The taxi's route is never shorter, and the two tie when people differ in only one feature.</li>
-<li>To the computer, one dollar counts as much as one year. Features with big numbers drown out the small ones, which is why the computer first called Ben, not Clara, nearest to Anna.</li>
-<li>Feature scaling rescales every feature so they're all measured with the same kind of ruler. Min-max scaling turns the lowest value into 0 and the highest into 1. Standardizing counts how many typical spreads (standard deviations) a value sits from the average, and is the usual first choice.</li>
-<li>The scaling numbers come from the training set only. The test set, Anna and every new customer are scaled with those same numbers. Letting the test set help set the ruler is a little peek.</li>
+<li>Scaling off. Who are Anna's three nearest, and how old are they?<details><summary>What you should see</summary><div><p>Ben, 30 away, and Rosa, 40 away: 30 and 40 years older than Anna, but with exactly her income. Then Marta, about 2,000 away, because she earns $2,000 more. One dollar counts as much as one year, so income shouts and age whispers. The grey area is a thin flat band. The site suggests a cruise.</p></div></details></li>
+<li>Standardize. How far is Ben now? And Clara?<details><summary>What you should see</summary><div><p>Ben is 3 steps away, Clara only 0.36, less than half a step. Clara is now the nearest, and the site suggests hiking. The grey area is round: 10 years count as much as $20,000, one typical spread each.</p></div></details></li>
+<li>Min-max. Does the answer change?<details><summary>What you should see</summary><div><p>Anna's age becomes 0.2, as in the video. The distances shrink (Clara 0.07, Ben 0.6), but the same three win, in the same order. Both ways fix the units trap here.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>straight-line distance</strong>: across, up, then the shortcut (Euclidean distance).</li>
-<li><strong>city-block distance</strong>: across plus up, like a taxi (Manhattan distance).</li>
-<li><strong>feature scaling</strong>: rescaling every feature so all use the same kind of ruler.</li>
-<li><strong>min-max scaling</strong>: lowest value becomes 0, highest becomes 1.</li>
-<li><strong>standardizing</strong>: how many typical spreads a value sits from the average.</li>
-<li><strong>standard deviation</strong>: the typical spread, how far a typical value sits from the average.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. Two customers are 6 years and 8 thousand dollars apart. Counted in years and thousands, how far apart are they in a straight line, and by city block?</h3><details><summary>Show the answer</summary><div><p>10 and 14. Straight line: 6 &times; 6 = 36 and 8 &times; 8 = 64, together 100, and the square root is 10. City block: 6 + 8 = 14, never shorter than the straight line.</p></div></details>
+<h3>2. The average and the spread used to standardize: worked out from which customers?</h3><p>A) All of them, test set included<br>B) The training customers only<br>C) Each new customer on her own</p><details><summary>Show the answer</summary><div><p>B) The training customers only. The test set and every new customer are scaled with those same numbers. Letting the test set help set the ruler would be a little peek at the exam.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. Two customers are 6 years and 8 thousand dollars apart, counted in years and thousands. What are the straight-line and city-block distances?</h3>
-<details><summary>Show answer</summary><div><p>10 and 14. Straight line: 6 times 6 is 36, 8 times 8 is 64, together 100, and the square root of 100 is 10. City block: 6 plus 8 makes 14.</p>
-</div></details>
-<h3>2. Can the taxi's city-block route ever be shorter than the straight line?</h3>
-<ul>
-<li>A) Yes, if the taxi finds a clever route</li>
-<li>B) Never, but the two can tie</li>
-<li>C) Never, and they can never tie</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Never, but the two can tie. The straight line is the shortest way there is. They tie when two people differ in only one feature, like Anna and Ben: 30 by both measures.</p>
-</div></details>
-<h3>3. A delivery robot drives along a grid of streets. A drone flies over the rooftops. Which distance suits each?</h3>
-<details><summary>Show answer</summary><div><p>The robot: city block, because its gaps really do add up along the streets. The drone: the straight line, as the crow flies.</p>
-</div></details>
-<h3>4. In plain dollars, Ben is 30 away from Anna and Clara just over 4,000. Why does the computer call Ben nearest?</h3>
-<ul>
-<li>A) Computers don't understand people</li>
-<li>B) One dollar counts as much as one year, so income's big numbers drown out age</li>
-<li>C) Ben earns exactly the same as Anna, and income is the most important feature</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) One dollar counts as much as one year, so income's big numbers drown out age. A is only half right, as Sam said: the real problem is units. C is wrong because the computer has no idea which feature matters more; income wins only because its numbers are bigger.</p>
-</div></details>
-<h3>5. A music app finds listeners like you from your age and the minutes of music you play each month. Without scaling, which feature decides who is nearest, and what is the fix?</h3>
-<details><summary>Show answer</summary><div><p>The minutes. Thousands of minutes drown out a few years of age. The fix is to scale both features, with numbers from the training listeners.</p>
-</div></details>
-<h3>6. One feature is a test score out of 100. Which way of scaling is handy for it, and which is the usual first choice?</h3>
-<ul>
-<li>A) Min-max is handy for it; standardizing is the usual first choice</li>
-<li>B) Standardizing is handy for it; min-max is the usual first choice</li>
-<li>C) Neither: scores need no scaling</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) Min-max is handy for it; standardizing is the usual first choice. Min-max suits features with natural limits, like a score out of 100. Its weak spot is that one extreme value can squash everyone else together.</p>
-</div></details>
-<h3>7. Training ages average 40 with a typical spread of 10. What does standardizing make of a customer aged 45, and one aged 20?</h3>
-<details><summary>Show answer</summary><div><p>0.5 and -2. The 45-year-old is half a step above the average: (45 - 40) / 10. The 20-year-old is two steps below: (20 - 40) / 10.</p>
-</div></details>
-<h3>8. The training customers are aged 20 to 70. A new customer is 78, so min-max makes her age 1.16. Should you work out the youngest and oldest again with her included?</h3>
-<details><summary>Show answer</summary><div><p>No. The ruler comes from the training set only, and every new customer is scaled with those same numbers. A value above 1 is fine. Changing the ruler for new or test customers would be a little peek.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. On Sam's chart, counted in years and thousands of dollars, Anna is at (30, 50) and Clara at (33, 54). Work out the straight-line and the city-block distance.</h3>
-<details><summary>Show answer</summary><div><p>Across: 33 - 30 = 3. Up: 54 - 50 = 4.
-Straight line: 3 times 3 = 9, 4 times 4 = 16, 9 + 16 = 25, square root of 25 = 5.
-City block: 3 + 4 = 7.</p>
-</div></details>
-<h3>2. The training customers' ages run from 20 to 70, average 40, typical spread 10. Scale Ben's age, 60, both ways.</h3>
-<details><summary>Show answer</summary><div><p>Min-max: (60 - 20) / (70 - 20) = 40 / 50 = 0.8.
-Standardizing: (60 - 40) / 10 = 20 / 10 = 2, two steps above the average.</p>
-</div></details>
-<h3>3. Standardized, Anna is at (-1, -0.5) and Clara at (-0.7, -0.3), for age and income. How far apart are they in a straight line?</h3>
-<details><summary>Show answer</summary><div><p>Gaps: -0.7 - (-1) = 0.3 and -0.3 - (-0.5) = 0.2.
-Squares: 0.09 + 0.04 = 0.13.
-Square root of 0.13: about 0.36, less than half a step. Ben, at (2, -0.5), is 3 steps away. Clara wins, just as common sense said.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook types the video's travel-site customers into scikit-learn (30 made-up training customers, Ben and Clara among them) and repeats the lesson with real code: measure, see the units trap, scale. Then it runs the same steps on a real dataset that comes with scikit-learn: 178 wines, each with 13 measurements.</p>
-<ol>
-<li><strong>Measure two ways.</strong> Straight line and city block from Anna to Clara and Ben.</li>
-<li><strong>Plain dollars.</strong> Ask Anna's five nearest customers, with income in plain dollars.</li>
-<li><strong>Two rulers.</strong> Min-max and standardizing, learned from the training customers.</li>
-<li><strong>Real data, wines.</strong> Score KNN on wines without scaling and with scaling.</li>
-<li><strong>Your turn.</strong> Be a new customer of the travel site.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(8 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>You loved an apartment: $1,400 a month, a 10-minute walk from the station. Someone rented it first. A rental site has four others and will show you the one most like it. (The numbers are made up.)</p>
+<table><tr><th>Apartment</th><th class="n">Rent a month</th><th class="n">Walk to the station</th></tr><tr><td>A</td><td class="n">$1,430</td><td class="n">26 minutes</td></tr><tr><td>B</td><td class="n">$1,550</td><td class="n">14 minutes</td></tr><tr><td>C</td><td class="n">$1,000</td><td class="n">6 minutes</td></tr><tr><td>D</td><td class="n">$2,000</td><td class="n">10 minutes</td></tr><tr><td><b>Yours</b> (gone)</td><td class="n">$1,400</td><td class="n">10 minutes</td></tr></table>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson05/lesson05_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson05_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson05_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li><code>KNeighborsClassifier</code> measures with the straight line unless you tell it otherwise. The setting <code>p=1</code> switches it to the city block. The video did not cover this.</li>
-<li>With more than two features, the straight line works the same way: subtract feature by feature, square, add, take the root. For (1, 2, 3) and (4, 6, 10): 9 + 16 + 49 = 74, root about 8.6. The video stayed with two features.</li>
-<li>The video warned that one extreme value can squash everyone else together. Add a customer who earns $1,000,000 to the training data and fit <code>MinMaxScaler</code> again: every other income lands between 0 and about 0.1.</li>
-</ul>
+<h3>1. Scale both features with min-max, then find how far B is from yours.</h3>
+<p>Take the ruler from the four on offer. Rents run from $1,000 to $2,000, so min-max divides a rent gap by 1,000. Walks run from 6 to 26 minutes, so a walk gap is divided by 20.</p>
+<p class="ctl"><label>Distance from yours to B: <input id="dist" type="number" step="any" inputmode="decimal"></label>  <button id="dist-check">Check</button></p>
+<p id="dist-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Rent: 150 / 1,000 = 0.15. Walk: 4 / 20 = 0.2. Then 0.15 &times; 0.15 = 0.0225 and 0.2 &times; 0.2 = 0.04, together 0.0625, and its square root is <b>0.25</b>. The same way, A is 0.8 away, C 0.45 and D 0.6. B is the nearest.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>2. The site does not scale: it measures in plain dollars and minutes. Which apartment does it show you?</h3>
+<details><summary>Show the answer</summary><div><p>A. Its gaps are 30 and 16: 900 + 256 = 1,156, and the square root is 34. B is about 150 away, C 400, D 600. One dollar counts as much as one minute, so rent shouts. But A is a 26-minute walk, and after scaling it comes last.</p></div></details>
+
+<h3>3. A luxury apartment joins the site: $11,000 a month, a 12-minute walk. Scale again with min-max. Which apartment is nearest now?</h3>
+<details><summary>Show the answer</summary><div><p>Rent gaps are now divided by 10,000. D is 0.06 away (600 / 10,000, and no walk gap), B and C 0.2, A 0.8. So D wins, although it costs $600 more than you wanted. Every ordinary rent is squeezed between 0 and 0.1, so the walk decides almost alone. That is the weak spot of min-max: one extreme value squashes everyone else together.</p></div></details>
+
+<h3>4. A friend says: forget the rules, count rent in hundreds of dollars and you are done. Would you do that?</h3>
+<details><summary>Show the answer</summary><div><p>Here it happens to work: B is nearest, about 4.3 away. But that is luck. Add floor area, or a balcony, yes or no, and you are guessing units again. A rule, min-max or standardizing, puts every feature on the same footing, with numbers worked out from the apartments on the site.</p></div></details>
+
+<p class="how"><b>You just used feature scaling on a new problem.</b> Before you measure distance, put every feature on the same scale, using numbers from the training data only.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: the same 30 customers in Python, then 178 real wines with 13 measurements each, where scaling makes the neighbors much better at naming the grower. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson05/lesson05_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson05_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+const CU=[["Priya",26,36000,"hiking"],["Tomas",28,71000,"hiking"],["Yuki",30,62000,"hiking"],["Omar",31,64000,"a city break"],["Lena",32,20000,"hiking"],["Kwame",32,92000,"a city break"],["Sofia",33,31000,"hiking"],["Mateo",35,96000,"a city break"],["Aisha",35,78000,"a beach holiday"],["Lukas",35,120000,"a city break"],["Mei",37,60000,"a beach holiday"],["Diego",39,68000,"a beach holiday"],["Fatima",40,47000,"a city break"],["Jonas",40,54000,"a beach holiday"],["Nia",41,42000,"a beach holiday"],["Ravi",41,65000,"a beach holiday"],["Elena",42,81000,"a city break"],["Hiro",43,57000,"a beach holiday"],["Zara",45,45000,"a beach holiday"],["Pedro",45,42000,"a beach holiday"],["Ingrid",46,46000,"a beach holiday"],["Kofi",46,78000,"a beach holiday"],["Marta",47,52000,"a beach holiday"],["Chen",47,70000,"a city break"],["Olga",48,55000,"a beach holiday"],["Rashid",53,60000,"a cruise"],["Leo",20,54000,"hiking"],["Rosa",70,50000,"a cruise"],["Ben",60,50000,"a cruise"],["Clara",33,54000,"hiking"]];
+const ANNA=[30,50000];
+/* where each name goes when it is labeled: dx, dy, anchor */
+const LB={Ben:[0,-17,"middle"],Rosa:[0,-17,"middle"],Marta:[8,30,"start"],Clara:[7,3,"start"],Yuki:[-10,5,"end"],Omar:[10,1,"start"]};
+const G=axes({x:[20,70,10],y:[20,120,20],h:538,left:96,right:94,xl:"age",yl:"income, thousands of dollars"});
+G.s=G.s.replace(/<text[^>]*text-anchor="end">20<\/text>/,""); /* the corner: the age 20 label is enough */
+const mean=v=>v.reduce((a,b)=>a+b,0)/v.length,spread=v=>{const m=mean(v);return Math.sqrt(mean(v.map(x=>(x-m)**2)))};
+const ages=CU.map(c=>c[1]),incs=CU.map(c=>c[2]);
+const fmt=v=>v>=100?Math.round(v).toLocaleString("en-US"):String(+v.toFixed(2)),usd=v=>"$"+Math.round(v).toLocaleString("en-US");
+let ru=0;
+function ruler(){ /* returns [scale a person, years per unit, dollars per unit, text] */
+ if(ru==0)return[p=>[p[0],p[1]],1,1,"Scaling off: one dollar counts as much as one year."];
+ if(ru==1){const a0=Math.min(...ages),a1=Math.max(...ages),i0=Math.min(...incs),i1=Math.max(...incs);
+  return[p=>[(p[0]-a0)/(a1-a0),(p[1]-i0)/(i1-i0)],a1-a0,i1-i0,`Min-max, worked out from the 30 customers: ages ${a0} to ${a1} and incomes ${usd(i0)} to ${usd(i1)} each become 0 to 1.`]}
+ const ma=mean(ages),sa=spread(ages),mi=mean(incs),si=spread(incs);
+ return[p=>[(p[0]-ma)/sa,(p[1]-mi)/si],sa,si,`Standardized, with numbers from the 30 customers: ages average ${fmt(ma)}, typical spread ${fmt(sa)} years; incomes average ${usd(mi)}, typical spread ${usd(si)}.`]}
+function draw(){
+ const [f,ux,uy,say]=ruler(),a=f(ANNA),d=c=>{const q=f([c[1],c[2]]);return Math.hypot(q[0]-a[0],q[1]-a[1])};
+ const near=CU.map(c=>[d(c),c]).sort((p,q)=>p[0]-q[0]).slice(0,3),r=near[2][0],AX=G.X(ANNA[0]),AY=G.Y(ANNA[1]/1000);
+ const v={};near.forEach(p=>v[p[1][3]]=(v[p[1][3]]||0)+1);const top=Math.max(...Object.values(v)),w=Object.keys(v).filter(h=>v[h]==top),win=w.length>1?near[0][1][3]:w[0];
+ let s=`<defs><clipPath id="plot"><rect x="96" y="32" width="450" height="450"/></clipPath></defs>`;
+ s+=`<ellipse clip-path="url(#plot)" cx="${AX}" cy="${AY}" rx="${r*ux*9}" ry="${Math.max(r*uy/1000*4.5,1.5)}" fill="#e6e6e6" stroke="#777" stroke-dasharray="5 4"/>`+G.s;
+ near.forEach(p=>s+=`<path d="M${AX} ${AY}L${G.X(p[1][1])} ${G.Y(p[1][2]/1000)}" stroke="#111" stroke-width="2.5"/>`);
+ CU.forEach(c=>s+=mark(1,G.X(c[1]),G.Y(c[2]/1000),5,"#0b57d0"));
+ CU.forEach(c=>{const on=near.some(p=>p[1]==c);if(on||c[0]=="Ben"||c[0]=="Clara"){const l=LB[c[0]]||[10,5,"start"];s+=`<text x="${G.X(c[1])+l[0]}" y="${G.Y(c[2]/1000)+l[1]}" text-anchor="${l[2]}" ${on?'font-weight="700"':""}>${c[0]}</text>`}});
+ s+=plus(AX,AY)+`<text x="${AX-14}" y="${AY+6}" text-anchor="end" font-weight="700">Anna</text>`;
+ $("map").innerHTML=s;
+ document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==ru));
+ const ben=d(CU.find(c=>c[0]=="Ben")),cla=d(CU.find(c=>c[0]=="Clara")),an=a.map(fmt);
+ $("out").innerHTML=say+(ru?` Anna becomes ${an[0]} and ${an[1]}.`:"")+` Ben is ${fmt(ben)} away, Clara ${fmt(cla)}.<br><b>Anna's three nearest: ${near.map(p=>p[1][0]).join(", ")}. They booked ${near.map(p=>p[1][3]).join(", ")}. The site suggests ${win}.</b>`;
+}
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ru=+b.dataset.r;draw()});
+draw();
+num("dist",[[0.25,0.006,"Yes, 0.25. Gaps of 0.15 and 0.2: square, add, take the square root."],[0.35,0.006,"That is the city block: 0.15 + 0.2. The straight line squares, adds, then takes the square root."],[0.0625,0.0005,"Nearly there. That is before the square root."],[150,0.2,"That is without scaling, dollars and minutes as they are. Divide each gap first."]],"Not yet. Divide the rent gap by 1,000 and the walk gap by 20. Then square both, add them, and take the square root.");
+</script>
 </body></html>

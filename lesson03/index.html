@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 3 practice: The map of machine learning · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 3 practice: The map of machine learning</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,103 +16,126 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 3 practice: The map of machine learning</h1>
-<p class="meta">About 30 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>Before you pick an algorithm, look at the answers: are there any, and is each one a category or a number?</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 10 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(3 minutes)</span></h2>
+<p>Here are the nine problems from the video. Sort each one onto the algorithm map with the video's two questions. Are there answers? None means clustering, a few means semi-supervised, and only rewards means reinforcement. If there are answers, is each one a category or a number? The clock tells you if you made it in five seconds.</p>
+<p class="ctl"><button id="start">Start</button></p>
+<p id="card" class="out" aria-live="polite"></p>
+<p class="ctl"><button data-pick="cls">Classification</button> <button data-pick="reg">Regression</button> <button data-pick="clu">Clustering</button> <button data-pick="semi">Semi-supervised</button> <button data-pick="rl">Reinforcement</button></p>
+<p id="say" class="say" aria-live="polite"></p>
+<p id="out" aria-live="polite"></p>
+<svg id="map" viewBox="0 0 640 450" role="img" aria-label="The algorithm map. Under supervised learning: classification, with KNN and logistic regression, and regression, with linear regression. Decision trees, random forests and boosting do both. Then clustering with K-means, semi-supervised learning and reinforcement learning. Numbered rings are the problems you sorted."></svg>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Machine learning has four families. Supervised: every example comes with its answer. Unsupervised: no answers, it finds the structure itself. Semi-supervised: a few answers and lots without. Reinforcement: no answers, just rewards.</li>
-<li>The five-second test: if the answer is a category from a fixed list, it is classification. If it is a number, it is regression. If there are no answers and you just want the groups, it is clustering.</li>
-<li>Classification sorts things into groups we already know, learned from examples with answers. Clustering discovers groups nobody defined, and there is no single right grouping: useful is what counts.</li>
-<li>Each job has its usual tools: K nearest neighbors for classification, linear regression for numbers, decision trees and teams of trees for both, K-means for clustering. And a trap: logistic regression is used for classification, despite its name.</li>
-<li>To choose between a few tools, compare them on validation data held back from the training data. The test set stays locked and is used once, on the model you picked. Validation data to choose, the test set to check.</li>
+<li>Problems 1 to 3 are the music app's three questions. Do they land in the same place?<details><summary>What you should see</summary><div><p>No, in three places. Cancel or not is a category: classification. Hours are a number: regression. Same taste, with no answers, is clustering. They looked like one job.</p></div></details></li>
+<li>Problem 7, the card payment. Classification or clustering?<details><summary>What you should see</summary><div><p>Classification. Past payments are marked fraud or not, so the groups are already known. Clustering discovers groups nobody defined, like a new kind of scam nobody has labeled yet.</p></div></details></li>
+<li>Find logistic regression on the map. Is it where its name says?<details><summary>What you should see</summary><div><p>No. It sits under classification. Despite its name, it answers yes-or-no questions.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>algorithm</strong>: the recipe the computer follows to turn data into a model. The model is the dish.</li>
-<li><strong>supervised learning</strong>: learning from examples that come with answers, like studying with an answer key.</li>
-<li><strong>classification</strong>: predicting a category, such as &quot;will cancel&quot; or &quot;won't cancel&quot;.</li>
-<li><strong>regression</strong>: predicting a number, such as hours of listening next week.</li>
-<li><strong>clustering</strong>: putting similar examples into groups when there are no answers.</li>
-<li><strong>validation data</strong>: examples held back from training, used only to choose between models.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. A table has millions of listeners and no label column. Can a machine still learn something useful?</h3><details><summary>Show the answer</summary><div><p>Yes. It can find groups of listeners who are alike, such as a late-night jazz crowd. That is clustering. It can't tell you who will cancel, but it can tell you who's alike.</p></div></details>
+<h3>2. In supervised learning, who does the supervising?</h3><p>A) A person who watches the computer<br>B) The answers in the data<br>C) The algorithm</p><details><summary>Show the answer</summary><div><p>B) The answers. The machine guesses, checks against the label, and adjusts, like studying with an answer key. Nobody sits and watches.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. A music app's table says, for every past listener, whether they cancelled. Which family of learning is this?</h3>
-<ul>
-<li>A) Supervised</li>
-<li>B) Unsupervised</li>
-<li>C) Reinforcement</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) Supervised. Every example comes with its answer, and the answers do the supervising.</p>
-</div></details>
-<h3>2. The same app has millions of listeners and no answer column. Can a machine still learn something useful?</h3>
-<details><summary>Show answer</summary><div><p>Yes. It can find groups of listeners who are alike, such as a late-night jazz crowd or a workout crowd. That is unsupervised learning, and the job is clustering. It can't tell you who will cancel, but it can tell you who's alike.</p>
-</div></details>
-<h3>3. Millions of songs, and people have tagged only a few thousand with a mood. The model learns from those, tags more songs, keeps the tags it is surest about, and learns again. Which family is this?</h3>
-<details><summary>Show answer</summary><div><p>Semi-supervised learning. A few answers and lots without. It marks its own homework.</p>
-</div></details>
-<h3>4. AlphaGo got better partly by playing millions of games against itself, finding out only at the end who won. Which family is this?</h3>
-<ul>
-<li>A) Supervised</li>
-<li>B) Clustering</li>
-<li>C) Reinforcement</li>
-</ul>
-<details><summary>Show answer</summary><div><p>C) Reinforcement. There is no answer for each move, just a reward, and it may come much later.</p>
-</div></details>
-<h3>5. Use the five-second test. How many minutes late will a train be?</h3>
-<ul>
-<li>A) Classification</li>
-<li>B) Regression</li>
-<li>C) Clustering</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Regression. The answer is a number. Classification would need a fixed list of categories, and clustering needs no answer at all.</p>
-</div></details>
-<h3>6. A bank wants to spot card fraud, using past payments that are marked fraud or not. Classification or clustering?</h3>
-<details><summary>Show answer</summary><div><p>Classification. The groups are already known and every past payment has its label. It looks like finding odd groups, but the answers are there. Clustering would be for a small bunch of payments unlike anything seen before, maybe a new scam nobody has labeled yet.</p>
-</div></details>
-<h3>7. What is logistic regression used for?</h3>
-<ul>
-<li>A) Predicting numbers, like any regression</li>
-<li>B) Classification, despite its name</li>
-<li>C) Grouping examples without answers</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Classification, despite its name. It answers questions with a category, such as yes or no.</p>
-</div></details>
-<h3>8. A language app knows, for thousands of past learners, whether each one finished today's lesson or quit halfway. Which family, and which job?</h3>
-<details><summary>Show answer</summary><div><p>Supervised, and classification. Every learner comes with an answer, and the answer is a category: finished or quit.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. Use the five-second test on the music app's three questions: will you cancel next month, how many hours will you listen next week, and who has the same taste as you?</h3>
-<details><summary>Show answer</summary><div><p>Cancel or not is a category, so classification. Hours next week is a number, so regression. Same taste, with no answer column, is clustering.</p>
-</div></details>
-<h3>2. You trained three models and scored all three on the test set, then kept the best. Your friend says the test score no longer means much. Why, and what should you have done?</h3>
-<details><summary>Show answer</summary><div><p>The test set helped you choose, so it was no longer a fair surprise. You should have compared the three on validation data held back from the training data, picked one, and used the test set once, on that model only.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook asks different questions of one table, 150 iris flowers that come with scikit-learn, just as the music app asked three questions about its listeners. Then it uses small pictures of handwritten digits to try semi-supervised learning and to choose between models fairly.</p>
-<ol>
-<li><strong>Answers that are categories.</strong> Name each flower's species with K nearest neighbors.</li>
-<li><strong>Same table, a number.</strong> Predict petal width with linear regression.</li>
-<li><strong>Take the answers away.</strong> Let K-means find groups, then peek at the species.</li>
-<li><strong>A few answers, lots without.</strong> Hide 9 labels in 10 and let the model mark its own homework.</li>
-<li><strong>Your turn.</strong> Choose between models on validation data, then check the winner once on the test set.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>An animal shelter has files on every animal it ever took in. Staff ask six questions. (The numbers are made up.)</p>
+<h3>1. Put each question on the map.</h3>
+<p class="ctl"><label>a. Will this dog be adopted within 30 days? Past files say yes or no. <select id="q1"></select></label></p>
+<p class="ctl"><label>b. How many days will this cat wait for a home? <select id="q2"></select></label></p>
+<p class="ctl"><label>c. Find groups among last year's adopters, to plan events. Nobody has sorted them. <select id="q3"></select></label></p>
+<p class="ctl"><label>d. Staff marked 40 of 2,000 files "needs a quiet home" or not. Mark the rest. <select id="q4"></select></label></p>
+<p class="ctl"><label>e. How many visitors will come next Saturday? <select id="q5"></select></label></p>
+<p class="ctl"><label>f. Will this kitten need more than two vet visits in its first month? Past files say yes or no. <select id="q6"></select></label></p>
+<p class="ctl"><button id="qcheck">Check my map</button></p>
+<p id="qsay" class="say" aria-live="polite"></p>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson03/lesson03_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson03_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson03_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>The video only touched on reinforcement learning. It has four parts: the agent (the player), the environment it observes, the actions it can take, and the reward, which can be negative and often arrives late. Unlike in supervised learning, every move changes what comes next.</li>
-<li>Clustering is not the only unsupervised job. Dimensionality reduction shrinks many columns into a few that keep most of the information, which helps with plotting and with speed.</li>
-<li>Semi-supervised learning has a risk the video did not mention: if the first labels the model writes are wrong, it learns from its own mistakes and they spread. Task 4's &quot;Change it&quot; shows this when too few labels are left.</li>
-</ul>
+<h3>2. Two staff members both want "groups of dogs".</h3>
+<p>Ana wants each new dog sorted into family dog, one-person dog or needs training, as staff wrote for 900 past dogs. Ben wants the computer to find dogs that behave alike, in groups nobody has named. Which is classification, and which is clustering?</p>
+<details><summary>Show the answer</summary><div><p>Ana's is classification: the groups are known, and past dogs come with answers. Ben's is clustering: it discovers groups, and a person names them afterwards. There is no single right way to group them. Useful is what counts.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. For question b you try linear regression and a decision tree. Where do you compare them?</h3>
+<p class="ctl"><label>Pick the winner on <select id="vpick"><option value="">choose</option><option value="train">the training data</option><option value="val">validation data</option><option value="test">the test set</option></select></label> <button id="vcheck">Check</button></p>
+<p id="vsay" class="say" aria-live="polite"></p>
+
+<h3>4. Suppose the shelter had never written down how long past cats waited. It still wants question b. What would you do?</h3>
+<details><summary>Show the answer</summary><div><p>Start writing it down. Without answers, the machine can find groups of cats, but it can't learn to predict days. Each adoption from now on adds one example with its answer. Once there are plenty, question b is a regression problem again.</p></div></details>
+
+<p class="how"><b>You just put a new place's questions on the algorithm map.</b> Before you pick an algorithm, look at the answers: are there any, and is each one a category or a number?</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 30 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: one table of 150 flowers asked for a category, a number and no answer at all, then small pictures of handwritten digits for semi-supervised learning and for choosing a model on validation data. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson03/lesson03_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson03_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+const PLACE={cls:"classification",reg:"regression",clu:"clustering",semi:"semi-supervised",rl:"reinforcement"};
+const P=[["Will this listener cancel next month?","cls","Cancel or not is a category, and past listeners come with the answer."],
+["How many hours will this listener play next week?","reg","Hours are a number."],
+["Which listeners have the same taste? There is no answer column.","clu","With no answers at all, the machine can only find groups of listeners who are alike."],
+["How many minutes late will this train be?","reg","Minutes are a number."],
+["Is this photo a cat or a dog?","cls","Cat or dog is a category from a fixed list."],
+["Split a shop's customers into groups for coupons. Nobody has labeled them.","clu","No labels, so the groups have to be discovered."],
+["Is this card payment fraud? Past payments are marked fraud or not.","cls","The sneaky one. The past payments come with answers, so this sorts payments into groups we already know. Clustering would discover new groups nobody has labeled."],
+["Tag millions of songs with a mood. People have tagged only a few thousand.","semi","A few answers and lots without."],
+["Learn the board game Go by playing millions of games against itself.","rl","No answers, just a reward when a game is won, maybe much later."]];
+/* map boxes: x, y, w, h, lines (first is the title), where the numbered marks go */
+const BOX={cls:[2,34,314,172,["Classification","a category","KNN, logistic regression"],170],reg:[324,34,314,172,["Regression","a number","linear regression"],170],
+ clu:[2,272,208,170,["Clustering","unsupervised,","no answers","K-means"],416],semi:[216,272,208,170,["Semi-supervised","a few answers"],416],rl:[430,272,208,170,["Reinforcement","only rewards"],416]};
+let i,res,t0;
+function map(){let s=`<text x="4" y="22">Supervised: examples come with answers</text>`;const last=res.length?P[res.length-1][1]:"";
+ for(const k in BOX){const [x,y,w,h,l,my]=BOX[k];s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f4f6f9" stroke="${k==last?"#111":"#999"}" stroke-width="${k==last?4:1.5}"/>`;
+  l.forEach((t,j)=>s+=`<text x="${x+14}" y="${y+28+j*26}" ${j?"":'font-weight="700"'}>${t}</text>`);
+  res.map((r,n)=>[n,P[n][1]]).filter(a=>a[1]==k).forEach((a,j)=>{const cx=x+30+j*44;s+=`<circle cx="${cx}" cy="${my}" r="17" fill="#fff" stroke="#0b57d0" stroke-width="3"/><text x="${cx}" y="${my+7}" text-anchor="middle" font-weight="700">${a[0]+1}</text>`})}
+ s+=`<rect x="2" y="212" width="636" height="46" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/><text x="16" y="242">Both: decision trees, random forests, boosting</text>`;
+ $("map").innerHTML=s}
+function score(){const ok=res.filter(r=>r.ok),fast=ok.filter(r=>r.sec<=5).length;return `${ok.length} right of ${res.length}, ${fast} of them within five seconds.`}
+function show(){map();$("card").innerHTML=i<0?"Press Start. A problem appears here, and the clock starts.":i<P.length?`<b>Problem ${i+1} of ${P.length}.</b> ${P[i][0]}`:"<b>All nine are on the map.</b> Press Start to race again.";
+ $("out").innerHTML=res.length?(i>=P.length?"<b>Your score:</b> ":"So far: ")+score():"";
+ document.querySelectorAll("[data-pick]").forEach(b=>b.disabled=i<0||i>=P.length);t0=performance.now()}
+$("start").onclick=()=>{i=0;res=[];$("say").textContent="";show()};
+document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{if(i<0||i>=P.length)return;const sec=(performance.now()-t0)/1000,p=P[i],ok=b.dataset.pick==p[1];res.push({ok,sec});
+ $("say").innerHTML=`Problem ${i+1}: ${ok?"right":"not quite"}, it is ${PLACE[p[1]]}${ok?"":", not "+PLACE[b.dataset.pick]}. ${p[2]} (${sec.toFixed(1)} seconds)`;i++;show()});
+i=-1;res=[];show();
+
+/* step 2: the shelter */
+const Q={q1:["cls","Adopted or not is a category, and the past files have the answers."],q2:["reg","Days are a number."],q3:["clu","Nobody has sorted the adopters, so the groups have to be discovered. Classification would need groups already named in past records."],
+ q4:["semi","Only 40 files have an answer and the rest have none: a few answers, lots without."],q5:["reg","A count of people is a number, and past Saturdays have their counts."],q6:["cls","The tricky one. It has numbers in it, but the answer you want is yes or no: a category. Look at the answer, not at the question."]};
+Object.keys(Q).forEach(q=>$(q).innerHTML='<option value="">choose</option>'+Object.keys(PLACE).map(k=>`<option value="${k}">${PLACE[k]}</option>`).join(""));
+$("qcheck").onclick=()=>{const k=Object.keys(Q),left=k.filter(q=>!$(q).value),bad=k.filter(q=>$(q).value&&$(q).value!=Q[q][0]);
+ $("qsay").innerHTML=left.length?"Choose a place for all six first.":`${6-bad.length} of 6 right.`+bad.map(q=>`<br>Question ${"abcdef"[q[1]-1]} is ${PLACE[Q[q][0]]}: ${Q[q][1]}`).join("")};
+const V={train:"Both models studied the training data, so the one that memorized it best would win. Use examples they never trained on.",val:"Yes. Validation data is held back from training, just for choosing. Then use the test set once, on the winner.",test:"Then the test set helped you choose, and it is no longer a fair surprise. Keep it locked until the very end."};
+$("vcheck").onclick=()=>{$("vsay").textContent=V[$("vpick").value]||"Choose an answer first."};
+</script>
 </body></html>

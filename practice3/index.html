@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice 3: Predicting player rankings with a random forest · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice 3: Predicting player rankings with a random forest</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,100 +16,119 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Practice 3: Predicting player rankings with a random forest</h1>
-<p class="meta">About 35 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>The forest itself is one line of code. The real work is around it: look at your data, keep out leaks, and compare with something simpler.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Step 1 needs no code. Step 2 is the script from the video. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(4 minutes)</span></h2>
+<p>These are the video's 6,000 players from sixty matches of a battle-royale game. (The matches are made up.) A finish of 0 means first out, 1 means the winner, and in a match of 100 players one place is about 0.01. Clean the data, pick the clues, and grow the forest. It learns from 80% of the players and is scored on the 20% locked away, with the video's settings. The results were worked out beforehand with the same script as in the notebook.</p>
+<p>Keep an eye on the player in row 3 of the table: 0 km walked, 0 km driven, 9 items found, 3 healings, 4 knockouts, 27.4 minutes survived.</p>
+<p class="ctl"><b>Clean:</b> the 18 odd rows, with knockouts but no movement at all, are <button id="rm" aria-pressed="true">removed</button> <button id="kp" aria-pressed="false">kept</button></p>
+<p class="ctl"><b>Clues</b><br>
+<label><input type="checkbox" data-i="0" checked> moved_km, km walked plus km driven</label><br>
+<label><input type="checkbox" data-i="1" checked> items_found</label><br>
+<label><input type="checkbox" data-i="2" checked> healing_used</label><br>
+<label><input type="checkbox" data-i="3" checked> knockouts</label><br>
+<label><input type="checkbox" data-i="4"> minutes_survived</label></p>
+<p class="ctl"><b>Trees:</b> <button data-t="10" aria-pressed="false">10</button> <button data-t="100" aria-pressed="true">100</button> <button data-t="500" aria-pressed="false">500</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="miss" viewBox="0 0 640 300" role="img" aria-label="Bars of the average miss: the lazy guess, one deep tree, and your forest"></svg>
+<svg id="rank" viewBox="0 0 640 300" role="img" aria-label="The forest's ranking: each chosen clue's share of the credit"></svg>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>Load and look: read the table, look at the rows, and remove the impossible ones. Knockouts without moving at all usually mean cheating software or a glitch, and left in, they teach the forest that standing still can win a match.</li>
-<li>Pick the features: build your clues, and leave out anything that gives the answer away. Minutes survived is a leak: sorted within a match, it is the finishing order. A leak contains the answer. A good clue only hints at it.</li>
-<li>Split: eighty percent to learn from, twenty percent locked away. A fixed <code>random_state</code> gives everyone the same split.</li>
-<li>Train and score: a forest for a number takes the average of its trees' answers. Score it with the average miss, next to a lazy guess and one tree. In a 100-player match, one place is about 0.01.</li>
-<li>Read: the ranking shows what helped the forest predict, not what causes a win. Players who last longer simply have more time to move and to heal.</li>
+<li>Odd rows removed, the four clues, 100 trees: the video's forest. How far off is it, next to the simpler guesses? Which clue gets the most credit?<details><summary>What you should see</summary><div><p>0.08, about 8 places off. The lazy guess, 0.5 for everyone, is 0.255, about 25 places. One deep tree is 0.101, about 10. moved_km gets 0.55 of the credit, then healing_used 0.3, knockouts 0.09, items_found 0.05. That shows what helped to predict, not what causes a win: players who last longer have more time to move and to heal.</p></div></details></li>
+<li>Now tick minutes_survived.<details><summary>What you should see</summary><div><p>0.013, about one place off. Too good to be true: sort one match by minutes survived and you have the finishing order. While a match is still running, nobody knows it. When a score is too good to be true, look for the leak.</p></div></details></li>
+<li>Untick minutes_survived, then keep the odd rows. Where does the forest put the player in row 3?<details><summary>What you should see</summary><div><p>With the odd rows removed, at 0.37, below the middle. With them kept, at 0.83, near the top. Eighteen rows out of 6,000 teach the forest that standing still can win a match.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>finish</strong>: where a player ended up; 0 is first out, 1 is the winner.</li>
-<li><strong>odd row</strong> (outlier): a row that cannot be true, like knockouts without moving.</li>
-<li><strong>leak</strong>: a column that contains the answer, so it is not known in time.</li>
-<li><strong>average miss</strong> (mean absolute error): the average gap between the guess and the truth.</li>
-<li><strong>regressor</strong>: a model that predicts a number.</li>
-<li><strong>lazy guess</strong> (baseline): the same answer for everyone, here always 0.5.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. A friend trains a forest on his own matches. It is off by less than one place, on average. What should he check first?</h3><details><summary>Show the answer</summary><div><p>Whether one of his clues gives the answer away, like minutes survived. A score that good usually means a leak. It is not a sign of a great forest.</p></div></details>
+<h3>2. moved_km tops the forest's ranking. Should players keep walking to win?</h3><details><summary>Show the answer</summary><div><p>No. The ranking shows what was useful for predicting, not what causes a win. Players who last longer have more time to move, so through moved_km the forest is partly reading the clock.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. A row shows 0 km walked, 0 km driven and 4 knockouts. Keep it or remove it?</h3>
-<details><summary>Show answer</summary><div><p>Remove it. You cannot put four players out of the game without moving, so it is cheating software or a glitch. Left in, it teaches the forest that standing still can win.</p>
-</div></details>
-<h3>2. Another row shows 0 km moved and 0 knockouts. Keep it or remove it?</h3>
-<details><summary>Show answer</summary><div><p>Keep it. That player could have been out the moment they landed. Only the combination of knockouts and no movement at all is impossible.</p>
-</div></details>
-<h3>3. Is predicting a player's finish a job for categories or for a number, and which forest fits?</h3>
-<ul>
-<li>A) Categories, so <code>RandomForestClassifier</code>, which lets its trees vote</li>
-<li>B) A number, so <code>RandomForestRegressor</code>, which averages its trees' answers</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) A number, so <code>RandomForestRegressor</code>, which averages its trees' answers. The finish runs from 0 to 1, and &quot;regressor&quot; means it predicts a number.</p>
-</div></details>
-<h3>4. Which of these columns is a leak?</h3>
-<ul>
-<li>A) Knockouts</li>
-<li>B) Minutes survived</li>
-<li>C) Kilometres moved</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Minutes survived. Sort one match's players by it and you have the finishing order, which nobody knows while the match is running. Kilometres moved grows with time too, but two players out in the same minute can have moved very different distances: it only hints at the answer.</p>
-</div></details>
-<h3>5. A forest's average miss is 0.06 in 100-player matches. About how many places off is that?</h3>
-<details><summary>Show answer</summary><div><p>About six places. One place is about 0.01, so 0.06 is about six.</p>
-</div></details>
-<h3>6. Why also score a lazy guess that says 0.5 for every player?</h3>
-<details><summary>Show answer</summary><div><p>It shows what a model with no clues at all would score: in the notebook about 0.25, some 25 places off. A score means little on its own; next to the lazy guess and one tree, you can see what the forest really adds.</p>
-</div></details>
-<h3>7. In the video, moved tops the forest's ranking. Should players just keep walking?</h3>
-<ul>
-<li>A) Yes, the ranking shows what makes you win</li>
-<li>B) No, the ranking shows what was useful for predicting, not what causes a win</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) No, the ranking shows what was useful for predicting, not what causes a win. Players who last longer simply have more time to move, so through moved the forest is partly reading the clock.</p>
-</div></details>
-<h3>8. Mia's nephew trains a forest on his own matches. It is off by less than one place on average. What should he check first?</h3>
-<details><summary>Show answer</summary><div><p>Whether one of his clues gives the answer away. A score that good usually means a leak, like minutes survived. When it is too good to be true, look for the leak.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. Three test players finished at 0.9, 0.5 and 0.2. The forest guessed 0.8, 0.6 and 0.2. What is the average miss, and about how many places is that?</h3>
-<details><summary>Show answer</summary><div><p>The misses are 0.1, 0.1 and 0. Their average is 0.2 / 3, about 0.067. That is about seven places in a 100-player match.</p>
-</div></details>
-<h3>2. One player survived 20 minutes and walked 18 km. Another survived 30 minutes and walked 2 km. What are their walking speeds in km per hour, and is either row impossible?</h3>
-<details><summary>Show answer</summary><div><p>20 minutes is a third of an hour: 18 / (1/3) = 54 km an hour, impossible on foot, so the row goes. 30 minutes is half an hour: 2 / 0.5 = 4 km an hour, a normal walk.</p>
-</div></details>
-<h3>3. In match 1, four players moved 1, 4, 2 and 3 km. In match 2, two players moved 4 and 5 km. Give each player their rank within the match, as a share. What does the 4 km player get in each match?</h3>
-<details><summary>Show answer</summary><div><p>Match 1: 0.25, 1.0, 0.5 and 0.75. Match 2: 0.5 and 1.0. So 4 km scores 1.0 in match 1, the furthest of all, and only 0.5 in match 2. The same distance, a different meaning.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook makes up its own 120 matches of a battle-royale game, 12,000 players, with 40 impossible rows planted on purpose. The steps are the video's: load, clean, pick, split, train, score, read. The table is larger than the video's, so the scores differ a little, and you go one step further: you build a new clue and test the ranking.</p>
+<h2>Step 2. Run the script <span class="meta">(15 minutes)</span></h2>
+<p>The notebook fetches the same matches as in the video, then runs the script from the video, with a plain comment on every line. You get the video's numbers: 6,000 rows, 18 odd ones, 0.08 for the forest, 0.255 for the lazy guess, 0.101 for one deep tree, and the ranking.</p>
+<p>Then four small experiments. Each one changes one thing. Guess first, then run.</p>
 <ol>
-<li><strong>Load and look.</strong> A summary, and a chart of who moves how far.</li>
-<li><strong>Clean it with logic.</strong> Three checks for rows that cannot be true.</li>
-<li><strong>Build a clue and split.</strong> Compare each player with the others in the same match.</li>
-<li><strong>Train and score.</strong> A lazy guess, one tree, the video's clues, and the new clue.</li>
-<li><strong>Read the ranking, then test it.</strong> Take clues away one at a time and see what the forest really needs.</li>
-<li><strong>Your turn, build your own clue.</strong> Can you beat the forest?</li>
+<li>Let minutes_survived in. How far off is the forest now?</li>
+<li>10 trees, then 500. What changes more, the score or the time?</li>
+<li>Keep the 18 odd rows. Where does the forest put a player who never moved?</li>
+<li>Take moved_km out. Which clue takes the top of the ranking?</li>
 </ol>
+<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/practice3/practice3_practice.ipynb">Open in Google Colab</a> <a class="btn" href="practice3_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/practice3/practice3_practice.ipynb">Open in Google Colab</a><a class="btn" href="practice3_practice.ipynb" download>Download the notebook</a><a class="btn" href="practice3_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>If a table has a text column, such as a game mode (solo, duo, squad), <code>pd.get_dummies(table, columns=[&quot;mode&quot;])</code> turns it into one 0/1 column per mode, so the model does not read an order into 1, 2 and 3. The video's table had no such column.</li>
-<li>Real game tables can have millions of rows. A common trick is to train on a random sample first, for example <code>players.sample(n=100000, random_state=0)</code>, and only use everything at the end. The video did not cover it.</li>
-<li>Gradient boosting libraries such as LightGBM (<code>LGBMRegressor</code>) often score better on tables like this one. They need an extra install, and the video did not cover them.</li>
-</ul>
+<p class="how"><b>You just grew a forest and checked it against simpler guesses.</b> The forest itself is one line of code. The real work is around it: look at your data, keep out leaks, and compare with something simpler.</p>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h2>Step 3. Go deeper <span class="meta">(optional, about 10 minutes)</span></h2>
+<p>The second half of the notebook, under "Going further (optional)", has two harder tasks. You build an extra clue, each player's km compared with the others in the same match, and test it fairly against a column of random numbers. Then you take one clue away at a time, to see which clues the forest really needs. Skip it if you like, you can still follow the next lesson.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* T.c (odd rows removed) and T.k (kept): lazy = [average miss, places] of 0.5 for everyone; tree[mask-1] = the same for one deep tree;
+   f[trees][mask-1] = [average miss, places, guess for the player in row 3, then each chosen clue's share]. bit i of mask = clue i.
+   Worked out once by make_table.py with the notebook's data and settings. */
+const T={"c":{"lazy":[0.255,25],"tree":[[0.107,11],[0.184,18],[0.124,12],[0.133,13],[0.098,10],[0.12,12],[0.103,10],[0.186,19],[0.105,10],[0.148,15],[0.113,11],[0.121,12],[0.095,9],[0.115,12],[0.101,10],[0.011,1],[0.015,1],[0.014,1],[0.015,1],[0.013,1],[0.015,1],[0.015,1],[0.015,2],[0.012,1],[0.015,1],[0.014,1],[0.014,1],[0.013,1],[0.015,1],[0.015,1],[0.015,1]],"f":{"10":[[0.106,11,0.01,1.0],[0.184,18,0.67,1.0],[0.112,11,0.01,0.94,0.06],[0.132,13,0.62,1.0],[0.09,9,0.02,0.86,0.14],[0.12,12,0.66,0.16,0.84],[0.088,9,0.14,0.68,0.06,0.26],[0.186,19,0.89,1.0],[0.1,10,0.01,0.96,0.04],[0.148,15,0.87,0.4,0.6],[0.096,10,0.2,0.8,0.06,0.14],[0.121,12,0.81,0.92,0.08],[0.085,8,0.13,0.69,0.28,0.02],[0.113,11,0.75,0.18,0.66,0.16],[0.082,8,0.29,0.69,0.05,0.14,0.13],[0.011,1,0.94,1.0],[0.013,1,0.95,0.0,1.0],[0.013,1,0.94,0.0,1.0],[0.012,1,0.71,0.32,0.0,0.68],[0.012,1,0.95,0.0,1.0],[0.013,1,0.75,0.3,0.03,0.68],[0.012,1,0.95,0.03,0.24,0.72],[0.013,1,0.75,0.3,0.01,0.04,0.65],[0.012,1,0.94,0.0,1.0],[0.013,1,0.73,0.32,0.0,0.67],[0.012,1,0.94,0.05,0.14,0.8],[0.013,1,0.73,0.31,0.01,0.01,0.67],[0.012,1,0.95,0.25,0.01,0.75],[0.013,1,0.78,0.31,0.05,0.0,0.64],[0.013,1,0.95,0.05,0.15,0.05,0.75],[0.015,1,0.92,0.18,0.01,0.18,0.08,0.54]],"100":[[0.106,11,0.01,1.0],[0.184,18,0.66,1.0],[0.11,11,0.01,0.94,0.06],[0.133,13,0.62,1.0],[0.089,9,0.02,0.86,0.14],[0.12,12,0.66,0.15,0.85],[0.086,9,0.16,0.67,0.05,0.28],[0.186,19,0.89,1.0],[0.1,10,0.01,0.96,0.04],[0.148,15,0.87,0.38,0.62],[0.095,9,0.19,0.77,0.07,0.15],[0.121,12,0.83,0.92,0.08],[0.084,8,0.2,0.68,0.3,0.03],[0.113,11,0.75,0.15,0.68,0.17],[0.08,8,0.37,0.55,0.05,0.3,0.09],[0.011,1,0.93,1.0],[0.012,1,0.95,0.0,1.0],[0.013,1,0.95,0.0,1.0],[0.012,1,0.76,0.29,0.0,0.7],[0.012,1,0.94,0.0,1.0],[0.012,1,0.78,0.28,0.02,0.7],[0.012,1,0.95,0.02,0.23,0.74],[0.012,1,0.82,0.25,0.01,0.12,0.63],[0.012,1,0.94,0.0,1.0],[0.012,1,0.76,0.3,0.0,0.7],[0.012,1,0.93,0.04,0.14,0.82],[0.012,1,0.76,0.27,0.01,0.07,0.65],[0.012,1,0.94,0.25,0.01,0.75],[0.012,1,0.8,0.25,0.13,0.0,0.61],[0.012,1,0.95,0.03,0.23,0.06,0.68],[0.013,1,0.79,0.23,0.02,0.16,0.05,0.55]],"500":[[0.106,11,0.01,1.0],[0.184,18,0.66,1.0],[0.11,11,0.01,0.94,0.06],[0.133,13,0.62,1.0],[0.089,9,0.02,0.86,0.14],[0.12,12,0.66,0.15,0.85],[0.085,9,0.15,0.68,0.05,0.27],[0.186,19,0.89,1.0],[0.1,10,0.01,0.96,0.04],[0.148,15,0.87,0.37,0.63],[0.095,9,0.18,0.78,0.07,0.15],[0.121,12,0.82,0.92,0.08],[0.084,8,0.19,0.69,0.28,0.03],[0.113,11,0.74,0.15,0.66,0.19],[0.08,8,0.33,0.55,0.06,0.3,0.09],[0.011,1,0.93,1.0],[0.012,1,0.94,0.0,1.0],[0.013,1,0.94,0.0,1.0],[0.012,1,0.79,0.27,0.0,0.73],[0.012,1,0.94,0.0,1.0],[0.012,1,0.81,0.26,0.02,0.72],[0.012,1,0.95,0.02,0.22,0.77],[0.012,1,0.8,0.25,0.01,0.11,0.63],[0.012,1,0.93,0.0,1.0],[0.012,1,0.8,0.27,0.0,0.73],[0.012,1,0.93,0.03,0.13,0.84],[0.012,1,0.78,0.26,0.01,0.06,0.66],[0.012,1,0.94,0.22,0.01,0.77],[0.012,1,0.81,0.25,0.12,0.0,0.63],[0.012,1,0.94,0.03,0.22,0.06,0.69],[0.013,1,0.78,0.26,0.02,0.15,0.04,0.54]]}},"k":{"lazy":[0.257,26],"tree":[[0.107,11],[0.182,18],[0.119,12],[0.131,13],[0.096,10],[0.117,12],[0.103,10],[0.188,19],[0.104,10],[0.148,15],[0.11,11],[0.119,12],[0.093,9],[0.114,11],[0.098,10],[0.012,1],[0.015,2],[0.014,1],[0.015,2],[0.013,1],[0.015,2],[0.015,1],[0.015,1],[0.013,1],[0.015,2],[0.015,1],[0.015,2],[0.014,1],[0.015,2],[0.016,2],[0.015,2]],"f":{"10":[[0.107,11,0.13,1.0],[0.182,18,0.66,1.0],[0.106,11,0.89,0.93,0.07],[0.131,13,0.62,1.0],[0.089,9,0.68,0.85,0.15],[0.117,12,0.66,0.14,0.86],[0.086,9,0.7,0.68,0.05,0.27],[0.188,19,0.88,1.0],[0.098,10,0.86,0.94,0.06],[0.148,15,0.86,0.36,0.64],[0.094,9,0.86,0.79,0.06,0.15],[0.119,12,0.83,0.92,0.08],[0.083,8,0.74,0.7,0.27,0.03],[0.112,11,0.78,0.16,0.67,0.17],[0.079,8,0.85,0.68,0.05,0.13,0.14],[0.012,1,0.92,1.0],[0.013,1,0.94,0.0,1.0],[0.013,1,0.94,0.0,1.0],[0.013,1,0.94,0.31,0.0,0.69],[0.012,1,0.93,0.0,1.0],[0.013,1,0.92,0.29,0.01,0.7],[0.013,1,0.94,0.03,0.23,0.73],[0.014,1,0.9,0.3,0.01,0.03,0.66],[0.013,1,0.93,0.0,1.0],[0.013,1,0.91,0.3,0.01,0.7],[0.013,1,0.93,0.06,0.14,0.8],[0.013,1,0.93,0.3,0.02,0.02,0.66],[0.013,1,0.94,0.26,0.0,0.73],[0.013,1,0.9,0.29,0.03,0.0,0.68],[0.013,1,0.93,0.02,0.13,0.08,0.77],[0.014,1,0.91,0.16,0.02,0.2,0.08,0.55]],"100":[[0.107,11,0.14,1.0],[0.182,18,0.66,1.0],[0.105,10,0.88,0.93,0.07],[0.131,13,0.62,1.0],[0.087,9,0.78,0.85,0.15],[0.117,12,0.67,0.14,0.86],[0.083,8,0.77,0.65,0.06,0.29],[0.188,19,0.88,1.0],[0.097,10,0.85,0.93,0.07],[0.148,15,0.86,0.37,0.63],[0.092,9,0.89,0.76,0.08,0.16],[0.119,12,0.84,0.92,0.08],[0.081,8,0.8,0.67,0.3,0.03],[0.111,11,0.8,0.14,0.69,0.17],[0.077,8,0.83,0.54,0.06,0.3,0.1],[0.012,1,0.93,1.0],[0.013,1,0.93,0.0,1.0],[0.012,1,0.94,0.0,1.0],[0.012,1,0.93,0.29,0.0,0.7],[0.012,1,0.94,0.0,1.0],[0.012,1,0.92,0.28,0.02,0.7],[0.012,1,0.94,0.02,0.23,0.74],[0.012,1,0.91,0.25,0.01,0.12,0.62],[0.013,1,0.93,0.0,1.0],[0.012,1,0.92,0.29,0.01,0.7],[0.012,1,0.93,0.04,0.14,0.82],[0.012,1,0.93,0.26,0.01,0.08,0.65],[0.012,1,0.93,0.25,0.0,0.75],[0.012,1,0.92,0.25,0.12,0.0,0.62],[0.012,1,0.94,0.03,0.23,0.06,0.68],[0.013,1,0.91,0.23,0.02,0.16,0.05,0.55]],"500":[[0.107,11,0.14,1.0],[0.182,18,0.66,1.0],[0.104,10,0.88,0.93,0.07],[0.131,13,0.63,1.0],[0.087,9,0.76,0.85,0.15],[0.117,12,0.67,0.14,0.86],[0.082,8,0.76,0.66,0.05,0.28],[0.188,19,0.88,1.0],[0.097,10,0.85,0.93,0.07],[0.148,15,0.86,0.37,0.63],[0.092,9,0.89,0.76,0.07,0.16],[0.119,12,0.84,0.92,0.08],[0.081,8,0.81,0.68,0.29,0.04],[0.111,11,0.8,0.14,0.66,0.19],[0.077,8,0.81,0.54,0.06,0.3,0.1],[0.012,1,0.93,1.0],[0.013,1,0.93,0.0,1.0],[0.012,1,0.94,0.0,1.0],[0.012,1,0.93,0.27,0.0,0.73],[0.012,1,0.94,0.0,1.0],[0.012,1,0.92,0.26,0.02,0.72],[0.012,1,0.94,0.02,0.21,0.77],[0.012,1,0.92,0.24,0.01,0.11,0.63],[0.013,1,0.93,0.0,1.0],[0.012,1,0.93,0.27,0.0,0.73],[0.012,1,0.93,0.03,0.13,0.84],[0.012,1,0.93,0.26,0.02,0.07,0.66],[0.012,1,0.93,0.22,0.01,0.77],[0.012,1,0.92,0.24,0.12,0.0,0.64],[0.012,1,0.93,0.03,0.21,0.06,0.7],[0.013,1,0.92,0.25,0.02,0.15,0.04,0.54]]}}};
+const CL=["moved_km","items_found","healing_used","knockouts","minutes_survived"];
+let tr="100",kp=false;
+const boxes=[...document.querySelectorAll("[data-i]")],tb=[...document.querySelectorAll("[data-t]")];
+const pl=n=>`about ${n} place${n==1?"":"s"}`,fm=v=>v.toLocaleString("en-US");
+function draw(){
+ let mask=0;boxes.forEach(b=>{if(b.checked)mask|=1<<+b.dataset.i});
+ const D=T[kp?"k":"c"],chosen=CL.filter((c,i)=>mask>>i&1);
+ $("rm").setAttribute("aria-pressed",!kp);$("kp").setAttribute("aria-pressed",kp);tb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==tr));
+ const head=`${fm(kp?6000:5982)} players, ${chosen.length} clue${chosen.length==1?"":"s"}, ${tr} trees. `;
+ const rows=[["Lazy guess: 0.5 for everyone",D.lazy[0],"#888"]];
+ if(!mask){$("out").innerHTML=head+"Tick at least one clue to grow a forest.";}
+ else{
+  const F=D.f[tr][mask-1],t=D.tree[mask-1];
+  rows.push(["One deep tree",t[0],"#888"],["Your forest",F[0],COL[0]]);
+  $("out").innerHTML=head+`<b>Average miss: ${F[0]}, ${pl(F[1])} off.</b> Lazy guess: ${D.lazy[0]}, ${pl(D.lazy[1])}. One deep tree: ${t[0]}, ${pl(t[1])}. The forest puts the player in row 3 at ${F[2].toFixed(2)}.`+(chosen.length==1?" With one clue, every question uses that clue.":"");
+ }
+ const X=v=>20+v/0.3*580;let s="";
+ for(let v=0;v<=0.3001;v+=0.1)s+=`<path d="M${X(v)} 30V230" stroke="#eee"/><text x="${X(v)}" y="256" text-anchor="middle">${+v.toFixed(1)}</text>`;
+ s+=`<text x="${X(0.15)}" y="290" text-anchor="middle">average miss (0.01 is about one place)</text>`;
+ rows.forEach((r,i)=>{const y=12+i*72,w=X(r[1])-X(0);
+  s+=`<text x="20" y="${y+18}" ${i==2?'font-weight="700"':""}>${r[0]}</text><rect x="20" y="${y+28}" width="${Math.max(w,2)}" height="26" fill="${r[2]}"/><text x="${X(r[1])+8}" y="${y+48}">${r[1]}</text>`});
+ $("miss").innerHTML=s;
+ let q="";
+ if(mask){const F=D.f[tr][mask-1],h=58+chosen.length*52;
+  $("rank").setAttribute("viewBox",`0 0 640 ${h}`);
+  q=`<text x="20" y="40" font-weight="700">Each clue's share of the credit</text>`;
+  chosen.forEach((c,i)=>{const y=58+i*52,sh=F[3+i];
+   q+=`<text x="20" y="${y+18}">${c}</text><rect x="240" y="${y}" width="${Math.max(sh*320,2)}" height="26" fill="${COL[0]}"/><text x="${248+sh*320}" y="${y+20}">${sh}</text>`});
+ }else $("rank").setAttribute("viewBox","0 0 640 40");
+ $("rank").innerHTML=q;
+}
+boxes.forEach(b=>b.onchange=draw);tb.forEach(b=>b.onclick=()=>{tr=b.dataset.t;draw()});
+$("rm").onclick=()=>{kp=false;draw()};$("kp").onclick=()=>{kp=true;draw()};
+draw();
+</script>
 </body></html>

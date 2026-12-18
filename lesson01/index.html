@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 1 practice: What AI really is · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 1 practice: What AI really is</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,109 +16,136 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 1 practice: What AI really is</h1>
-<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>AI is the goal, and learning from data is the main road there: instead of typing rules, you hand the machine examples and let it work out its own.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 11 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(4 minutes)</span></h2>
+<p>Last week the spammers wrote "4U", so you wrote one rule: block "4u". A filter studied the same marked mail. Play three days. After each day you may add a rule for the next day. The filter needs nothing from you: each night it studies the mail people have marked.</p>
+<p id="rules"></p>
+<p class="ctl"><label>Block emails that contain: <input id="rule" type="text" autocomplete="off" autocapitalize="off"></label> <button id="add">Add rule</button></p>
+<p id="say" class="say" aria-live="polite"></p>
+<p class="ctl"><button id="next">Next day</button> <button id="again">Start again</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<div id="mail"></div>
+<p id="signs"></p>
+<p class="meta">How it decides: every word it knows votes for the pile, spam or normal, where it turned up more often.</p>
+<details><summary>Last week's spam, which you both studied</summary><div><p>"Cheap watches, just 4U". "Win new phones 4U, reply now". "Hot deals 4U, click here". And three normal emails.</p></div></details>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>AI means getting a machine to do things that look smart, like seeing, talking and making decisions. AI is the goal.</li>
-<li>Machine learning flips the old way. Instead of typing rules, you hand the machine examples (the data), it works out its own rule of thumb (the model), and working it out is training.</li>
-<li>Learning from data wins when there are too many rules to write, when the world keeps changing, and when there are plenty of examples. When rules can't keep up, let the machine learn.</li>
-<li>Deep learning sits inside machine learning. It stacks tiny calculations in many layers, and the layers find the features by themselves: edges first, then parts, then the whole car.</li>
-<li>AI took off now because three things arrived together: data from the internet, better algorithms, and computing power from graphics chips that do thousands of small sums at once.</li>
+<li>Play the three days. Each night, add a rule for the spelling that got through. Who wins?<details><summary>What you should see</summary><div><p>Day 1 brings "For U". You add "for u", and day 2 brings "F0R U". Your rules are always one day late: 3 of 9 caught, and "Is there room for us on Friday?" blocked. The filter catches 7 of 9 and blocks nothing.</p></div></details></li>
+<li>On day 2, look inside the filter. Which sign of spam will help against "F0R U"?<details><summary>What you should see</summary><div><p>A lonely "u". People reported the "For U" emails, and the filter worked out by itself that "u" points to spam. "Garden chairs F0R U" has no other word it knew, and it was caught anyway.</p></div></details></li>
+<li>Start again. Can any rules you like beat the filter?<details><summary>What you should see</summary><div><p>No. Day 1 is lost before you see "For U", so rules catch at most 6 of 9. Typing "for u" and "f0r u" early gets those 6, but only because the video told you what comes next. The rule "u" also gets 6, and blocks 5 normal emails.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>data</strong>: the examples you hand the machine, such as emails people marked as spam.</li>
-<li><strong>model</strong>: the rule of thumb the machine works out from the data.</li>
-<li><strong>training</strong>: the working out. Data goes in, a model comes out.</li>
-<li><strong>feature</strong>: a clue the model looks at, such as a word in an email or the wheels on a car.</li>
-<li><strong>narrow AI</strong>: a system that does one job well, like playing chess, and nothing else.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. AI, machine learning and deep learning are three circles. Which one contains the other two?</h3><p>A) Machine learning<br>B) Deep learning<br>C) AI</p><details><summary>Show the answer</summary><div><p>C) AI. AI is the goal and machine learning is the main road there. Deep learning sits inside machine learning.</p></div></details>
+<h3>2. People click "Report spam". Are they writing rules?</h3><details><summary>Show the answer</summary><div><p>No. They give examples, not reasons. The filter works out the why, and when the spammers switch again, it learns again.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. AI, machine learning and deep learning are three circles. Which one contains the other two?</h3>
-<ul>
-<li>A) Machine learning</li>
-<li>B) Deep learning</li>
-<li>C) AI</li>
-</ul>
-<details><summary>Show answer</summary><div><p>C) AI. AI is the goal. Machine learning sits inside it as the main road there, and deep learning sits inside machine learning.</p>
-</div></details>
-<h3>2. Your filter blocks every email with &quot;4U&quot;. The spammers start writing &quot;For U&quot;. What has to happen next?</h3>
-<ul>
-<li>A) The filter notices the change and fixes itself</li>
-<li>B) A person spots the new spelling and types another rule</li>
-<li>C) Nothing, because &quot;For U&quot; contains &quot;4U&quot;</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) A person spots the new spelling and types another rule. Typed rules never change by themselves. Then the spammers write &quot;F0R U&quot; and you are back on the treadmill.</p>
-</div></details>
-<h3>3. &quot;Data goes in, a model comes out, and that whole process is training.&quot; In a spam filter, what is the data and what is the model?</h3>
-<details><summary>Show answer</summary><div><p>The data is the emails people marked as spam or normal. The model is the rule of thumb the filter works out from them, for example &quot;For U&quot; means spam.</p>
-</div></details>
-<h3>4. People click &quot;Report spam&quot; on the new &quot;For U&quot; emails. Are they writing rules?</h3>
-<ul>
-<li>A) Yes, each click adds a rule</li>
-<li>B) No, they give examples, not reasons</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) No, they give examples, not reasons. Nobody tells the filter why an email is spam. It works out the why from the examples, and when the spammers switch again, it learns again.</p>
-</div></details>
-<h3>5. Which job is better done by learning from data?</h3>
-<ul>
-<li>A) Adding up a library's late fees: the same fee per day, for years</li>
-<li>B) Catching stolen card payments at a bank</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Catching stolen card payments. The thieves keep changing their tricks and there are millions of past payments to learn from. A fixed fee is one rule that never changes, so typing it in is easier.</p>
-</div></details>
-<h3>6. Your phone unlocks when it sees your face. What is the smallest circle that fits?</h3>
-<ul>
-<li>A) AI only</li>
-<li>B) Machine learning, but not deep learning</li>
-<li>C) Deep learning</li>
-</ul>
-<details><summary>Show answer</summary><div><p>C) Deep learning, so technically all three. Finding a face in a picture is the kind of job where layers find the features by themselves.</p>
-</div></details>
-<h3>7. A model has to spot cars in photos. Who picks the features in classic machine learning, and who picks them in deep learning?</h3>
-<details><summary>Show answer</summary><div><p>In classic machine learning a person picks them, such as wheels and windows. In deep learning the network finds them itself: the first layer finds edges and colors, the middle layers find parts, the deepest layers find the whole car.</p>
-</div></details>
-<h3>8. IBM's Deep Blue beat the world chess champion in 1997. Could it also filter your spam?</h3>
-<ul>
-<li>A) Yes, it was a powerful AI</li>
-<li>B) No, it could only play chess</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) No, it could only play chess. Every AI we have today is narrow: it does one job. The robot that can do everything exists only in films.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. Put these in order: deep learning wins a big image contest, &quot;can machines think?&quot;, ChatGPT arrives, a computer beats the world chess champion, two AI winters.</h3>
-<details><summary>Show answer</summary><div><p>&quot;Can machines think?&quot; in the 1950s, then two AI winters of big promises and weak computers, then the chess win in 1997, then the image contest in 2012, then ChatGPT in late 2022.</p>
-</div></details>
-<h3>2. Rules or learning? (a) A shop gives a 10 percent discount to everyone over 65. (b) A music app guesses which new song you will like. (c) A bank checks a card payment for a coffee in Lisbon, far from where Mia usually pays.</h3>
-<details><summary>Show answer</summary><div><p>(a) Rules: one fixed rule that never changes. (b) Learning: there are millions of plays to learn from and tastes keep changing. (c) Learning: the payment does not fit Mia's usual pattern, the thieves keep changing, and no person could type a rule for every customer.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook replays the video's spam story with a short made-up mailbox: three days of mail, with the spammers writing &quot;4U&quot;, then &quot;For U&quot;, then &quot;F0R U&quot;. You fight them with rules first, then train a real filter in scikit-learn and look inside it.</p>
-<ol>
-<li><strong>Write rules, then watch the spammers switch.</strong> Block &quot;4u&quot; and count what gets through each day.</li>
-<li><strong>Let the machine learn from reported spam.</strong> Train a filter on days 1 and 2 and judge day 3.</li>
-<li><strong>Look inside the filter.</strong> Print the strongest signs of spam, then add the hour each email was sent.</li>
-<li><strong>Many small sums at once.</strong> Add up five million numbers one at a time, then all at once.</li>
-<li><strong>Your turn.</strong> Write your own message and see how sure the filter is.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>You sell headphones online, and some reviews are fake: people are paid to write them. Your staff checked ten reviews by hand. (The numbers are made up.)</p>
+<table><tr><th>Review</th><th class="n">Stars</th><th class="n">Account age, days</th><th>Staff said</th></tr>
+<tr><td>A</td><td class="n">5</td><td class="n">2</td><td>fake</td></tr><tr><td>B</td><td class="n">5</td><td class="n">400</td><td>real</td></tr><tr><td>C</td><td class="n">5</td><td class="n">3</td><td>fake</td></tr><tr><td>D</td><td class="n">5</td><td class="n">250</td><td>real</td></tr><tr><td>E</td><td class="n">1</td><td class="n">90</td><td>real</td></tr><tr><td>F</td><td class="n">5</td><td class="n">1</td><td>fake</td></tr><tr><td>G</td><td class="n">3</td><td class="n">30</td><td>real</td></tr><tr><td>H</td><td class="n">5</td><td class="n">5</td><td>real</td></tr><tr><td>I</td><td class="n">5</td><td class="n">4</td><td>fake</td></tr><tr><td>J</td><td class="n">2</td><td class="n">700</td><td>real</td></tr></table>
+<h3>1. Be the machine: find a rule of thumb in the examples.</h3>
+<p>Idea A: a review is fake if it gives 5 stars. Idea B: it is fake if the account is less than a week old. Count the reviews where each idea agrees with the staff. How many does the better idea get right?</p>
+<p class="ctl"><label>The better idea gets <input id="best" type="number" step="any" inputmode="decimal"></label> of 10 right <button id="best-check">Check</button></p>
+<p id="best-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>Idea B gets <b>9 of 10</b>: only H, a happy customer with a new account, is wrong. Idea A gets 7, because happy real customers give 5 stars too. That is training: examples went in, and a rule of thumb, a model, came out.</p></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson01/lesson01_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson01_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson01_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>The video only described layers. To see them at work, TensorFlow Playground (playground.tensorflow.org) trains a tiny network in your browser. Pick the spiral data, add hidden layers one at a time, and watch the boundary bend. The notebook skips this so it runs with nothing extra.</li>
-<li>The video did not cover how the field started. In 1950 Alan Turing suggested a test: if you chat with something and cannot tell whether it is a machine or a person, call it intelligent. The name &quot;artificial intelligence&quot; comes from a summer meeting at Dartmouth College in 1956.</li>
-<li>No model is right every time. A filter gives the most likely answer, not a certain one (Task 5 prints how sure it is). Its job is to take most of the work off people, not all of it.</li>
-</ul>
+<h3>2. You type idea B in as a rule. Two months later, the staff check four new reviews.</h3>
+<table><tr><th>Review</th><th class="n">Stars</th><th class="n">Account age, days</th><th>Staff said</th></tr>
+<tr><td>K</td><td class="n">4</td><td class="n">300</td><td>fake</td></tr><tr><td>L</td><td class="n">5</td><td class="n">520</td><td>fake</td></tr><tr><td>M</td><td class="n">5</td><td class="n">3</td><td>real</td></tr><tr><td>N</td><td class="n">4</td><td class="n">210</td><td>fake</td></tr></table>
+<p>How many of the three fakes does your rule catch? What now?</p>
+<details><summary>Show the answer</summary><div><p><b>None</b>, and it hides M, a real review. The fakers switched to old accounts. A typed rule waits for someone to notice and write a new one: the treadmill. If the staff keep marking reviews, you can train again, and the model can pick up the new pattern by itself.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. Typed rule, or learn from examples?</h3>
+<p class="ctl"><label>Free shipping on orders over $50: <select id="j1" data-job="Free shipping"><option value="">choose</option><option value="rule">typed rule</option><option value="learn">learn</option></select></label></p>
+<p class="ctl"><label>A "bought here" tag when the writer bought the item from you: <select id="j2" data-job="The bought-here tag"><option value="">choose</option><option value="rule">typed rule</option><option value="learn">learn</option></select></label></p>
+<p class="ctl"><label>Suggest products a shopper may like, from millions of past orders: <select id="j3" data-job="Suggestions"><option value="">choose</option><option value="rule">typed rule</option><option value="learn">learn</option></select></label></p>
+<p class="ctl"><label>Spot fake reviews while the fakers keep changing tricks: <select id="j4" data-job="Fake reviews"><option value="">choose</option><option value="rule">typed rule</option><option value="learn">learn</option></select></label></p>
+<p class="ctl"><button id="jcheck">Check</button></p>
+<p id="jsay" class="say" aria-live="polite"></p>
+
+<h3>4. Your shop is brand new, and the staff have checked only five reviews. Train a model now?</h3>
+<details><summary>Show the answer</summary><div><p>Not yet. Learning needs plenty of examples, and five is not plenty. Start with a person or a typed rule, and keep marking reviews: those marks are the data you will train on later.</p></div></details>
+
+<p class="how"><b>You just found a rule of thumb in examples, and saw where typed rules fall behind.</b> AI is the goal, and learning from data is the main road there.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: the spam story in Python, with a real filter that learns from marked mail, a look inside it, and a race between one sum at a time and many at once. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson01/lesson01_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson01_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+const MAIL=[[0,1,"Cheap watches, just 4U"],[0,0,"See you at the gym at 6"],[0,1,"Win new phones 4U, reply now"],[0,0,"Thanks for calling back"],[0,1,"Hot deals 4U, click here"],[0,0,"Your table is booked for 8"],
+[1,0,"Thanks for lunch on Thursday"],[1,1,"Big savings For U, click now"],[1,0,"Photos from the trip are up"],[1,1,"Sunglasses For U, half price"],[1,0,"Your parcel arrives tomorrow"],[1,1,"Low-cost loans For U, apply today"],
+[2,1,"Garden chairs F0R U"],[2,0,"Is there room for us on Friday?"],[2,1,"Fresh coffee F0R U, today only"],[2,0,"The bus is late again"],[2,1,"Cheap flights F0R U"],[2,0,"Can we meet at 3 instead?"],
+[3,0,"Dinner at our place on Sunday?"],[3,1,"Free concert tickets 4U"],[3,0,"The report is ready for you"],[3,1,"New phones For U, order now"],[3,0,"Happy birthday, see you soon"],[3,1,"Cheap pills F0R U, half price"]];
+const TRICK=["","switch to For U","switch to F0R U, with a zero","mix all three spellings"];
+const words=t=>[...new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))];
+let day,rules,at;
+/* the filter: count how many marked spam and normal emails each word was in, before day d */
+function learn(d){const s={},n={};MAIL.filter(m=>m[0]<d).forEach(m=>words(m[2]).forEach(w=>{const o=m[1]?s:n;o[w]=(o[w]||0)+1}));return{s,n}}
+/* each word votes for the pile it was in more often; more spam votes means the spam folder */
+function judge(k,t){let a=0,b=0;words(t).forEach(w=>{const s=k.s[w]||0,n=k.n[w]||0;if(s>n)a++;else if(n>s)b++});return a>b}
+const ruled=(r,t)=>r.some(x=>t.toLowerCase().includes(x));
+function score(d){const k=learn(d),r=at[d],o={rs:0,rn:0,fs:0,fn:0,rows:""};
+ MAIL.filter(m=>m[0]==d).forEach(m=>{const a=ruled(r,m[2]),b=judge(k,m[2]),c=v=>m[1]?(v?"caught":"<b>missed</b>"):(v?"<b>blocked</b>":"let through");
+  if(m[1]){o.rs+=a;o.fs+=b}else{o.rn+=a;o.fn+=b}
+  o.rows+=`<tr><td>${m[2]}<br><span class="meta">${m[1]?"spam":"normal mail"}</span></td><td>${c(a)}</td><td>${c(b)}</td></tr>`});return o}
+const em=n=>n==1?"1 normal email":n+" normal emails";
+function show(){const o=score(day),k=learn(day);let t={rs:0,rn:0,fs:0,fn:0};for(let d=1;d<=day;d++){const p=score(d);for(const x in t)t[x]+=p[x]}
+ $("rules").innerHTML="<b>Your rules:</b> "+rules.join(", ");
+ let s=`<b>Day ${day} of 3.</b> The spammers ${TRICK[day]}. Your rules caught ${o.rs} of 3 spam and blocked ${em(o.rn)}. The filter caught ${o.fs} of 3 and blocked ${em(o.fn)}.`;
+ if(day==2)s+=` So far: your rules ${t.rs} of ${3*day}, the filter ${t.fs} of ${3*day}.`;
+ else if(day==3){const typed=rules.length-1,w=t.rs>t.fs||(t.rs==t.fs&&t.rn<t.fn)?"Your rules win.":t.rs==t.fs&&t.rn==t.fn?"A draw.":"The filter wins.";
+  s+=`<br><b>After three days:</b> your rules caught ${t.rs} of 9 spam and blocked ${em(t.rn)}, and you typed ${typed} new rule${typed==1?"":"s"}. The filter caught ${t.fs} of 9 and blocked ${em(t.fn)}, and nobody typed anything for it. <b>${w}</b>`}
+ $("out").innerHTML=s;
+ $("mail").innerHTML=`<table><tr><th>Email</th><th>Your rules</th><th>Filter</th></tr>${o.rows}</table>`;
+ const top=Object.keys(k.s).map(w=>[w,(k.s[w]||0)-(k.n[w]||0)]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,4).map(a=>'"'+a[0]+'"');
+ $("signs").innerHTML=`<b>Inside the filter:</b> before day ${day}, its strongest signs of spam were ${top.slice(0,3).join(", ")} and ${top[3]}.`;
+ $("next").disabled=day==3}
+function start(){day=1;rules=["4u"];at={1:["4u"]};$("say").textContent="";show()}
+$("add").onclick=()=>{const r=$("rule").value.toLowerCase().replace(/\s+/g," ").trim();
+ $("say").textContent=!r?"Type some letters first.":rules.includes(r)?"You already have that rule.":day==3?"The three days are over. Press Start again to play with new rules.":(rules.push(r),$("rule").value="",`Added "${r}". It works from day ${day+1}.`);show()};
+$("rule").onkeydown=e=>{if(e.key=="Enter")$("add").click()};
+$("next").onclick=()=>{if(day<3){day++;at[day]=rules.slice();$("say").textContent="";show()}};
+$("again").onclick=start;
+start();
+
+const ANS={j1:"rule",j2:"rule",j3:"learn",j4:"learn"},WHY={j1:"Free shipping is one fixed rule that never changes, so typing it in is easier.",j2:"The shop already knows who bought what. There is nothing to work out.",j3:"There are far too many rules to write, and millions of examples to learn from.",j4:"The fakers keep changing their tricks, as part 2 showed. Rules can't keep up."};
+num("best",[[9,0.01,"Yes, 9 of 10: idea B. Only H, a happy customer with a new account, is sorted wrong."],[7,0.01,"That is idea A. Real customers who are happy give 5 stars too: look at B, D and H."],[10,0.01,"Look again at H: a new account, but the staff said real."]],"Not yet. Go down the table once for each idea, and count the rows where it agrees with the staff.");
+$("jcheck").onclick=()=>{const k=Object.keys(ANS),left=k.filter(i=>!$(i).value),bad=k.filter(i=>$(i).value&&$(i).value!=ANS[i]);
+ $("jsay").innerHTML=left.length?"Choose an answer for all four first.":`${4-bad.length} of 4 right.`+(bad.length?bad.map(i=>`<br>${$(i).dataset.job}: ${WHY[i]}`).join(""):" Fixed jobs you already know suit a typed rule. Too many rules, a changing world and plenty of examples call for learning.")};
+</script>
 </body></html>

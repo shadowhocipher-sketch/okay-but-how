@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 4 practice: KNN, just ask the neighbors · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 4 practice: KNN, just ask the neighbors</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,100 +16,116 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 4 practice: KNN, just ask the neighbors</h1>
-<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>To label something new, find the K most similar examples you know, and go with the majority.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 10 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(3 minutes)</span></h2>
+<p>These are the twelve movies from the video. Tap anywhere to place a new movie, then turn the K dial and watch the vote.</p>
+<p class="ctl"><button data-go="24,16">Rush Hour</button> <button data-go="16,11">Mr. and Mrs. Smith</button> <button data-go="6,37">Next to John Wick</button></p>
+<p class="ctl">K, how many neighbors vote: <button id="less" aria-label="fewer neighbors">&minus;</button> <b id="kv">1</b> <button id="more" aria-label="more neighbors">+</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="map" class="tap" viewBox="0 0 640 540" role="img" aria-label="Map of twelve movies by funny scenes and fights"></svg>
+<p class="key"><span style="color:#b45309">&#9679; comedy</span> &nbsp; <span style="color:#0b57d0">&#9632; action</span> &nbsp; <span style="color:#9d2463">&#9650; romance</span> &nbsp; <b>+ your movie</b></p>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>KNN predicts in five steps: measure the distance from the new example to every example you know, sort them closest first, keep the top K, count the labels, and the most votes wins.</li>
-<li>K is how many neighbors get a vote. The same movie can get a different answer with a different K: for Rush Hour, one neighbor says action and five say comedy.</li>
-<li>Too few neighbors and one odd example decides everything (overfitting). Too many and the biggest group always wins (underfitting).</li>
-<li>You choose K before training. Try a few values, score each one on examples set aside for the tryout, and keep the test set locked until the very end.</li>
-<li>Training does almost nothing: KNN just stores the examples, which is why it is called a lazy learner. All the work happens when a new example arrives, so it suits smaller data with a few good features.</li>
+<li>Rush Hour with K = 1, then K = 5. Does the answer change?<details><summary>What you should see</summary><div><p>K = 1 says action: only Bad Boys votes. K = 5 says comedy, three votes to two. Same movie, different K, different answer.</p></div></details></li>
+<li>Next to John Wick with K = 12. Then put the movie anywhere you like.<details><summary>What you should see</summary><div><p>Always comedy, wherever it sits. All twelve movies vote, and comedies are the biggest group. That is underfitting: too simple to notice anything.</p></div></details></li>
+<li>Mr. and Mrs. Smith with K = 3.<details><summary>What you should see</summary><div><p>One vote each: a tie, even with an odd K, because there are three genres. The tie-breaker lets the nearest neighbor decide. That is Bad Boys, so action.</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>K</strong>: how many neighbors get a vote.</li>
-<li><strong>neighbor</strong>: a known example that sits close to the new one.</li>
-<li><strong>label</strong>: the answer attached to an example, here the genre.</li>
-<li><strong>feature</strong>: a number that describes an example, here funny scenes and fights.</li>
-<li><strong>tie-breaker</strong>: the rule that decides when the vote is even.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. What does KNN do when you train it?</h3><p>A) It stores the examples, and nothing else<br>B) It finds the best line<br>C) It throws away odd examples</p><details><summary>Show the answer</summary><div><p>A) It stores the examples, and nothing else. That is why it is called a lazy learner. The work comes later, when a new example arrives.</p></div></details>
+<h3>2. A music app guesses: like, or not like. Four neighbors or five?</h3><details><summary>Show the answer</summary><div><p>Five. With two possible answers, four can split two against two. An odd number cannot tie.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. In K nearest neighbors, what is K?</h3>
-<ul>
-<li>A) The number of features, such as funny scenes and fights</li>
-<li>B) The number of neighbors that get a vote</li>
-<li>C) The number of genres</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The number of neighbors that get a vote. The features describe each movie and the genres are the possible answers; K only says how many of the closest movies you ask.</p>
-</div></details>
-<h3>2. Put the five steps in order: count the labels, sort closest first, the most votes wins, measure the distance to every known example, keep the top K.</h3>
-<details><summary>Show answer</summary><div><p>Measure the distance to every known example, sort closest first, keep the top K, count the labels, the most votes wins.</p>
-</div></details>
-<h3>3. With one neighbor Rush Hour is an action movie. With five neighbors it is a comedy. How can the same movie get two answers?</h3>
-<details><summary>Show answer</summary><div><p>The single closest movie is Bad Boys, an action movie. Widen the circle to five and it holds three comedies and two action movies, so comedy wins three to two. Nothing about the movie changed, only how many neighbors were asked.</p>
-</div></details>
-<h3>4. The map has five comedies, four action movies and three romances. What happens if all twelve vote?</h3>
-<ul>
-<li>A) Every new movie is called a comedy</li>
-<li>B) The answer gets more accurate, because more opinions are better</li>
-<li>C) The vote always ties</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) Every new movie is called a comedy. The biggest group wins wherever the new movie sits, even right next to John Wick. That is underfitting: the model is too simple to notice anything.</p>
-</div></details>
-<h3>5. Who chooses K, and how?</h3>
-<details><summary>Show answer</summary><div><p>You do, before training. Try a few values, score each one on examples set aside just for the tryout, and keep the best. The test set stays locked until the very end.</p>
-</div></details>
-<h3>6. A music app guesses &quot;like&quot; or &quot;not like&quot; from the songs most similar to a new one. Should it ask four neighbors or five?</h3>
-<ul>
-<li>A) Four</li>
-<li>B) Five</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Five. With two possible answers, four neighbors can split two against two. An odd number cannot tie. With three or more possible answers even an odd K can tie, so keep a tie-breaker ready.</p>
-</div></details>
-<h3>7. What does KNN do when you train it?</h3>
-<ul>
-<li>A) It works out the best line through the examples</li>
-<li>B) It stores the examples and does nothing else</li>
-<li>C) It removes the odd examples</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) It stores the examples and does nothing else. That is why it is called a lazy learner. The work comes later: for every new example it measures the distance to everything it stored, which gets slow with millions of examples.</p>
-</div></details>
-<h3>8. The label is a number, such as how much money a movie made. What do the neighbors do instead of voting?</h3>
-<details><summary>Show answer</summary><div><p>You take the average of the neighbors' numbers. That is regression, from lesson three.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. These are the six movies closest to Rush Hour, closest first: Bad Boys (action), Ghostbusters (comedy), Paddington (comedy), Home Alone (comedy), Speed (action), Die Hard (action). What does the vote say for K = 1, K = 3, K = 5 and K = 6?</h3>
-<details><summary>Show answer</summary><div><p>K = 1: action (Bad Boys alone). K = 3: comedy, two to one. K = 5: comedy, three to two. K = 6: three comedies against three action movies, a tie, so you need a tie-breaker. A common one is to let the single nearest neighbor decide, which gives action.</p>
-</div></details>
-<h3>2. A new song has these five nearest rated songs, closest first: like, not like, not like, like, like. What does the app answer with K = 3, and with K = 5?</h3>
-<details><summary>Show answer</summary><div><p>K = 3: like, not like, not like, so &quot;not like&quot; wins two to one. K = 5: three likes against two, so &quot;like&quot;. Same song, different K, different answer.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook puts the twelve movies from the video into scikit-learn, the library most people use for this, and repeats the lesson with real code. Then it runs the same few lines on a classic real dataset: 150 iris flowers.</p>
-<ol>
-<li><strong>The movie map.</strong> Ask one neighbor about Rush Hour, then five.</li>
-<li><strong>Ask everybody.</strong> Let all twelve movies vote on a pure action movie.</li>
-<li><strong>Choose K with a tryout.</strong> Score every K on twenty movies set aside.</li>
-<li><strong>Real data: iris flowers.</strong> Train, predict, and score on a locked test set.</li>
-<li><strong>Your turn.</strong> Put your own movie on the map.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>You want to sell your phone. It is 23 months old, and its battery has lost 13% of its capacity. What is a fair price? Here are eight phones of the same model that sold last week. (The numbers are made up.)</p>
+<svg id="phones" viewBox="0 0 640 440" role="img" aria-label="Map of eight sold phones by age and battery loss. The same numbers are in the table below."></svg>
+<details><summary>The same phones as a table</summary><div><table><tr><th>Phone</th><th>Months old</th><th>Battery lost</th><th>Sold for</th></tr><tr><td>A</td><td>4</td><td>2%</td><td>$620</td></tr><tr><td>B</td><td>10</td><td>6%</td><td>$540</td></tr><tr><td>C</td><td>20</td><td>10%</td><td>$430</td></tr><tr><td>D</td><td>26</td><td>15%</td><td>$380</td></tr><tr><td>E</td><td>21</td><td>19%</td><td>$360</td></tr><tr><td>F</td><td>34</td><td>14%</td><td>$60</td></tr><tr><td>G</td><td>36</td><td>22%</td><td>$250</td></tr><tr><td>H</td><td>44</td><td>28%</td><td>$160</td></tr></table></div></details>
+<h3>1. Find the three nearest phones, and work out a price.</h3>
+<p>A price is a number, not a genre. Remember what the neighbors do then?</p>
+<p class="ctl"><label>My price: $ <input id="guess" type="number" step="any" inputmode="decimal"></label>  <button id="guess-check">Check</button></p>
+<p id="guess-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>The three nearest are D, C and E. For a number the neighbors do not vote, you take their average: (380 + 430 + 360) / 3 = 1,170 / 3 = <b>$390</b>.</p></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson04/lesson04_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson04_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson04_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>Mia asked whether a closer neighbor should count for more. In scikit-learn that is one setting, <code>weights=&quot;distance&quot;</code>. The notebook's last task lets you try it.</li>
-<li>&quot;Nearest&quot; depends on how you measure. One feature counted in big numbers can drown out the others. That is the next lesson: distance and feature scaling.</li>
-</ul>
+<h3>2. A friend says: eight phones know more than three, so use them all.</h3>
+<p>What price do you get? And what would a phone that is only one month old get?</p>
+<details><summary>Show the answer</summary><div><p>All eight average 2,800 / 8 = <b>$350</b>. The nearly new phone gets $350 too, and so does every other phone, because the same eight always answer. Too many neighbors, and it is too simple to notice anything: underfitting.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. Your sister's phone is 35 months old, with 16% battery lost. She asks only the one nearest phone.</h3>
+<p>What price does she get? Does it look right to you?</p>
+<details><summary>Show the answer</summary><div><p>The nearest is F, so <b>$60</b>. That looks far too low: G is older, with a weaker battery, and sold for $250. It turns out F had a cracked screen, and the map does not show that. With K = 1, one odd example decides everything: overfitting. With three neighbors, F, G and D, she gets (60 + 250 + 380) / 3 = $230.</p></div></details>
+
+<h3>4. Is three the best K here? How could you find out?</h3>
+<details><summary>Show the answer</summary><div><p>Do not guess, test it. Take some other sold phones that are not on the map. Price each one with K = 1, K = 3, K = 5 and so on, compare with what it really sold for, and keep the K that comes closest. That is the tryout from the video.</p></div></details>
+
+<p class="how"><b>You just used KNN on a new problem.</b> Find the K most similar examples you know, and go with the majority. If the answer is a number, take the average.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: the same movies in Python, then real measurements of 150 flowers. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson04/lesson04_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson04_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+const M=[["Bad Boys",20,19,"action"],["Ghostbusters",33,14,"comedy"],["Paddington",29,6,"comedy"],["Home Alone",35,10,"comedy"],["Speed",19,29,"action"],["Die Hard",17,32,"action"],["Titanic",7,4,"romance"],["The Hangover",40,0,"comedy"],["Mean Girls",45,3,"comedy"],["John Wick",3,40,"action"],["The Notebook",2,0,"romance"],["Casablanca",1,3,"romance"]];
+const C={comedy:"#b45309",action:"#0b57d0",romance:"#9d2463"},S=11,X=v=>52+v*S,Y=v=>488-v*S;
+let p=[24,16],k=1;
+const kind=g=>g=="action"?0:g=="comedy"?1:2;
+function draw(){
+ const n=M.map(m=>[Math.hypot(m[1]-p[0],m[2]-p[1]),m]).sort((a,b)=>a[0]-b[0]).slice(0,k),v={};
+ n.forEach(a=>v[a[1][3]]=(v[a[1][3]]||0)+1);
+ const top=Math.max(...Object.values(v)),w=Object.keys(v).filter(g=>v[g]==top),win=w.length>1?n[0][1][3]:w[0];
+ let s="";for(let i=0;i<=50;i+=10)s+=`<text x="${X(i)}" y="512" text-anchor="middle">${i}</text><path d="M${X(i)} 488V26" stroke="#eee"/>`;
+ for(let i=0;i<=40;i+=10)s+=`<text x="40" y="${Y(i)+5}" text-anchor="end">${i}</text><path d="M52 ${Y(i)}H602" stroke="#eee"/>`;
+ s+='<text x="327" y="534" text-anchor="middle">funny scenes</text><text x="52" y="16">fights</text>';
+ n.forEach(a=>s+=`<path d="M${X(p[0])} ${Y(p[1])}L${X(a[1][1])} ${Y(a[1][2])}" stroke="${C[a[1][3]]}" stroke-width="2.5"/>`);
+ M.forEach(m=>{const on=n.some(a=>a[1]==m),r=m[1]>38||m[0]=="Titanic";s+=mark(kind(m[3]),X(m[1]),Y(m[2]))+`<text x="${X(m[1])+(r?0:13)}" y="${Y(m[2])+(r?-14:m[0]=="Casablanca"?19:m[0]=="The Notebook"?8:5)}" ${r?'text-anchor="middle"':''} ${on?'font-weight="700"':''}>${m[0]}</text>`});
+ s+=`<path d="M${X(p[0])-11} ${Y(p[1])}h22M${X(p[0])} ${Y(p[1])-11}v22" stroke="#111" stroke-width="5"/>`;
+ $("map").innerHTML=s;$("kv").textContent=k;
+ $("out").innerHTML="Votes: "+Object.keys(v).sort((a,b)=>v[b]-v[a]).map(g=>`${g} ${v[g]}`).join(", ")+`. ${w.length>1?"A tie, so the nearest neighbor, "+n[0][1][0]+", decides. ":""}<b>The map says: ${win}.</b>`;
+}
+$("less").onclick=()=>{k=Math.max(1,k-1);draw()};$("more").onclick=()=>{k=Math.min(12,k+1);draw()};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{p=b.dataset.go.split(",").map(Number);draw()});
+$("map").onclick=e=>{const r=$("map").getBoundingClientRect(),q=640/r.width;p=[Math.round(Math.min(50,Math.max(0,((e.clientX-r.left)*q-52)/S))),Math.round(Math.min(42,Math.max(0,(488-(e.clientY-r.top)*q)/S)))];draw()};
+draw();
+const PH=[["A", 4, 2, 620], ["B", 10, 6, 540], ["C", 20, 10, 430], ["D", 26, 15, 380], ["E", 21, 19, 360], ["F", 34, 14, 60], ["G", 36, 22, 250], ["H", 44, 28, 160]],A=v=>52+v*11.5,B=v=>388-v*11.5;
+let s="";
+for(let i=0;i<=40;i+=10)s+=`<text x="${A(i)}" y="411" text-anchor="middle">${i}</text><path d="M${A(i)} 388V28" stroke="#eee"/>`;
+for(let i=0;i<=30;i+=10)s+=`<text x="44" y="${B(i)+5}" text-anchor="end">${i}</text><path d="M52 ${B(i)}H600" stroke="#eee"/>`;
+s+='<text x="327" y="434" text-anchor="middle">months old</text><text x="52" y="16">battery lost, %</text>';
+PH.forEach(m=>s+=`<circle cx="${A(m[1])}" cy="${B(m[2])}" r="8" fill="#0b57d0"/><text x="${A(m[1])+13}" y="${B(m[2])+5}">${m[0]} $${m[3]}</text>`);
+s+=`<path d="M${A(23)-11} ${B(13)}h22M${A(23)} ${B(13)-11}v22" stroke="#111" stroke-width="5"/><text x="${A(23)-16}" y="${B(13)+6}" text-anchor="end" font-weight="700">yours</text>`;
+$("phones").innerHTML=s;
+num("guess",[[390,1,"Yes, $390: the average of the three nearest."],[350,1,"That is the average of all eight. Use only the three nearest."],[380,1,"That is D, the one nearest phone. Ask three."]],"Not yet. Which three dots are closest to yours? Add their prices and divide by three.");
+</script>
 </body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 2 practice: Price the houses · Okay, But How?</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 2 practice: Price the houses</title><style>body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;max-width:720px;margin:0 auto;padding:20px 18px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .2em}
 h2{font-size:1.2em;border-top:1px solid #ddd;padding-top:22px;margin:34px 0 8px}
 h3{font-size:1em;margin:22px 0 4px}
@@ -16,102 +16,135 @@ code{padding:1px 4px}pre{padding:12px;overflow:auto}pre code{padding:0;backgroun
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;padding:8px 6px;text-align:left;vertical-align:top}
 .how{background:#f4f6f9;border-radius:6px;padding:10px 16px}
 .foot{margin-top:46px;color:#666;font-size:.88em;border-top:1px solid #ddd;padding-top:12px}
-@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}</style></head><body>
-<div class="top"><a href="../index.html">&larr; All lessons</a><span>Okay, But How? &middot; practice</span></div>
+@media print{.btn,.top{display:none}body{font-size:12pt;max-width:none}}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg.tap{cursor:crosshair}
+svg text{font-size:15px;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:4px}
+button{font:inherit;padding:5px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{color:#999;border-color:#ccc;cursor:default}button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.ctl{margin:8px 0}.ctl button{margin:2px 2px 2px 0}h2 .meta{font-size:.8em;font-weight:400}
+input[type=number],input[type=text],select{font:inherit;width:6em;padding:5px 8px;border:1px solid #888;border-radius:6px}select{width:auto;max-width:100%}
+input[type=range]{width:100%;max-width:360px;vertical-align:middle}
+.say{min-height:1.6em;margin:8px 0;font-weight:600}.out{min-height:3.2em;margin:8px 0}li{margin-bottom:8px}
+td.n,th.n{text-align:right}
+@media(max-width:500px){svg text{font-size:21px}td,th{padding:6px 4px}table{font-size:.94em}}</style></head><body>
+<p class="top"><a href="../index.html">All lessons</a><span>Okay, But How?</span></p>
+
 <h1>Lesson 2 practice: Price the houses</h1>
-<p class="meta">About 25 minutes &middot; Watch the video first &middot; Nothing to install</p>
-<p><strong>A model learns from data it has seen, and you judge it on data it has never seen.</strong></p>
-<div class="how"><strong>How to use this page.</strong> Read the key points. Answer the quick check from memory, then open each answer. Then open the notebook and run it from top to bottom: every task tells you what to predict and what to change.</div>
-<h2>Key points</h2>
+
+<p class="meta">Steps 1 and 2 take about 10 minutes and need no code. Step 3 is optional.</p>
+
+<h2>Step 1. Play <span class="meta">(3 minutes)</span></h2>
+<p>Here are ten sold houses, with the three problems from the video hiding in the table. (The numbers on this page are made up.) Clean the table, train the model, and only then unlock the four test houses. The model is the video's simple rule: so many dollars per square foot, plus a starting amount.</p>
+<p class="ctl">Clean: <button id="m2">Convert square meters</button> <button id="bed">Fill in the missing bedrooms</button> <button id="dup">Delete the copy</button></p>
+<p class="ctl"><button id="train">Train</button> <button id="unlock">Unlock the test</button> <button id="again">Start again</button></p>
+<p id="out" class="out" aria-live="polite"></p>
+<svg id="houses" viewBox="0 0 640 460" role="img" aria-label="Chart of house prices against size, with the trained line. The same numbers are in the table below."></svg>
+<p class="key"><span style="color:#0b57d0">&#9632; training house</span> &nbsp; <span style="color:#b45309">&#9679; test house</span> &nbsp; <b>+ the Austin house</b> &nbsp; line: the model</p>
+<table id="tbl"></table>
+
+<p><b>Three things to try.</b> Guess first, then look.</p>
 <ol>
-<li>In a table of past examples, each row is a sample (one sold house), the columns that describe it are features (size, bedrooms, age), and the column you want to predict is the label (the price).</li>
-<li>A model is a rule learned from data: features go in, a price comes out. In &quot;$200 per square foot plus $60,000&quot;, the two numbers are the model's parameters, and the machine works them out from sold houses.</li>
-<li>Every project follows five steps: get data, preprocess (clean it up), feature engineering (choose and build the clues), train, and evaluate.</li>
-<li>Split the data before any training: usually 70 to 80% for training and 20 to 30% for the test set, which stays locked until the very end.</li>
-<li>A model that is perfect on its training data but poor on new data has memorized the answers. That is overfitting. Trust the model with the smaller miss on the test set.</li>
+<li>Train before you clean anything. What does the line say per square foot?<details><summary>What you should see</summary><div><p>About $115, plus $237,000. House D, still in square meters, sits at 167 "square feet" with a big price, and drags the line. The Austin house gets $444,000.</p></div></details></li>
+<li>Clean all three problems, train, then unlock the test.<details><summary>What you should see</summary><div><p>$200 per square foot plus $60,000, the video's numbers, and the Austin house gets $420,000. On the test houses the line is off by $18,000, $25,000, $12,000 and $29,000: $21,000 on average. The bedrooms do not move this line, because it only looks at size.</p></div></details></li>
+<li>After try 2, compare the line with Model A. Which one would you trust?<details><summary>What you should see</summary><div><p>Model A misses the training houses by $0, and the test houses by $47,000 on average. The line misses them by $13,000 and $21,000. Model A memorized the answers: that is overfitting. Trust the line. (This Model A copies the most similar house, so its miss is not the $85,000 of the video. The lesson is the same.)</p></div></details></li>
 </ol>
 
-<h2>Words to know</h2>
-<ul>
-<li><strong>sample</strong>: one row of the table, here one sold house.</li>
-<li><strong>feature</strong>: a clue that describes the sample, such as size or age.</li>
-<li><strong>label</strong>: the answer you want to predict, here the price.</li>
-<li><strong>parameters</strong>: the numbers inside the model, such as dollars per square foot and the starting amount.</li>
-<li><strong>training set / test set</strong>: the examples the model studies, and the ones locked away to judge it.</li>
-<li><strong>average miss (MAE)</strong>: how far off the predictions are on average. MAE stands for mean absolute error.</li>
-</ul>
+<p><b>Quick check</b></p>
+<h3>1. In the table, what is one row, and what is the price column?</h3><p>A) A feature, and the model<br>B) A sample, and the label<br>C) A label, and a feature</p><details><summary>Show the answer</summary><div><p>B) A sample, and the label. One row is one sold house. The price is the answer the model has to predict, so it can't be a clue.</p></div></details>
+<h3>2. A model gets every house it studied exactly right. Is it a great model?</h3><details><summary>Show the answer</summary><div><p>Not by itself. It may have memorized the answers, like Model A. Only houses it has never seen can tell you.</p></div></details>
 
-<h2>Quick check <span class="meta">(no code, about 5 minutes)</span></h2>
-<h3>1. In a table of sold houses, what is one row, and what is the price column?</h3>
-<ul>
-<li>A) A feature, and the model</li>
-<li>B) A sample, and the label</li>
-<li>C) A label, and a feature</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) A sample, and the label. One row is one sold house. The price is the answer the model has to predict.</p>
-</div></details>
-<h3>2. Why can't the price be one of the features?</h3>
-<ul>
-<li>A) Prices are too big to use</li>
-<li>B) The price is the answer: the model would just copy it, and an unsold house has no price yet</li>
-<li>C) Only numbers you measure in feet can be features</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) The price is the answer. Features are the clues, the label is the answer. The Austin house has all its clues but a blank price, which is exactly what we want to predict.</p>
-</div></details>
-<h3>3. A model says: $200 per square foot plus $60,000. What does it predict for the Austin house, 1,800 sq ft?</h3>
-<details><summary>Show answer</summary><div><p>$420,000. 1,800 times $200 is $360,000, plus the $60,000 start. The two numbers, 200 and 60,000, are the model's parameters.</p>
-</div></details>
-<h3>4. Put the five steps in order: train, feature engineering, get data, evaluate, preprocess.</h3>
-<details><summary>Show answer</summary><div><p>Get data, preprocess, feature engineering, train, evaluate.</p>
-</div></details>
-<h3>5. One house is listed in square meters, one has no bedroom count, one is listed twice, and every house has a front-door color. Which of these is fixed by feature engineering, not by preprocessing?</h3>
-<details><summary>Show answer</summary><div><p>The front-door color. Dropping a clue that says almost nothing about price is feature engineering. Converting units, filling or dropping the missing count and deleting the copy are preprocessing: cleaning the data up.</p>
-</div></details>
-<h3>6. Model A misses the training houses by $0 and the test houses by $85,000. Model B misses them by $13,000 and $21,000. Which do you trust?</h3>
-<ul>
-<li>A) Model A, because it is perfect on the houses it studied</li>
-<li>B) Model B, because it does better on houses it has never seen</li>
-</ul>
-<details><summary>Show answer</summary><div><p>B) Model B. Model A memorized the answers, like learning the practice questions by heart. That is overfitting: great on training data, poor on new data.</p>
-</div></details>
-<h3>7. Why not train and test on all the houses?</h3>
-<ul>
-<li>A) The score would be higher and mean nothing</li>
-<li>B) The computer would run out of memory</li>
-<li>C) It makes no difference</li>
-</ul>
-<details><summary>Show answer</summary><div><p>A) The score would be higher and mean nothing. It is like handing out the exam the night before. The test set stays locked until the very end, and nobody peeks.</p>
-</div></details>
-<h3>8. A gym wants to predict how many people come next Monday. What is the label, what could the features be, and how do you test the model?</h3>
-<details><summary>Show answer</summary><div><p>The label is the number of people. Features could be the weather and whether it is a holiday. Test it on weeks it has never seen.</p>
-</div></details>
-<h2>By hand <span class="meta">(pencil and paper)</span></h2>
-<h3>1. With $200 per square foot plus $60,000, what price does a 2,000 sq ft house get? And a 1,200 sq ft one?</h3>
-<details><summary>Show answer</summary><div><p>2,000 times 200 is $400,000, plus $60,000 makes $460,000. 1,200 times 200 is $240,000, plus $60,000 makes $300,000.</p>
-</div></details>
-<h3>2. On four test houses the model is off by $18,000, $25,000, $12,000 and $29,000. What is its average miss?</h3>
-<details><summary>Show answer</summary><div><p>$21,000. The misses add up to $84,000, and $84,000 divided by 4 is $21,000. That is about 5% of a $400,000 house.</p>
-</div></details>
-<h2>Play with it <span class="meta">(no code)</span></h2>
-<p>This is the page mentioned at the end of the video. <a href="play.html">Open the interactive page</a>: it runs in your browser, with nothing to install.</p>
-<h2>Notebook <span class="meta">(runs in your browser)</span></h2>
-<p>The notebook makes up a town of 300 sold houses with the three problems from the video planted on purpose, then walks through the whole workflow in scikit-learn. The hidden rule of the town is $200 per square foot plus $60,000, and you watch the machine find it.</p>
-<ol>
-<li><strong>Clean up the table.</strong> Find and fix the square meters, the missing bedroom count and the copy.</li>
-<li><strong>Choose the clues.</strong> Check whether door color matters, and turn the year built into an age.</li>
-<li><strong>Split, then train.</strong> Lock away 20% of the houses, fit a line, and read its two numbers.</li>
-<li><strong>Model A or Model B?</strong> Compare a memorizer and the line by their average miss (MAE).</li>
-<li><strong>Your turn.</strong> Give the line more clues and see if the test miss goes down.</li>
-</ol>
+<h2>Step 2. Solve a new one <span class="meta">(7 minutes)</span></h2>
+<p>This one was not in the video, but the video gave you everything you need.</p>
+<p>A home-cleaning company wants to tell customers how long a visit will take. It cleaned its table of past visits and trained a model on ten of them: <b>20 minutes per room, plus 30 minutes</b> to get started. Four other visits were locked away as the test set.</p>
+<table><tr><th>Test visit</th><th class="n">Rooms</th><th class="n">It took, minutes</th></tr><tr><td>W</td><td class="n">3</td><td class="n">100</td></tr><tr><td>X</td><td class="n">5</td><td class="n">115</td></tr><tr><td>Y</td><td class="n">2</td><td class="n">75</td></tr><tr><td>Z</td><td class="n">6</td><td class="n">180</td></tr></table>
+<h3>1. Unlock the test. How far off is the model, on average?</h3>
+<p>For each visit, work out the model's guess, then how far off it was.</p>
+<p class="ctl"><label>Average miss: <input id="miss" type="number" step="any" inputmode="decimal"></label> minutes <button id="miss-check">Check</button></p>
+<p id="miss-say" class="say" aria-live="polite"></p>
+<details><summary>Show the answer</summary><div><p>The guesses are 90, 130, 70 and 150 minutes. The misses are 10, 15, 5 and 30, which add up to 60. Divided by four visits: <b>15 minutes</b>. Count every miss as positive: 15 minutes short is as wrong as 15 minutes over.</p></div></details>
 
-<p><a class="btn main" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson02/lesson02_practice.ipynb">Open in Google Colab</a><a class="btn" href="lesson02_practice.ipynb" download>Download the notebook</a><a class="btn" href="lesson02_practice.py" download>Plain Python file</a></p>
-<p class="meta">Colab is free and needs a Google account: open the notebook, then choose Runtime, Run all, or run the cells one by one with Shift+Enter. On your own computer the notebook needs Python with scikit-learn, pandas and matplotlib.</p>
-<h2>Go further <span class="meta">(optional)</span></h2>
-<ul>
-<li>The video did not cover leaking the answer. A clue that is secretly built from the label, such as &quot;price per square foot&quot; computed from the sale price, makes the test score look great and is useless for an unsold house. Drop any column you could not know before the answer exists.</li>
-<li>MAE is not the only score. Mean squared error squares each miss before averaging, so one big miss counts much more than several small ones. scikit-learn has it as <code>mean_squared_error</code>.</li>
-<li>More clues are not always better. Clues that have nothing to do with the answer, like the seller's name, only add noise. Knowing which clues matter usually takes knowledge of the business, not just the data.</li>
-</ul>
+<h3>2. Now suppose nobody had cleaned the table.</h3>
+<p>One training visit took 2.5 hours, and someone typed "2.5" in the minutes column.</p>
+<p class="ctl"><button id="fix2">Fix it</button></p>
+<p id="out2" class="out" aria-live="polite"></p>
+<svg id="visits" viewBox="0 0 640 420" role="img" aria-label="Chart of the ten training visits, minutes against rooms, with the model's line"></svg>
+<details><summary>The ten training visits as a table</summary><div><div id="vt"></div></div></details>
+<p>What does one typo in ten rows do?</p>
+<details><summary>Show the answer</summary><div><p>With the "2.5", the model learns about 7 minutes per room plus 64, and misses the test visits by 28 minutes on average instead of 15. One typo nearly doubles the miss. Clean data in, usually a better model out.</p></div></details>
 
-<div class="foot">From &ldquo;Okay, But How?&rdquo; with Sam &amp; Mia. Written for this lesson; free for your own learning.</div>
+<h3>3. A coworker adds two clues: when the cleaner arrived, and when they left. Now the model misses the test visits by 0 minutes. Use it?</h3>
+<details><summary>Show the answer</summary><div><p>No. Leaving time minus arriving time is the answer itself, so the model copies it, like using the price as a clue for the price. For a new booking, nobody knows yet when the cleaner will leave.</p></div></details>
+
+<h3>4. The company also wants to predict: will this customer book again, yes or no? How would you find out if that model is any good?</h3>
+<details><summary>Show the answer</summary><div><p>Lock away some customers before training, 20 to 30 percent of them. At the very end, let the model guess for them once, and count how often it is right. For a yes-or-no answer you count hits instead of averaging misses.</p></div></details>
+
+<p class="how"><b>You just judged a model on data it had never seen, in a new place.</b> A model learns from data it has seen, and you judge it on data it has never seen.</p>
+
+<h2>Step 3. Go deeper, in Python <span class="meta">(optional, about 25 minutes)</span></h2>
+<p>For anyone who wants to see the code. It goes further than the video: a town of 300 sold houses with the same three problems, cleaned and split in Python. You watch the machine find its two numbers, then compare Model A and the line on the test houses. Skip it if you like, you can still follow the next lesson.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/shadowhocipher-sketch/okay-but-how/blob/main/lesson02/lesson02_practice.ipynb">Open in Google Colab</a> <a class="btn" href="lesson02_practice.ipynb" download>Download the notebook</a></p>
+<p class="meta">Colab is free, runs in your browser, and needs a Google account. Run the cells from top to bottom with Shift+Enter.</p>
+
+<p class="foot">From "Okay, But How?" with Sam and Mia. Free for your own learning.</p>
+
+<script>
+const $=i=>document.getElementById(i);
+/* number box made by <num id=...>: rules are [value, tolerance, message], first match wins */
+function num(id,rules,miss){const go=()=>{const g=parseFloat(String($(id).value).replace(",","."));const r=rules.find(r=>Math.abs(g-r[0])<=r[1]);$(id+"-say").textContent=isNaN(g)?"Type a number first.":r?r[2]:miss};$(id+"-check").onclick=go;$(id).onkeydown=e=>{if(e.key=="Enter")go()}}
+/* axes: x and y are [from, to, step]. Returns X(), Y() (value to pixel), inv(event, svg) (tap to value) and s (the svg text so far) */
+function axes(o){const w=640,h=o.h||480,L=o.left||56,R=o.right||30,T=32,B=56,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>h-B-(v-y0)/(y1-y0)*(h-B-T),f=v=>+v.toFixed(6);let s="";
+for(let v=x0;v<=x1+1e-9;v+=xs)s+=`<path d="M${X(v)} ${Y(y0)}V${T}" stroke="#eee"/><text x="${X(v)}" y="${h-B+23}" text-anchor="middle">${f(v)}</text>`;
+for(let v=y0;v<=y1+1e-9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#eee"/><text x="${L-9}" y="${Y(v)+5}" text-anchor="end">${f(v)}</text>`;
+s+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle">${o.xl||""}</text><text x="${L}" y="18">${o.yl||""}</text>`;
+return{X,Y,s,w,h,inv:(e,svg)=>{const r=svg.getBoundingClientRect(),q=w/r.width,c=(v,a,b)=>Math.min(b,Math.max(a,v));return[c(x0+((e.clientX-r.left)*q-L)/(w-L-R)*(x1-x0),x0,x1),c(y0+(h-B-(e.clientY-r.top)*q)/(h-B-T)*(y1-y0),y0,y1)]}}}
+/* marks: 0 blue square, 1 orange circle, 2 pink triangle, 3 green diamond */
+const COL=["#0b57d0","#b45309","#9d2463","#1b7f4b"];
+function mark(k,x,y,r=8,c=COL[k]){return k==1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:k==0?`<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" fill="${c}"/>`:k==2?`<path d="M${x} ${y-r-1}l${r+1} ${2*r}h-${2*r+2}z" fill="${c}"/>`:`<path d="M${x} ${y-r-2}l${r+2} ${r+2}l-${r+2} ${r+2}l-${r+2} -${r+2}z" fill="${c}"/>`}
+const plus=(x,y,c="#111")=>`<path d="M${x-11} ${y}h22M${x} ${y-11}v22" stroke="${c}" stroke-width="5"/>`;
+/* ten sold houses, one row twice, one in square meters, one without a bedroom count */
+const H=[["A",1100,0,2,266000],["B",1300,0,2,332000],["C",2000,0,4,476000],["D",167,1,3,420000],["E",2600,0,4,566000],["F",1450,0,3,328000],["B",1300,0,2,332000,1],["G",2150,0,null,483000],["H",2850,0,5,621000],["I",1600,0,3,398000],["J",2400,0,4,560000]];
+const T=[["K",1250,292000],["L",1700,375000],["M",2250,522000],["N",2700,629000]];
+const usd=v=>"$"+(Math.round(v/1000)*1000).toLocaleString("en-US"),sq=v=>v.toLocaleString("en-US");
+let fix,model,open;
+function rows(){return H.filter(h=>!(fix.dup&&h[5])).map(h=>({id:h[0],size:h[2]&&fix.m2?Math.round(h[1]*10.764):h[1],m2:h[2]&&!fix.m2,was:h[2]&&fix.m2,bed:h[3]==null?(fix.bed?4:null):h[3],filled:h[3]==null&&fix.bed,price:h[4],copy:h[5]}))}
+/* the line that misses the known prices by the least (least squares) */
+function fit(r){const n=r.length,mx=r.reduce((s,h)=>s+h.size,0)/n,my=r.reduce((s,h)=>s+h.price,0)/n;let a=0,b=0;r.forEach(h=>{a+=(h.size-mx)*(h.price-my);b+=(h.size-mx)**2});const k=a/b;return{k,c:my-k*mx}}
+/* Model A copies the price of the most similar house it studied */
+const near=(r,x)=>r.reduce((p,h)=>Math.abs(h.size-x)<Math.abs(p.size-x)?h:p).price;
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function draw(){const r=rows(),g=axes({x:[0,3000,500],y:[0,700,100],xl:"size, square feet",yl:"price, $ thousands",h:460,left:60});let s=g.s;
+ if(model)s+=`<path d="M${g.X(0)} ${g.Y(model.c/1000)}L${g.X(3000)} ${g.Y((model.c+3000*model.k)/1000)}" stroke="#111" stroke-width="2.5"/>`;
+ if(model&&open)T.forEach(t=>{const p=model.c+model.k*t[1];s+=`<path d="M${g.X(t[1])} ${g.Y(t[2]/1000)}V${g.Y(p/1000)}" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4"/>`+mark(1,g.X(t[1]),g.Y(t[2]/1000))});
+ r.forEach(h=>s+=mark(0,g.X(h.size),g.Y(h.price/1000)));
+ if(model){const p=(model.c+1800*model.k)/1000;s+=plus(g.X(1800),g.Y(p))+`<text x="${g.X(1800)-16}" y="${g.Y(p)-14}" text-anchor="end" font-weight="700">Austin</text>`}
+ $("houses").innerHTML=s;
+ $("tbl").innerHTML="<tr><th>House</th><th class=\"n\">Size</th><th class=\"n\">Bedrooms</th><th class=\"n\">Price</th></tr>"+r.map(h=>`<tr><td>${h.id}</td><td class="n">${h.m2?h.size+" m&sup2;":sq(h.size)+" sq ft"}${h.was?" (was 167 m&sup2;)":""}</td><td class="n">${h.bed==null?"":h.bed}${h.filled?" (filled in)":""}</td><td class="n">${usd(h.price)}</td></tr>`).join("");
+ let o;if(!model)o="Nothing is trained yet. The four test houses are locked away.";
+ else{const tm=avg(r.map(h=>Math.abs(model.c+model.k*h.size-h.price))),am=avg(r.map(h=>Math.abs(near(r,h.size)-h.price)));
+  o=`<b>The line:</b> $${Math.round(model.k)} per square foot, plus ${usd(model.c)}. The Austin house, 1,800 sq ft: ${usd(model.c+1800*model.k)}. On the training houses it misses by ${usd(tm)} on average. <b>Model A</b>, which copies the price of the most similar house it studied, misses them by ${usd(am)}.`;
+  if(open){const m=T.map(t=>Math.abs(model.c+model.k*t[1]-t[2])),a=T.map(t=>Math.abs(near(r,t[1])-t[2]));
+   o+=`<br><b>Test houses:</b> the line is off by ${m.slice(0,3).map(usd).join(", ")} and ${usd(m[3])}, so ${usd(avg(m))} on average. Model A is off by ${usd(avg(a))} on average.`}}
+ $("out").innerHTML=o;$("unlock").disabled=!model||open;
+ ["m2","bed","dup"].forEach(i=>$(i).setAttribute("aria-pressed",fix[i]))}
+function start(){fix={m2:false,bed:false,dup:false};model=null;open=false;draw()}
+["m2","bed","dup"].forEach(i=>$(i).onclick=()=>{fix[i]=!fix[i];model=null;open=false;draw()});
+$("train").onclick=()=>{model=fit(rows());open=false;draw()};
+$("unlock").onclick=()=>{if(model){open=true;draw()}};
+$("again").onclick=start;
+start();
+
+/* step 2: cleaning visits, rooms and minutes; one visit was typed in hours */
+const V=[[1,40],[2,60],[2,75],[3,95],[3,100],[4,115],[4,120],[5,125],[6,140],[6,150]],VT=[[3,100],[5,115],[2,75],[6,180]];
+let typo=true;
+function visits(){const v=V.map((p,i)=>i==9&&typo?[6,2.5]:p),n=v.length,mx=avg(v.map(p=>p[0])),my=avg(v.map(p=>p[1]));let a=0,b=0;v.forEach(p=>{a+=(p[0]-mx)*(p[1]-my);b+=(p[0]-mx)**2});const k=a/b,c=my-k*mx,g=axes({x:[0,7,1],y:[0,200,50],xl:"rooms",yl:"minutes",h:420});let s=g.s;
+ s+=`<path d="M${g.X(0)} ${g.Y(c)}L${g.X(7)} ${g.Y(c+7*k)}" stroke="#111" stroke-width="2.5"/>`;
+ v.forEach((p,i)=>s+=mark(0,g.X(p[0])+(i==4||i==6?12:0),g.Y(p[1])));
+ $("visits").innerHTML=s;const m=avg(VT.map(t=>Math.abs(c+k*t[0]-t[1])));
+ $("out2").innerHTML=`The model learns <b>${Math.round(k)} minutes per room, plus ${Math.round(c)}</b>. On the four test visits it is off by <b>${Math.round(m)} minutes</b> on average.`;
+ $("vt").innerHTML="<table><tr><th class=\"n\">Rooms</th><th class=\"n\">Minutes</th></tr>"+v.map(p=>`<tr><td class="n">${p[0]}</td><td class="n">${p[1]}</td></tr>`).join("")+"</table>";
+ $("fix2").setAttribute("aria-pressed",!typo);$("fix2").textContent=typo?"Fix it: 2.5 hours is 150 minutes":"Put the typo back"}
+$("fix2").onclick=()=>{typo=!typo;visits()};
+visits();
+num("miss",[[15,0.01,"Yes, 15 minutes. The misses are 10, 15, 5 and 30."],[7.5,0.01,"You let the misses cancel out. A guess that is too long and one that is too short are both misses: count each as a positive number."],[60,0.01,"That is the total of the four misses. Divide it by the four visits."]],"Not yet. For each visit, the guess is 20 times the rooms, plus 30. How far off was it? Add the four misses and divide by four.");
+</script>
 </body></html>
